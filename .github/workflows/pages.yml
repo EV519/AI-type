@@ -41,7 +41,7 @@ jobs:
           from PIL import Image
 
           source = "images/movie-scenes-grid.webp"
-          output = "images/movie-scenes-grid.png"
+          output = "images/movie-scenes-upscaled.webp"
           with Image.open(source) as image:
               image.load()
               rgba = image.convert("RGBA")
@@ -68,11 +68,12 @@ jobs:
                       enhanced[oy:oy + cell_h * 2, ox:ox + cell_w * 2, :3] = up_rgb
                       enhanced[oy:oy + cell_h * 2, ox:ox + cell_w * 2, 3] = up_alpha
 
-              Image.fromarray(enhanced, "RGBA").save(output, format="PNG", optimize=True, compress_level=6)
-              print(f"EDSR x2 complete: {width}x{height} -> {width*2}x{height*2}; original 32 scene illustrations retained.")
+              Image.fromarray(enhanced, "RGBA").save(output, format="WEBP", quality=96, method=6, exact=True)
+              print(f"EDSR x2 + high-quality WebP: {width}x{height} -> {width*2}x{height*2}; 32 original scene illustrations retained.")
           PY
-          test -s images/movie-scenes-grid.png
-          rm images/movie-scenes-grid.webp EDSR_x2.pb
+          test -s images/movie-scenes-upscaled.webp
+          mv images/movie-scenes-upscaled.webp images/movie-scenes-grid.webp
+          rm EDSR_x2.pb
       - name: Upload site files
         uses: actions/upload-pages-artifact@v3
         with:
