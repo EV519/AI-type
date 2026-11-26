@@ -130,6 +130,25 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
 @keyframes victory-title{0%,27%{transform:scale(.8);opacity:0}72%,100%{transform:scale(1);opacity:1}}
 @keyframes boss-fall{0%{transform:translateY(0);opacity:1}38%{transform:translateY(-8px);opacity:.8}100%{transform:translateY(32px);opacity:.22}}
 @keyframes victory-ground{24%{filter:brightness(2)}100%{filter:brightness(.65)}}
+.stage-shock{position:absolute;z-index:3;inset:0;pointer-events:none;opacity:0}
+.arena[data-effect=hurt] .stage-shock{
+ background:radial-gradient(ellipse at center,transparent 38%,#fc61577a);
+ animation:impact-fade .34s ease-out both
+}
+.arena[data-effect=block] .stage-shock{
+ background:radial-gradient(ellipse at center,#91ffe51c,transparent 40%,#7dffe274 84%,transparent);
+ animation:shield-pulse .4s var(--ease) both
+}
+.arena[data-state=won] .stage-shock{
+ background:radial-gradient(ellipse at 50% 46%,#fff7c6b8,#f7a9f456 28%,transparent 68%);
+ animation:core-collapse 1s var(--ease) both
+}
+.arena[data-state=won] .victory-mark{background:linear-gradient(0deg,transparent 24%,#140b2a82 48%,transparent 72%)}
+.arena[data-state=won] .result h2{animation:result-rise .6s var(--ease) .16s both}
+@keyframes impact-fade{from{opacity:.85}to{opacity:0}}
+@keyframes shield-pulse{0%{opacity:0;transform:scale(.72)}28%{opacity:.85}100%{opacity:0;transform:scale(1.1)}}
+@keyframes core-collapse{0%{opacity:0;transform:scale(.35)}18%{opacity:.8;transform:scale(.82)}44%,100%{opacity:0;transform:scale(1.4)}}
+@keyframes result-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </head>
 <body>
@@ -145,6 +164,7 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
    <div id="impact" class="impact" aria-hidden="true"></div>
    <div class="attack-visual" aria-hidden="true"></div>
    <div id="sceneFx" class="scene-fx" aria-hidden="true"></div>
+   <div class="stage-shock" aria-hidden="true"></div>
    <div class="victory-mark" aria-hidden="true">BOSS DOWN</div>
    <div class="boss-hp">
     <div class="line"><span>보스 체력</span><span id="health">100%</span></div>
@@ -182,7 +202,11 @@ const levels={
   '고장 난 시계가 다시 간다.','어둠 속에서 종이 울린다.','마감까지 아직 시간이 있다.','마지막 종이를 끼워 넣는다.',
   '복도 저편으로 달려간다.','숨을 고르고 한 줄을 친다.','활자가 바닥으로 떨어진다.','잉크 자국이 천천히 마른다.',
   '인쇄실에 아침이 찾아온다.','졸린 감시자가 눈을 뜬다.','급식 시간의 종이 울린다.','막힌 종이가 드디어 빠진다.',
-  '기계가 낯선 소리를 낸다.','오늘의 마감은 여기까지다.'
+  '기계가 낯선 소리를 낸다.','오늘의 마감은 여기까지다.',
+  '축제 안내판이 완성됐다.','닫힌 문이 살짝 열린다.','교실 창에 빗방울이 맺힌다.',
+  '숨겨진 종이 한 장을 찾았다.','아이들이 복도를 달려간다.','나사가 바닥으로 떨어진다.',
+  '차가운 손잡이를 돌린다.','인쇄기가 다시 움직인다.','책상 아래 불빛이 깜빡인다.',
+  '복도 시계가 자정을 알린다.','타자기가 덜컹 소리를 낸다.','벽에 축제 포스터를 붙인다.'
  ]},
  hard:{duration:40,cadence:7,guardTime:4,phrases:[
   '야간 인쇄실의 마지막 형광등이 불안하게 깜빡인다.','감시자의 황동 톱니가 멈췄다가 다시 맞물린다.',
@@ -193,10 +217,17 @@ const levels={
   '벽에 드리운 그림자가 천천히 길어지며 코어를 감싼다.','마지막 문장을 완성하자 작은 오류 표시가 사라진다.',
   '교실 불이 모두 꺼져도 인쇄실만은 아직 밝게 빛난다.','다음 장이 나오기를 기다리는 동안 숨을 깊게 들이쉰다.',
   '종이 다발의 끄트머리에 누군가 급하게 접은 자국이 보인다.','동아리 친구들이 복도에서 마지막 안내문을 기다리고 있다.',
-  '감시자가 불만스러운 소리를 내며 마지막 키를 두드린다.','폭주하던 인쇄기가 멈추고 복도에 조용한 공기가 흐른다.'
+  '감시자가 불만스러운 소리를 내며 마지막 키를 두드린다.','폭주하던 인쇄기가 멈추고 복도에 조용한 공기가 흐른다.',
+  '비에 젖은 축제 안내도가 문 아래 좁은 틈으로 미끄러진다.','늦게 켜진 비상등이 벽에 붙은 포스터를 붉게 물들인다.',
+  '금속 키가 하나씩 제자리로 돌아가자 인쇄실이 조용해진다.','체육관에서 울리는 마지막 박수가 복도까지 밀려온다.',
+  '유리창에 비친 보랏빛 코어가 어둠 속에서 천천히 회전한다.','같은 문장을 다시 읽으니 마지막 단어가 다르게 보인다.',
+  '책상 끝에 아슬아슬하게 걸친 용지를 손끝으로 붙잡는다.','축제 방송이 끝난 자리에서 작은 스피커의 잡음이 들린다.',
+  '고장 난 프린터 옆에는 고쳐 쓴 안내문이 여러 장 쌓여 있다.','검은 장갑 위에 번진 잉크가 별자리처럼 이어져 있다.',
+  '차가운 손잡이를 돌리는 순간 인쇄실에 새로운 조명이 켜진다.','감시자의 그림자가 바닥의 보라색 격자를 가로질러 사라진다.'
  ]}
 };
 const phraseDecks=new Map();
+const lastRounds=new Map();
 function nextPhrases(selected){
  let deck=phraseDecks.get(selected);
  if(!deck?.length){
@@ -205,9 +236,13 @@ function nextPhrases(selected){
    const j=Math.floor(Math.random()*(i+1));
    [deck[i],deck[j]]=[deck[j],deck[i]];
   }
+  const previous=lastRounds.get(selected)??[];
+  deck=deck.filter(phrase=>!previous.includes(phrase)).concat(deck.filter(phrase=>previous.includes(phrase)));
   phraseDecks.set(selected,deck);
  }
- return deck.splice(0,3);
+ const round=deck.splice(0,3);
+ lastRounds.set(selected,round);
+ return round;
 }
 const attacks=[
  {name:'활자 폭주',word:'차단',effect:'typeburst'},
@@ -256,26 +291,28 @@ function emitParticles(effect){
  const rect=layer.getBoundingClientRect();
  const spread=Math.min(range,rect.width*.39,rect.height*.48);
  const finale=effect==='victory';
+ const sweep=effect==='typeburst';
+ const ring=effect==='inkwave'||effect==='block';
  const fragment=document.createDocumentFragment();
  const pieces=[];
  for(let i=0;i<count;i++){
   const particle=document.createElement('i');
   const angle=i*2.39996;
-  const distance=spread*(.35+Math.random()*.65);
+  const distance=spread*(ring?1:.35+Math.random()*.65);
   const size=3+Math.floor(Math.random()*(finale?8:5));
   particle.style.width=size+'px';
   particle.style.height=size+'px';
   particle.style.background=colors[i%colors.length];
   fragment.append(particle);
-  pieces.push({particle,x:Math.round(Math.cos(angle)*distance),y:Math.round(Math.sin(angle)*distance)});
+  pieces.push({particle,x:Math.round(Math.cos(angle)*distance*(sweep?1.6:1)),y:Math.round(Math.sin(angle)*distance*(sweep ? .36 : 1)),delay:finale?i%3*75:0});
  }
  layer.append(fragment);
- for(const {particle,x,y} of pieces){
+ for(const {particle,x,y,delay} of pieces){
   const animation=particle.animate([
    {transform:'translate(0,0) rotate(0deg)',opacity:0},
    {opacity:1,offset:.1},
    {transform:'translate('+x+'px,'+y+'px) rotate(90deg)',opacity:0}
-  ],{duration:(finale?780:320)+Math.random()*(finale?540:290),easing:'cubic-bezier(.12,.64,.4,1)'});
+  ],{duration:(finale?780:320)+Math.random()*(finale?540:290),delay,easing:'cubic-bezier(.12,.64,.4,1)'});
   animation.onfinish=()=>particle.remove();
  }
 }
@@ -334,7 +371,8 @@ function finish(won,reason){
  if(won)emitParticles('victory');
  showPanel('result');
  get('resultTitle').textContent=won?'보스 격파!':reason;
- get('resultLine').textContent='공격 방어 '+blocked+'회 · 남은 시간 '+remaining+'초 · 완성한 문장 '+phraseIndex+' / '+phrases.length;
+ const spent=Math.min(level.duration,Math.max(0,Math.ceil((performance.now()-expires+level.duration*1000)/1000)));
+ get('resultLine').textContent='소요 시간 '+spent+'초 · 공격 방어 '+blocked+'회 · 완성한 문장 '+phraseIndex+' / '+phrases.length;
  get('resultTitle').focus();
 }
 function resolveGuard(success,now){
@@ -347,6 +385,7 @@ function resolveGuard(success,now){
   health--;
   renderHealth();
   showEffect('hurt');
+  emitParticles(attack.effect);
   emitParticles('hurt');
   if(!health){finish(false,'체력 소진');return}
   showMessage('피격! 이어서 입력하세요.');
