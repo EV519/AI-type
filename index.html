@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>type.ai — AI와 함께하는 타이핑 연습</title>
 <meta name="theme-color" content="#f5f2eb">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
 :root{--bg:#f5f2eb;--surface:#fffefa;--surface-2:#f7f4ed;--ink:#29332d;--muted:#8c8a7e;--line:#e5ded1;--green:#477b60;--green-soft:#e0ebe0;--orange:#dba77f;--shadow:0 18px 50px #4c412a0d}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--ink);font-family:Manrope,'Noto Sans KR',sans-serif;background:radial-gradient(ellipse at 8% 5%,#f2e1ce 0,transparent 29%),radial-gradient(ellipse at 96% 75%,#e4eee2 0,transparent 31%),var(--bg);transition:background .2s,color .2s}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;background:radial-gradient(ellipse at 8% 5%,#f2e1ce 0,transparent 29%),radial-gradient(ellipse at 96% 75%,#e4eee2 0,transparent 31%),var(--bg);transition:background .2s,color .2s}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:radial-gradient(#a99c8540 .8px,transparent .8px);background-size:18px 18px;mask-image:linear-gradient(to bottom,#000,transparent 80%)}
 button{font:inherit}
 .topbar{height:76px;border-bottom:1px solid #dcd5c8a8;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3.4vw,52px);position:relative;z-index:2}
@@ -37,17 +37,17 @@ button{font:inherit}
 .new-btn{background:#fffefa;border:1px solid #ded6c8;border-radius:30px;padding:10px 14px;color:#555c52;cursor:pointer;font-size:12px;white-space:nowrap}
 .new-btn:hover{border-color:#aac3ad;background:#f7f6ef}
 .mode-meta{display:flex;align-items:center;gap:9px;color:#8f8b80;font-size:11px;min-width:0}
-.current-count{font-family:'DM Mono',monospace;color:#9a9487}
+.current-count{font-variant-numeric:tabular-nums;color:#9a9487}
 .type-area{margin-top:14px;border:1px solid #e5ded2;border-radius:20px;background:linear-gradient(145deg,#fffefa,#fbfaf6);height:280px;min-height:240px;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s}
 .type-area:focus-within{border-color:#afc7b1;box-shadow:0 0 0 3px #477b600d}
-.typing-guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:left;padding:28px clamp(18px,3vw,38px);box-sizing:border-box;font-family:'Noto Sans KR',sans-serif;font-size:clamp(19px,1.65vw,27px);line-height:1.95;letter-spacing:-.45px;color:#34313a;pointer-events:none;user-select:none;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+.typing-guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:left;padding:28px clamp(18px,3vw,38px);box-sizing:border-box;font-family:inherit;font-size:clamp(19px,1.65vw,27px);line-height:1.95;letter-spacing:-.45px;color:#34313a;pointer-events:none;user-select:none;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
 .typing-guide-content{display:block;width:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;tab-size:4}
 .typed-correct{color:#18a957;font-weight:650}.typed-wrong{color:#e84555;font-weight:600;text-decoration:none}.untyped{color:#34313a;font-weight:500}
 .typing-guide-content span{white-space:inherit}.typing-guide-content .space-char{display:inline-block;box-sizing:border-box;width:.55em;min-width:.55em;white-space:pre;vertical-align:baseline}.custom-caret{display:inline-block;position:relative;width:2px;height:.9em;vertical-align:-.08em;background:var(--green);border-radius:2px;margin:0 1px;animation:blink 1s steps(2,start) infinite}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-.typing-input{position:relative;z-index:2;width:100%;height:100%;min-height:100%;display:block;resize:none;overflow:hidden;box-sizing:border-box;border:0;outline:0;border-radius:20px;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent;padding:28px clamp(18px,3vw,38px);font-family:'Noto Sans KR',sans-serif;font-size:clamp(19px,1.65vw,27px);line-height:1.95;letter-spacing:-.45px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;tab-size:4;box-shadow:none}
+.typing-input{position:relative;z-index:2;width:100%;height:100%;min-height:100%;display:block;resize:none;overflow:hidden;box-sizing:border-box;border:0;outline:0;border-radius:20px;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent;padding:28px clamp(18px,3vw,38px);font-family:inherit;font-size:clamp(19px,1.65vw,27px);line-height:1.95;letter-spacing:-.45px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;tab-size:4;box-shadow:none}
 .input-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 3px 0;color:#979183;font-size:11px}
-.mono{font-family:'DM Mono',monospace}
+.mono{font-variant-numeric:tabular-nums}
 .controls-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:13px}
 .segment-set{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .control-label{font-size:11px;color:#898579;margin-right:2px}
@@ -69,19 +69,11 @@ button{font:inherit}
 .stat:hover{transform:translateY(-2px);border-color:#d9e0d3}
 .stat-label{font-size:10px;letter-spacing:1.2px;color:#898579}
 .stat-value{display:flex;align-items:baseline;justify-content:center;gap:2px;line-height:1.1;color:#303a32}
-.stat-value strong{font-size:clamp(18px,1.7vw,24px);font-weight:800;letter-spacing:-.8px;font-family:'DM Mono',monospace}
+.stat-value strong{font-size:clamp(18px,1.7vw,24px);font-weight:800;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
 .stat-value small{font-size:12px;font-weight:700;color:#777a6e}
 .stat-caption{font-size:10px;color:#a29b8f}
 .progress-track{height:5px;margin:12px 2px 0;border-radius:10px;background:#e9e3d8;overflow:hidden}
 .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#4e8b68,#b6cda6);border-radius:10px;transition:width .18s}
-.shelf-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:27px 4px 13px}
-.shelf-head h2{margin:0;font-size:15px}.shelf-head p{margin:0;color:#928d81;font-size:11px}
-.shelf{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
-.shelf-card{padding:0;overflow:hidden;border:1px solid #e8e1d5;border-radius:14px;background:#fffefa;color:#434a40;text-align:left;cursor:pointer;min-width:0;transition:transform .18s,border-color .18s,box-shadow .18s}
-.shelf-card:hover,.shelf-card.selected{transform:translateY(-2px);border-color:#a9c4ad;box-shadow:0 8px 20px #51432a0d}
-.shelf-card.selected{outline:2px solid #c6dcc8;outline-offset:0}
-.shelf-card .shelf-art{display:block;position:relative;width:100%;aspect-ratio:1.55/1;background-color:#18232d;background-repeat:no-repeat;overflow:hidden}
-.shelf-card span{display:block;padding:9px 9px 10px;font-size:10px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mode-note{font-size:10px;color:#aaa396;margin:15px 4px 0;line-height:1.7}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);opacity:0;pointer-events:none;background:#263b2e;color:white;border-radius:24px;padding:11px 17px;font-size:12px;box-shadow:0 12px 28px #2437282b;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
 body.dark{--bg:#101711;--surface:#18221a;--surface-2:#202b22;--ink:#edf1e8;--muted:#a5b09e;--line:#344135;background:radial-gradient(ellipse at 10% 0,#314332 0,transparent 35%),#101711;color:var(--ink)}
@@ -147,44 +139,261 @@ body.dark .bg-choice.active{background:#344f39;color:#eef5e9;border-color:#6d9b7
 .art-panel .hero-art{position:absolute;inset:0;width:100%;height:100%;min-height:420px;background-color:#18232d;background-repeat:no-repeat;transition:opacity .25s ease;will-change:background-position}
 @media(max-width:760px){.art-panel .hero-art{min-height:0}}
 
+/* Practice controls and motion */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--focus:#397b5d}
+body.dark{--focus:#9cd3ac}
+.shell{max-width:1360px}
+.workspace{padding:clamp(10px,1.6vw,23px)}
+.work-grid{gap:clamp(10px,1.7vw,24px)}
+.practice-panel{padding-inline:clamp(4px,1vw,14px)}
+.mode-tabs{padding:3px;border:1px solid var(--line);border-radius:16px;background:var(--surface-2)}
+.mode-btn.active:hover{background:var(--green);color:white}
+.new-btn{display:inline-flex;align-items:center;gap:7px;transition:background .18s,border-color .18s,transform .18s var(--ease-out)}
+.new-btn:active,.mode-btn:active,.seg:active,.size-btn:active{transform:scale(.97)}
+.new-btn svg{width:15px;height:15px;transition:transform .28s var(--ease-out)}
+@media(hover:hover){.new-btn:hover svg{transform:rotate(-28deg)}}
+button:focus-visible,.brand:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.type-area:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 16%,transparent)}
+.custom-caret{opacity:0;animation:none}
+.type-area:focus-within .custom-caret{opacity:1;animation:blink 1.15s step-end infinite}
+.art-panel .hero-art{will-change:auto;transition:none}
+.stats-section .stat{align-items:flex-start;padding-inline:clamp(9px,1.4vw,19px)}
+.stat-value{font-variant-numeric:tabular-nums}
+.stat:hover{transform:none}
+@media(hover:hover){.shelf-card:hover .shelf-art{filter:brightness(1.1)}}
+body.dark[data-background]{background:radial-gradient(ellipse at 10% 0,#314332 0,transparent 35%),#101711}
+body.dark[data-background] .workspace{background:#182019ee;border-color:var(--line)}
+body.dark[data-background] .type-area{background:#1b261d;border-color:var(--line)}
+body.dark[data-background] .type-area:focus-within{border-color:var(--focus)}
+body.dark[data-background] .stat,body.dark[data-background] .shelf-card{background:#202b22;border-color:var(--line)}
+body.dark .typed-wrong{color:#ff7d86}
+body.dark .untyped{color:#aab7a7}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}
+/* Let the practice text set the visual hierarchy. */
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:root{--quiet:#6d6c61;--prompt:#303833}
+body.dark{--quiet:#acb9a8;--prompt:#d3ded1}
+.shell{max-width:1240px}
+.topbar{height:68px;border-color:var(--line)}
+.logo{letter-spacing:-.055em}
+.workspace{border-radius:26px}
+.work-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:stretch}
+.practice-panel{padding-block:5px 4px}
+.mode-meta{display:flex;margin-top:11px}
+.current-count,.input-foot,.control-label,.shelf-head p,.stat-label,.stat-caption,.background-title{color:var(--quiet)}
+.current-count{font-size:11px;letter-spacing:.07em}
+.type-area{margin-top:8px;border-radius:16px}
+.typing-guide,.typing-input{border-radius:16px;letter-spacing:-.025em}
+.typing-guide .untyped{color:var(--prompt)}
+.typing-guide .typed-correct{color:#23754e}
+.typing-guide .typed-wrong{color:#be3345}
+body.dark .typing-guide .untyped{color:var(--prompt)}
+body.dark .typing-guide .typed-correct{color:#9ce2b2}
+body.dark .typing-guide .typed-wrong{color:#ff8792}
+.art-panel{min-height:0;border-radius:17px}
+.art-panel .hero-art{min-height:0}
+.previous-art{position:absolute;inset:0;pointer-events:none}
+.stats-section{display:grid;gap:10px}
+.stats-heading,.progress-track{grid-column:1/-1;margin:0}
+.stats-section .stat{box-shadow:none;background:var(--surface-2);border-color:var(--line);border-radius:12px}
+.progress-track{height:4px}
+body.dark .pill{background:var(--surface-2);color:var(--ink)}
+body.dark .pill.active{background:#344f39;border-color:#6d9b72}
+/* Flat desktop surfaces keep the illustration and text in focus. */
+@media(min-width:761px){
+ body,body[data-background="cream"]{background:#f5f2eb}
+ body[data-background="sage"]{background:#eaf0e7}
+ body[data-background="lavender"]{background:#f0edf8}
+ body[data-background="peach"]{background:#f7ece3}
+ body[data-background="sky"]{background:#eaf2f6}
+ body.dark[data-background]{background:#101711}
+ body::before{display:none}
+ .workspace{border:0;background:none!important;box-shadow:none;padding:0;overflow:visible}
+ .work-grid{gap:32px}
+ .art-panel,.type-area,.typing-input,.typing-guide{border-radius:8px}
+ .type-area{background:var(--surface)!important}
+ .mode-tabs{background:none;border:0;padding:0;border-radius:0}
+ .mode-btn{border-radius:4px}
+ .mode-btn.active,.mode-btn.active:hover{background:var(--green-soft);color:#315d43;box-shadow:none}
+ body.dark .mode-btn.active,body.dark .mode-btn.active:hover{background:#344f39;color:#e8f2e4}
+ .new-btn,.pill,.bg-choice,.segmented,.text-size,.option-btn,.seg,.size-btn{border-radius:6px}
+ .stats-section{margin-top:24px;border-color:var(--line)}
+ .stats{gap:0}
+ .stats-section .stat{background:none;border:0;border-radius:0}
+ .stats-section .stat+.stat{border-left:1px solid var(--line)}
+}
+/* Keep each illustration at its native framing on desktop. */
+@media(min-width:761px){
+ .topbar,.shell{width:94%;max-width:none;padding-inline:clamp(20px,3vw,76px)}
+ .background-bar{margin:0 0 20px}
+ .work-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:clamp(20px,2vw,42px)}
+ .art-panel{aspect-ratio:16/9}
+ .practice-panel{padding:0}
+ .mode-tabs{gap:10px;border-bottom:1px solid var(--line)}
+ .mode-btn{position:relative;padding:10px 6px;border:0;border-radius:0}
+ .mode-btn.active,.mode-btn.active:hover,
+ body.dark .mode-btn.active,body.dark .mode-btn.active:hover{
+  background:transparent;color:var(--ink)
+ }
+ .mode-btn::after{
+  content:"";position:absolute;bottom:-1px;inset-inline:0;height:2px;background:var(--focus);
+  opacity:0;transform:scaleX(.45);transition:opacity .16s,transform .2s var(--ease-out)
+ }
+ .mode-btn.active::after{opacity:1;transform:scaleX(1)}
+ .type-area{min-height:176px;flex:1 0 auto}
+ .stats-section .stat{padding-block:10px}
+}
+.art-panel .hero-art,.previous-art{background-size:cover;background-position:center;background-repeat:no-repeat}
+.background-swatches{display:inline-flex;align-items:center;gap:2px;padding:2px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.background-swatches .bg-choice,.dark .background-swatches .bg-choice{display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:4px;background:transparent;box-shadow:none;transform:none}
+.background-swatches .bg-choice i{width:16px;height:16px}
+.background-swatches .bg-choice:hover i{border-color:var(--focus)}
+.background-swatches .bg-choice.active i{box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--focus)}
+.background-swatches .bg-choice:focus-visible{outline-offset:-1px}
+@media(min-width:761px){
+ body[data-mode="movie"]{--scene-accent:#9a4f38;--scene-glow:#e8ae7860}
+ body[data-mode="news"]{--scene-accent:#2c6d91;--scene-glow:#82c8eb55}
+ body.dark[data-mode="movie"]{--scene-accent:#f7ad83;--scene-glow:#a55a333d}
+ body.dark[data-mode="news"]{--scene-accent:#8ed3f2;--scene-glow:#448bbb35}
+ .shell::before{
+  content:"";position:absolute;inset:0 16% 0 0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 12% 11%,var(--scene-glow,transparent),transparent 68%);
+ }
+ .topbar::after,.art-panel::after{
+  content:"";position:absolute;pointer-events:none
+ }
+ .topbar::after{
+  left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--scene-accent),transparent);
+  opacity:.55
+ }
+ .art-panel{
+  box-shadow:0 0 0 1px #ffffff30,0 12px 30px #14211922;
+  animation:panel-in .36s var(--ease-out) both
+ }
+ .art-panel::after{
+  inset:0;border-radius:inherit;border:1px solid #ffffff3d;
+  background:linear-gradient(145deg,#ffffff0f,transparent 38%,transparent 70%,#101c1a29);
+ }
+ .practice-panel{animation:panel-in .36s var(--ease-out) .025s both}
+ .stats-section{animation:panel-in .36s var(--ease-out) .045s both}
+ .stat-value strong{font-size:clamp(18px,1.5vw,22px)}
+ .mode-btn::after{background:var(--scene-accent,var(--focus))}
+ .new-btn{transition:background .18s,border-color .18s,box-shadow .22s,transform .18s var(--ease-out)}
+ .new-btn:hover{box-shadow:0 2px 8px #14211914}
+ .progress-track{height:5px}
+ .progress-fill{background:linear-gradient(90deg,var(--focus),var(--scene-accent,var(--focus)))}
+ .type-area.completed{animation:finished-ring .4s var(--ease-out)}
+}
+@keyframes panel-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes finished-ring{
+ 0%{box-shadow:0 0 0 0 var(--scene-glow)}
+ 45%{box-shadow:0 0 0 3px var(--scene-glow)}
+ 100%{box-shadow:0 0 0 5px transparent}
+}
+.scene-caption{
+ position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;align-items:end;justify-content:space-between;
+ padding:32px 16px 14px;background:linear-gradient(transparent,#0b1119bf);color:#fff;pointer-events:none
+}
+.scene-caption-title{font-size:17px;font-weight:750;letter-spacing:-.035em}
+.scene-caption .current-count{color:#fff;font-size:12px}
+@media(min-width:761px){
+ .topbar .logo{font-size:32px}
+ .topbar .logo span{color:var(--scene-accent,var(--focus))}
+ .shell::before{
+  inset:-28px -3% -20px;opacity:.55;
+  background:
+   radial-gradient(ellipse at 19% 22%,var(--scene-glow,transparent),transparent 57%),
+   radial-gradient(ellipse at 88% 59%,var(--scene-glow,transparent),transparent 46%);
+ }
+ .art-panel{border-radius:16px}
+ .art-panel::after{
+  inset:0;border:1px solid #ffffff25;border-radius:inherit;background:none;
+ }
+ .scene-caption{padding:64px 26px 24px}
+ .scene-caption-title{font-size:clamp(21px,2vw,32px)}
+ .scene-caption .current-count{font-size:13px}
+ .practice-panel{
+  padding:14px;border:1px solid color-mix(in srgb,var(--scene-accent) 24%,var(--line));
+  border-radius:16px;background:color-mix(in srgb,var(--surface) 84%,transparent);
+  box-shadow:0 12px 38px #1721170d;gap:2px
+ }
+ .panel-head{margin-bottom:5px}
+ .type-area{border-radius:10px}
+ .new-btn{
+  color:var(--ink);border-color:color-mix(in srgb,var(--scene-accent) 48%,var(--line));
+  background:color-mix(in srgb,var(--scene-glow) 48%,var(--surface));
+ }
+ .new-btn:hover{border-color:var(--scene-accent)}
+ .stats-section{padding-top:12px}
+ .stats-section .stat{
+  padding-block:12px;border-top:1px solid color-mix(in srgb,var(--scene-accent) 30%,var(--line));
+  background:linear-gradient(180deg,color-mix(in srgb,var(--scene-glow) 37%,transparent),transparent);
+ }
+ .stats-section .stat:first-child{border-radius:9px 0 0 9px}
+ .stats-section .stat:last-child{border-radius:0 9px 9px 0}
+ .stats-section .stat-value strong{font-size:clamp(21px,1.65vw,26px)}
+ .stats-section .stat:hover .stat-value{color:var(--scene-accent)}
+ .stat-value{transition:color .18s}
+ .progress-fill{box-shadow:none}
+}
+@property --scene-glow{
+ syntax:"<color>";inherits:true;initial-value:transparent
+}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+ body{transition:color .2s,--scene-glow .34s ease}
+}
+.boss-link{
+ display:inline-flex;align-items:center;min-height:34px;padding:7px 12px;border:1px solid #583a80;
+ border-radius:7px;background:#281a3d;color:#fff3ff;font-size:13px;font-weight:750;text-decoration:none;
+ transition:background .2s,box-shadow .2s
+}
+.boss-link:hover{background:#3c2659;box-shadow:0 2px 12px #694b8e40}
+.boss-link:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 </style>
 </head>
 <body>
 <header class="topbar">
- <a class="brand" href="#" aria-label="type.ai home"><span class="logo">type.ai<span>_</span></span><span class="tagline">AI와 함께하는 타이핑 연습</span></a>
+ <a class="brand" href="#" aria-label="type.ai home"><span class="logo">type.ai<span>_</span></span></a>
  <div class="top-actions">
+  <a class="boss-link" href="./boss.html">타자 보스전</a>
   <button class="pill active" id="langKo" data-lang="ko">한국어</button>
   <button class="pill" id="langEn" data-lang="en">English</button>
   <button class="pill" id="themeToggle" aria-label="테마 바꾸기">☼</button>
  </div>
 </header>
 <main class="shell">
- <div class="background-bar" aria-label="사이트 배경 선택">
+ <div class="background-bar" role="group" aria-label="사이트 배경 선택">
   <span class="background-title">배경</span>
-  <button class="bg-choice active" type="button" data-bg="cream" aria-label="크림 배경" title="크림"><i style="--swatch:#f5f2eb"></i><span>크림</span></button>
-  <button class="bg-choice" type="button" data-bg="sage" aria-label="세이지 배경" title="세이지"><i style="--swatch:#e7eee4"></i><span>세이지</span></button>
-  <button class="bg-choice" type="button" data-bg="lavender" aria-label="라벤더 배경" title="라벤더"><i style="--swatch:#eeebf8"></i><span>라벤더</span></button>
-  <button class="bg-choice" type="button" data-bg="peach" aria-label="피치 배경" title="피치"><i style="--swatch:#f7e8dc"></i><span>피치</span></button>
-  <button class="bg-choice" type="button" data-bg="sky" aria-label="하늘 배경" title="하늘"><i style="--swatch:#e5eff5"></i><span>하늘</span></button>
+  <div class="background-swatches">
+  <button class="bg-choice active" type="button" data-bg="cream" aria-label="크림 배경" title="크림"><i style="--swatch:#f5f2eb"></i></button>
+  <button class="bg-choice" type="button" data-bg="sage" aria-label="세이지 배경" title="세이지"><i style="--swatch:#e7eee4"></i></button>
+  <button class="bg-choice" type="button" data-bg="lavender" aria-label="라벤더 배경" title="라벤더"><i style="--swatch:#eeebf8"></i></button>
+  <button class="bg-choice" type="button" data-bg="peach" aria-label="피치 배경" title="피치"><i style="--swatch:#f7e8dc"></i></button>
+  <button class="bg-choice" type="button" data-bg="sky" aria-label="하늘 배경" title="하늘"><i style="--swatch:#e5eff5"></i></button>
+  </div>
  </div>
  <section class="workspace">
   <div class="work-grid">
    <div class="art-panel">
     <div id="heroArt" class="hero-art" role="img" aria-label="현재 영화 문장에 어울리는 AI 장면"></div>
+    <div class="scene-caption" aria-hidden="true"><span class="scene-caption-title" id="sceneCaption">영화 대사</span><span class="current-count" id="sentenceCount">01 / 20</span></div>
    </div>
    <div class="practice-panel">
     <div class="panel-head">
-     <div class="mode-tabs" role="tablist" aria-label="연습 주제">
+     <div class="mode-tabs" role="group" aria-label="연습 주제">
       <button class="mode-btn active" data-mode="movie">▣ 영화 장면</button>
-      <button class="mode-btn" data-mode="news">▤ 뉴스</button>
-      <button class="mode-btn" data-mode="ai">✦ AI 랜덤</button>
+      <button class="mode-btn" data-mode="news">뉴스</button>
      </div>
-     <button class="new-btn" id="newSentence">⟳ 다른 문장</button>
+     <button class="new-btn" id="newSentence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.36-6.36L21 8m0-5v5h-5m5 4A9 9 0 0 1 5.64 18.36L3 16m0 5v-5h5"/></svg>다른 문장</button>
     </div>
-    <div class="mode-meta"><span class="current-count" id="sentenceCount">01 / 20</span></div>
+    <span class="visually-hidden" id="currentPrompt"></span>
     <div class="type-area" id="typeArea">
      <div class="typing-guide" id="typingGuide" aria-hidden="true"><div class="typing-guide-content"><span class="untyped">한 문장씩 천천히 입력하며 리듬을 만들어 보자.</span></div></div>
-     <textarea id="typingInput" class="typing-input" aria-label="제시된 문장을 입력하세요" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+     <textarea id="typingInput" class="typing-input" aria-label="제시된 문장을 입력하세요" aria-describedby="currentPrompt" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
     </div>
     <div class="input-foot"><span>◷ <span class="mono" id="timer">00:00</span></span><span><span class="mono" id="charCount">0</span> / <span class="mono" id="totalCount">31</span>자</span></div>
     <div class="controls-row">
@@ -209,7 +418,7 @@ body.dark .bg-choice.active{background:#344f39;color:#eef5e9;border-color:#6d9b7
    </div>
   </div>
   <section class="stats-section" aria-label="타이핑 기록">
-   <div class="stats-heading"><span>타이핑 기록</span><span class="live"><i></i> LIVE</span></div>
+   <div class="stats-heading"><span>타이핑 기록</span></div>
    <div class="stats">
     <div class="stat"><span class="stat-label">WPM</span><div class="stat-value"><strong id="wpm">0</strong></div><span class="stat-caption">단어/분</span></div>
     <div class="stat"><span class="stat-label">CPM</span><div class="stat-value"><strong id="cpm">0</strong></div><span class="stat-caption">글자/분</span></div>
@@ -219,11 +428,7 @@ body.dark .bg-choice.active{background:#344f39;color:#eef5e9;border-color:#6d9b7
    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
   </section>
  </section>
- <section class="shelf-section">
-  <div class="shelf-head"><div><h2>다른 문장 보기</h2><p>문장을 누르면 해당 이미지와 함께 바로 연습할 수 있어.</p></div><p id="shelfCaption">문장마다 다른 장면</p></div>
-  <div class="shelf" id="sentenceShelf"></div>
-  <p class="mode-note">영화 연습은 영화 장면을 바탕으로 다시 쓴 창작 문장이고, 뉴스 연습은 기사체로 구성한 문장이야. 이미지는 문장 주제에 맞춰 브라우저에서 자동 생성해.</p>
- </section>
+ <p class="mode-note">영화 대사는 창작 문장이고, 뉴스 문장은 기사체 예시예요. 모드 이미지는 생성형 이미지예요.</p>
 </main>
 <div class="toast" id="toast"></div>
 <script>
@@ -307,45 +512,6 @@ long:[
 ],
 words:["재난 대응","의료 영상","보행 환경","디지털 교육","친환경 교통","스마트 관리","온라인 민원","도시 숲","정보 판별","해외 진출","배터리 재활용","지역 축제","개인정보 보호","문화 공간","공공 자전거","청년 창업","해양 쓰레기","재난 알림"]
 },
-ai:{
-short:[
-"인공지능은 질문을 잘 정의할수록 더 유용한 답을 만들 수 있다.",
-"작은 모델도 데이터와 목적에 따라 큰 가치를 제공할 수 있다.",
-"기술의 편리함을 누리려면 결과를 검토하는 습관도 필요하다.",
-"AI 도구는 반복 작업을 줄이고 창의적인 선택에 시간을 돌려준다.",
-"좋은 프롬프트는 문제의 맥락과 원하는 결과를 분명하게 설명한다.",
-"새로운 기능을 시험할 때는 성공뿐 아니라 실패 사례도 기록하자.",
-"사람의 판단과 자동화 도구가 협력할 때 더 나은 결과가 나온다.",
-"생성형 AI의 결과는 출처와 정확성을 확인한 뒤 활용해야 한다.",
-"데이터를 정리하는 과정은 모델을 선택하는 일만큼 중요하다.",
-"작은 실험을 반복하면 복잡한 기술도 차근차근 이해할 수 있다.",
-"AI와 함께 일할 때는 목표와 책임을 먼저 정하는 편이 좋다.",
-"자동화는 속도를 높이지만 예외 상황을 살피는 과정도 필요하다.",
-"문제를 여러 단계로 나누면 AI와 협업하기 쉬워진다.",
-"새로운 아이디어는 정확한 질문과 다양한 시도에서 시작된다.",
-"AI 시스템은 편리함과 함께 안전한 사용 원칙도 고려해야 한다.",
-"모델의 한계를 이해하면 도구를 더 적절하게 선택할 수 있다.",
-"반복해서 개선한 질문은 원하는 결과에 더 가까워질 수 있다.",
-"사람의 창의성과 AI의 속도를 결합해 새로운 작업 방식을 만든다.",
-"기술을 배울 때는 원리를 이해하고 직접 결과를 확인하는 것이 중요하다.",
-"좋은 데이터와 명확한 기준은 믿을 만한 결과의 출발점이다."
-],
-long:[
-"생성형 인공지능은 글과 이미지, 코드 등 다양한 형태의 결과를 만들 수 있다. 그러나 결과가 자연스럽게 보인다고 해서 항상 정확한 것은 아니므로, 중요한 정보는 원문 자료를 확인하고 사용 목적에 맞게 검토하는 과정이 필요하다.",
-"AI 도구를 잘 활용하려면 먼저 해결하려는 문제를 구체적으로 정의해야 한다. 입력 자료와 제약 조건, 원하는 결과의 형태를 명확히 설명하면 불필요한 반복을 줄이고 결과를 비교하기도 쉬워진다.",
-"모델의 성능은 알고리즘만으로 결정되지 않는다. 데이터의 품질과 평가 방법, 실제 사용 환경이 결과에 영향을 주기 때문에 여러 조건에서 시험하고 실패 사례를 기록하는 과정이 신뢰성을 높이는 데 도움이 된다.",
-"업무 자동화는 반복적인 단계를 줄여 사람이 더 중요한 판단에 집중하도록 도울 수 있다. 다만 예상하지 못한 입력이나 예외 상황이 발생할 수 있으므로, 자동화 뒤에도 결과를 확인하고 필요할 때 개입하는 절차를 마련해야 한다.",
-"이미지 생성 도구를 이용하면 하나의 문장을 다양한 시각적 장면으로 표현할 수 있다. 원하는 분위기와 구도, 색감 같은 조건을 구체적으로 정하고 결과를 비교하면 같은 주제에서도 서로 다른 아이디어를 탐색할 수 있다.",
-"AI와 협업하는 과정에서는 빠른 결과보다 검증 가능한 결과가 중요할 때가 많다. 모델이 제시한 설명을 다른 자료와 비교하고 근거가 불분명한 부분을 표시하면 오류가 최종 결과에 포함될 가능성을 줄일 수 있다.",
-"데이터를 준비하는 일은 인공지능 프로젝트의 기초가 된다. 중복과 누락을 점검하고 자료가 만들어진 맥락을 이해하면 모델의 결과를 더 정확하게 해석할 수 있으며, 개인정보와 사용 권한을 확인하는 과정도 빼놓을 수 없다.",
-"새로운 AI 기능을 평가할 때는 가장 인상적인 사례만 보지 않는 것이 좋다. 다양한 입력으로 반복 시험하고, 어떤 조건에서 결과가 달라지는지 기록하면 기술의 강점과 한계를 균형 있게 파악할 수 있다.",
-"사람과 인공지능이 함께 일할 때 각자의 역할을 분명히 정하면 협업이 쉬워진다. 모델은 초안과 대안을 빠르게 제시하고, 사람은 맥락과 책임, 최종 품질을 검토하는 방식으로 작업 과정을 설계할 수 있다.",
-"좋은 질문을 만드는 일은 단순히 문장을 길게 쓰는 것이 아니다. 중요한 배경과 목표, 피해야 할 조건을 짧고 분명하게 전달하면 AI가 문제를 이해하는 데 도움이 되고, 결과를 수정하는 횟수도 줄어들 수 있다.",
-"생성형 모델을 교육에 활용할 때는 답을 그대로 받아들이기보다 풀이 과정을 질문하고 자료를 비교하는 습관이 중요하다. 학습자는 도구가 제안한 설명을 검토하면서 자신의 이해를 확인하고 부족한 부분을 찾아낼 수 있다.",
-"AI 서비스를 설계할 때는 성능과 편리함 외에도 접근성과 안전을 함께 고려해야 한다. 다양한 이용자가 같은 기능을 사용할 수 있는지 확인하고, 민감한 정보를 보호하며, 오류가 발생했을 때 설명과 수정 경로를 제공하는 것이 바람직하다."
-],
-words:["생성형 모델","프롬프트 설계","데이터 품질","모델 평가","이미지 생성","자동화","검증 과정","학습 데이터","협업 도구","문맥 이해","안전 설계","알고리즘","추론 과정","사용자 피드백","정보 보호","결과 비교","모델 한계","창의적 실험"]
-}
 },
 en:{
 movie:{
@@ -426,53 +592,12 @@ long:[
 ],
 words:["emergency plans","medical imaging","safe streets","digital literacy","clean transport","smart systems","online services","urban green space","source checking","global markets","battery recycling","local festival","data privacy","cultural venue","public bikes","young founders","marine litter","emergency alerts"]
 },
-ai:{
-short:[
-"AI becomes more useful when a question is defined clearly.",
-"A small model can still be valuable when matched to the right task.",
-"Convenient technology also requires a habit of reviewing its output.",
-"AI tools can reduce repetitive work and make room for creative choices.",
-"A good prompt explains the context and the result you need.",
-"When testing a feature, record failures as well as successes.",
-"People and automation can achieve more when their roles are clear.",
-"Generated content should be checked for sources and accuracy before use.",
-"Organizing data can matter as much as choosing a model.",
-"Small experiments make complex technology easier to understand.",
-"Set a goal and clear responsibilities before working with an AI tool.",
-"Automation speeds up a workflow, but exceptions still need attention.",
-"Breaking a problem into stages can make AI collaboration easier.",
-"New ideas often begin with precise questions and varied experiments.",
-"Safe AI use requires more than convenient features.",
-"Understanding a model's limits helps you choose the right tool.",
-"Improved prompts can bring results closer to the intended outcome.",
-"Combining human creativity with AI speed can reshape a workflow.",
-"Learning the principle and checking the result are both important.",
-"Reliable outcomes begin with useful data and clear evaluation criteria."
-],
-long:[
-"Generative AI can produce different kinds of output, including text, images and code. A fluent result is not necessarily accurate, so important information should be checked against original sources and reviewed for its intended use.",
-"Effective AI use begins with a specific definition of the problem. Explaining the input, constraints and desired format reduces unnecessary repetition and makes it easier to compare results.",
-"Model performance depends on more than an algorithm. Data quality, evaluation methods and the real environment all influence outcomes, so testing varied conditions and recording failures helps build reliability.",
-"Workflow automation can reduce repetitive steps and free people to focus on decisions that require judgment. Unexpected inputs can still occur, so automated processes need a clear way to review results and handle exceptions.",
-"Image generation tools can turn one sentence into many visual interpretations. Describing mood, composition and color helps explore different ideas within the same topic and makes comparisons more useful.",
-"When people collaborate with AI, verifiable results can matter more than quick answers. Comparing an explanation with other sources and marking uncertain claims reduces the chance that errors enter the final work.",
-"Preparing data is a foundation of any AI project. Checking duplicates, missing values and context makes results easier to interpret, while privacy and permission checks remain essential.",
-"When evaluating a new AI feature, do not focus only on the most impressive example. Repeating tests with different inputs can show the conditions in which results change and reveal both strengths and limits.",
-"Human and AI collaboration becomes clearer when each role is explicit. A model can draft options quickly, while people review context, responsibility and final quality before work is delivered.",
-"A good prompt is not simply a long prompt. Briefly explaining the background, goal and constraints helps the system understand the task and can reduce the number of revisions needed.",
-"In education, AI is more helpful when learners ask why an answer works instead of accepting it immediately. Comparing explanations and checking evidence helps students assess their understanding and find gaps.",
-"AI services should consider access and safety alongside performance. Testing with varied users, protecting sensitive data and providing clear ways to explain or correct an error can make the experience more trustworthy."
-],
-words:["generative model","prompt design","data quality","model evaluation","image generation","automation","verification","training data","collaboration tool","context awareness","safe design","algorithm","reasoning","user feedback","data privacy","result comparison","model limits","creative testing"]
-}
 }
 };
 
 let mode='movie', lang='ko', lengthMode='short', current=-1, startedAt=null, interval=null, done=false, ignoreCase=false, ignorePunctuation=false, fontSize=23, composing=false;
 const el=id=>document.getElementById(id);
 const decks=new Map();
-const modeNames={movie:'영화 장면',news:'뉴스',ai:'AI 랜덤'};
-const modeDescriptions={movie:'영화 장면에서 영감을 받은 창작 문장',news:'뉴스 주제를 바탕으로 구성한 연습 문장',ai:'AI와 기술에 관한 다양한 창작 문장'};
 function list(){return bank[lang][mode][lengthMode]}
 function makeDeck(){
  const arr=list(), key=lang+'|'+mode+'|'+lengthMode;
@@ -533,192 +658,110 @@ function renderGuide(val,target){
  }
  el('typingGuide').innerHTML='<div class="typing-guide-content">'+out+'</div>';
 }
-function layoutText(){const g=el('typingGuide').querySelector('.typing-guide-content');if(!g)return;const h=Math.max(210,Math.ceil(g.getBoundingClientRect().height)+54);el('typeArea').style.height=h+'px';el('typingInput').style.height=h+'px'}
-function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-function makeRng(seed){let x=seed||1;return function(){x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}}
-function generatedArt(sentence, category, size){
- const seed=hash(category+'|'+sentence),rnd=makeRng(seed),txt=String(sentence).toLowerCase();
- const palettes=[
-  ['#f3caa6','#b96e58','#2d4248','#f8d889','#fff0d8','#709b89'],
-  ['#d8e7e2','#80a99d','#29434c','#f0c27a','#f5e9d4','#ce8c75'],
-  ['#d6d9ef','#7789ae','#252d47','#eac38c','#faf0dc','#bb8aab'],
-  ['#f0d5c9','#c87c70','#493b43','#f1c877','#fff1dd','#789e91'],
-  ['#bcd7e2','#56859c','#263c50','#f1d098','#f8ecd8','#d98b72'],
-  ['#e8d9bd','#b78d68','#443c37','#e5bd75','#fff3dc','#789280'],
-  ['#d6e3cb','#82a78e','#284c43','#f0c36f','#fff0dc','#c78671'],
-  ['#f2d7ca','#d18b7c','#553e43','#f4cf85','#fff0dc','#698d9a']
- ];
- const p=palettes[Math.floor(rnd()*palettes.length)],sky=p[0],mid=p[1],dark=p[2],sun=p[3],cream=p[4],accent=p[5];
- const sx=110+Math.floor(rnd()*660),sy=75+Math.floor(rnd()*170),sr=30+Math.floor(rnd()*45);
- const is=(re)=>re.test(txt);
- let scene='memory';
- if(is(/비|폭우|빗물|비 오는|rain|storm|rainy|downpour/))scene='rain';
- else if(is(/형사|추격|수사|골목|단서|용의자|탐정|detective|chase|investigation|alley|clue|witness/))scene='mystery';
- else if(is(/식당|주방|주문|요리|음식|치킨|가게|restaurant|kitchen|order|cooking|food|chicken|diner/))scene='food';
- else if(is(/바다|파도|해양|해안|녹음|소리|ocean|sea|wave|shore|marine|recording|sound of nature/))scene='ocean';
- else if(is(/기차|역|플랫폼|버스|출발|정류장|train|station|platform|bus stop|departing/))scene='transport';
- else if(is(/극장|무대|배우|공연|관객|영화관|마지막 장면|cinema|stage|actor|performance|audience|screening|final scene/))scene='stage';
- else if(is(/인공지능|알고리즘|프롬프트|생성형|모델|데이터|ai |prompt|model|robot|algorithm|dataset|automation|generative/))scene='ai';
- else if(is(/의료|병원|진료|medical|hospital|clinician|health care|imaging/))scene='medical';
- else if(is(/배터리|전력|에너지|충전|battery|energy|power|charging/))scene='energy';
- else if(is(/횡단보도|보행|자전거|대중교통|거리 정비|pedestrian|crosswalk|bike|public transit|street safety/))scene='street';
- else if(is(/학교|도서관|학생|학습|수업|education|school|library|student|learning|lesson/))scene='learning';
- else if(is(/개인정보|보안|안전|잠금|privacy|security|protection|secure|lock/))scene='security';
- else if(is(/농업|농장|물 사용|관개|farm|agriculture|irrigation|water use/))scene='farm';
- else if(is(/기후|환경|숲|나무|녹지|친환경|climate|environment|forest|tree|green space|eco-friendly/))scene='nature';
- else if(is(/경제|시장|공급망|기업|무역|신시장|business|market|supply chain|trade|company|industry/))scene='business';
- else if(category==='ai')scene='ai';
- else if(category==='news')scene='business';
- else if(category==='movie')scene=['memory','mystery','stage','ocean'][Math.floor(rnd()*4)];
-
- let buildings='',windows='',stars='',clouds='',plants='',sceneObjects='';
- for(let i=0;i<20;i++){let x=Math.floor(rnd()*900),y=Math.floor(rnd()*300),r=1+rnd()*2.2;stars+='<circle cx="'+x+'" cy="'+y+'" r="'+r.toFixed(1)+'" fill="'+cream+'" opacity="'+(.18+rnd()*.56).toFixed(2)+'"/>'}
- for(let i=0;i<4;i++){let x=Math.floor(rnd()*760),y=50+Math.floor(rnd()*115),w=45+Math.floor(rnd()*90);clouds+='<g fill="'+cream+'" opacity=".18"><ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+(w*.22)+'"/><ellipse cx="'+(x+w*.42)+'" cy="'+(y-8)+'" rx="'+(w*.5)+'" ry="'+(w*.3)+'"/></g>'}
- for(let i=0;i<14;i++){let x=i*72-8,w=35+Math.floor(rnd()*27),hh=90+Math.floor(rnd()*230),y=450-hh;buildings+='<path d="M'+x+' '+y+' h'+w+' v'+hh+' h-'+w+'Z" fill="'+dark+'" opacity="'+(.65+rnd()*.3).toFixed(2)+'"/>';for(let wy=y+13;wy<445;wy+=21)for(let wx=x+8;wx<x+w-4;wx+=13)if(rnd()>.33)windows+='<rect x="'+wx+'" y="'+wy+'" width="5" height="8" rx="1" fill="'+sun+'" opacity="'+(.3+rnd()*.55).toFixed(2)+'"/>'}
- for(let i=0;i<12;i++){let x=35+i*78+Math.floor(rnd()*26),y=455+Math.floor(rnd()*33),r=19+Math.floor(rnd()*22);plants+='<path d="M'+x+' '+(y+47)+'V'+(y-7)+'" stroke="'+dark+'" stroke-width="6" stroke-linecap="round"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(i%2?mid:accent)+'" opacity=".82"/>'}
- let rain='',reflections='',foreground='',motif='';
- if(scene==='rain'||scene==='mystery'){
-  for(let i=0;i<105;i++){let x=Math.floor(rnd()*900),y=Math.floor(rnd()*650);rain+='<path d="M'+x+' '+y+' l-8 20" stroke="'+cream+'" stroke-width="1.6" opacity="'+(.12+rnd()*.34).toFixed(2)+'"/>'}
-  for(let i=0;i<9;i++){let x=45+i*103,wide=20+Math.floor(rnd()*35);reflections+='<path d="M'+x+' 480 l-'+wide+' 170 h'+(wide*2)+' l-'+wide+' -170Z" fill="'+(i%2?sun:accent)+'" opacity="'+(.09+rnd()*.15).toFixed(2)+'"/>'}
-  motif='<g>'+buildings+windows+'<path d="M0 425 L320 356 L385 650 H0Z" fill="'+dark+'" opacity=".8"/><path d="M900 415 L590 355 L520 650 H900Z" fill="'+dark+'" opacity=".72"/><path d="M310 650 L410 400 H500 L610 650Z" fill="'+mid+'" opacity=".45"/>'+reflections+'<ellipse cx="468" cy="505" rx="150" ry="30" fill="'+accent+'" opacity=".16"/><g transform="translate(445 360)"><path d="M-45 -28 Q0 -86 45 -28 L65 -14 L-65 -14Z" fill="'+dark+'"/><circle cx="0" cy="0" r="28" fill="'+cream+'"/><path d="M-30 29 Q0 9 30 29 L53 137 H-53Z" fill="'+dark+'"/><path d="M-29 55 L-65 117 M29 55 L55 112" stroke="'+dark+'" stroke-width="19" stroke-linecap="round"/><path d="M-72 -18 Q0 -95 72 -18Z" fill="'+accent+'"/><path d="M-72 -18 Q0 -34 72 -18" stroke="'+cream+'" stroke-width="3" fill="none" opacity=".5"/></g>'+rain+'</g>';
- }else if(scene==='stage'){
-  let beams='';for(let i=0;i<3;i++){let x=275+i*175;beams+='<path d="M'+x+' 70 L'+(x-100)+' 480 L'+(x+110)+' 480Z" fill="'+sun+'" opacity="'+(.06+rnd()*.1).toFixed(2)+'"/>'}
-  motif='<g><path d="M0 0 H900 V650 H0Z" fill="'+dark+'"/>'+beams+'<path d="M0 0 H240 Q200 180 250 650 H0Z" fill="'+accent+'"/><path d="M900 0 H660 Q700 180 650 650 H900Z" fill="'+accent+'"/><path d="M0 0 H210 Q255 130 210 240 Q255 340 208 450 Q250 560 220 650 H0Z" fill="'+mid+'"/><path d="M900 0 H690 Q645 130 690 240 Q645 340 692 450 Q650 560 680 650 H900Z" fill="'+mid+'"/><ellipse cx="450" cy="490" rx="245" ry="48" fill="'+sun+'" opacity=".13"/><path d="M180 510 L720 510 L850 650 H50Z" fill="'+mid+'" opacity=".58"/><path d="M200 530 L700 530 M150 565 L750 565 M100 600 L800 600" stroke="'+cream+'" stroke-width="2" opacity=".13"/><g transform="translate(450 345)"><circle cx="0" cy="-48" r="28" fill="'+cream+'"/><path d="M-25 -76 Q0 -112 27 -76 L32 -60 H-28Z" fill="'+dark+'"/><path d="M-32 -15 Q0 -38 32 -15 L55 122 H-55Z" fill="'+accent+'"/><path d="M-28 5 L-79 52 M28 4 L78 -50" stroke="'+cream+'" stroke-width="17" stroke-linecap="round"/><path d="M-28 120 L-42 175 M28 120 L44 175" stroke="'+dark+'" stroke-width="18" stroke-linecap="round"/></g><g fill="'+dark+'" opacity=".95">'+Array.from({length:13},(_,i)=>'<circle cx="'+(50+i*67)+'" cy="'+(590+Math.floor(rnd()*25))+'" r="'+(18+Math.floor(rnd()*10))+'"/><path d="M'+(30+i*67)+' 650 v-48 q20 -35 40 0 v48Z"/>').join('')+'</g></g>';
- }else if(scene==='ocean'){
-  let waves='';for(let i=0;i<8;i++){let y=365+i*34;waves+='<path d="M0 '+y+' Q110 '+(y-22)+' 220 '+y+' T440 '+y+' T660 '+y+' T900 '+y+'" fill="none" stroke="'+(i%2?cream:sun)+'" stroke-width="'+(i%2?2.5:1.5)+'" opacity="'+(.15+rnd()*.25).toFixed(2)+'"/>'}
-  motif='<g><path d="M0 300 Q150 255 300 305 T600 300 T900 305 V650 H0Z" fill="'+mid+'"/><path d="M0 365 Q150 320 300 365 T600 360 T900 365 V650 H0Z" fill="'+dark+'" opacity=".8"/><circle cx="'+sx+'" cy="'+sy+'" r="'+sr+'" fill="'+sun+'"/><ellipse cx="'+sx+'" cy="440" rx="70" ry="145" fill="'+sun+'" opacity=".13"/>'+waves+'<path d="M0 540 Q180 510 340 545 T650 540 T900 545 V650 H0Z" fill="'+dark+'" opacity=".65"/><g transform="translate(345 410)"><circle cx="0" cy="-32" r="19" fill="'+dark+'"/><path d="M-17 -12 Q0 -28 17 -12 L28 70 H-28Z" fill="'+dark+'"/><path d="M-12 65 L-24 110 M12 65 L28 110" stroke="'+dark+'" stroke-width="11" stroke-linecap="round"/></g><g transform="translate(525 427) scale(.78)"><circle cx="0" cy="-32" r="19" fill="'+dark+'"/><path d="M-17 -12 Q0 -28 17 -12 L28 70 H-28Z" fill="'+accent+'"/><path d="M-12 65 L-24 110 M12 65 L28 110" stroke="'+dark+'" stroke-width="11" stroke-linecap="round"/></g><rect x="425" y="455" width="24" height="42" rx="6" fill="'+cream+'" opacity=".8"/></g>';
- }else if(scene==='transport'){
-  motif='<g>'+buildings+'<path d="M0 500 L250 430 L900 500 V650 H0Z" fill="'+dark+'" opacity=".7"/><path d="M0 540 L390 475 M900 540 L510 475" stroke="'+cream+'" stroke-width="4" opacity=".7"/><path d="M0 560 L400 495 M900 560 L500 495" stroke="'+mid+'" stroke-width="9" opacity=".9"/><rect x="115" y="265" width="670" height="185" rx="25" fill="'+cream+'"/><rect x="132" y="282" width="635" height="132" rx="16" fill="'+accent+'"/>'+Array.from({length:6},(_,i)=>'<rect x="'+(150+i*101)+'" y="300" width="82" height="76" rx="9" fill="'+sky+'"/><rect x="'+(150+i*101)+'" y="300" width="82" height="76" rx="9" fill="'+dark+'" opacity=".16"/>').join('')+'<rect x="700" y="386" width="38" height="28" rx="5" fill="'+sun+'"/><circle cx="235" cy="450" r="26" fill="'+dark+'"/><circle cx="680" cy="450" r="26" fill="'+dark+'"/><circle cx="235" cy="450" r="10" fill="'+cream+'"/><circle cx="680" cy="450" r="10" fill="'+cream+'"/><g transform="translate(465 420)"><circle cx="0" cy="-24" r="17" fill="'+dark+'"/><path d="M-15 -6 Q0 -20 15 -6 L25 62 H-25Z" fill="'+dark+'"/></g></g>';
- }else if(scene==='food'){
-  motif='<g><rect x="0" y="0" width="900" height="440" fill="'+dark+'" opacity=".10"/><rect x="70" y="150" width="760" height="285" rx="18" fill="'+dark+'" opacity=".22"/><rect x="95" y="170" width="710" height="245" rx="12" fill="'+cream+'" opacity=".6"/><rect x="120" y="190" width="660" height="190" rx="7" fill="'+sky+'" opacity=".72"/><path d="M120 360 Q280 250 430 360 T780 350 V380 H120Z" fill="'+mid+'"/><path d="M0 455 H900 V650 H0Z" fill="'+dark+'" opacity=".45"/><path d="M95 460 L805 460 L880 530 H20Z" fill="'+mid+'"/><ellipse cx="440" cy="450" rx="170" ry="42" fill="'+cream+'"/><ellipse cx="440" cy="438" rx="128" ry="30" fill="'+accent+'"/><circle cx="405" cy="429" r="22" fill="'+sun+'"/><circle cx="455" cy="439" r="18" fill="'+mid+'"/><circle cx="482" cy="422" r="14" fill="'+dark+'"/><g transform="translate(250 310)"><circle cx="0" cy="-28" r="21" fill="'+cream+'"/><path d="M-21 -6 Q0 -25 21 -6 L30 92 H-30Z" fill="'+accent+'"/><path d="M-20 10 L-52 55 M20 10 L60 35" stroke="'+cream+'" stroke-width="12" stroke-linecap="round"/></g><path d="M510 260 Q490 240 510 220 Q530 200 510 180 M545 260 Q525 240 545 220 Q565 200 545 180" stroke="'+cream+'" stroke-width="7" fill="none" opacity=".65" stroke-linecap="round"/></g>';
- }else if(scene==='memory'){
-  motif='<g><rect x="0" y="0" width="900" height="650" fill="'+dark+'" opacity=".05"/><rect x="85" y="68" width="730" height="350" rx="12" fill="'+dark+'" opacity=".22"/><rect x="105" y="85" width="690" height="320" rx="8" fill="'+cream+'" opacity=".8"/><rect x="125" y="105" width="650" height="280" rx="5" fill="'+sky+'"/><circle cx="'+sx+'" cy="'+sy+'" r="'+sr+'" fill="'+sun+'"/><path d="M125 320 L270 205 L380 285 L500 190 L775 330 V385 H125Z" fill="'+mid+'"/><path d="M125 345 L310 285 L415 325 L570 245 L775 350 V385 H125Z" fill="'+dark+'" opacity=".55"/><path d="M75 0 H130 V650 H75Z M770 0 H825 V650 H770Z" fill="'+accent+'" opacity=".75"/><path d="M90 420 L810 420 L880 650 H20Z" fill="'+dark+'" opacity=".48"/><g transform="translate(450 450) rotate(-5)"><rect x="-160" y="-30" width="320" height="135" rx="8" fill="'+cream+'"/><path d="M-130 5 H100 M-130 25 H125 M-130 45 H80 M-130 65 H115" stroke="'+mid+'" stroke-width="4" stroke-linecap="round" opacity=".6"/><rect x="105" y="-10" width="42" height="90" rx="7" fill="'+accent+'"/><ellipse cx="-15" cy="-6" rx="42" ry="12" fill="'+dark+'"/><path d="M-55 -6 Q-15 -40 25 -6" fill="none" stroke="'+cream+'" stroke-width="7"/></g><path d="M150 88 V405 M450 88 V405 M640 88 V405" stroke="'+cream+'" stroke-width="10" opacity=".4"/></g>';
- }else if(scene==='ai'){
-  let links='',nodes='',circuits='';const pts=[];for(let i=0;i<18;i++)pts.push([70+Math.floor(rnd()*760),90+Math.floor(rnd()*385)]);
-  for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){if(Math.abs(pts[i][0]-pts[j][0])<225&&rnd()>.67)links+='<line x1="'+pts[i][0]+'" y1="'+pts[i][1]+'" x2="'+pts[j][0]+'" y2="'+pts[j][1]+'" stroke="'+cream+'" stroke-width="2" opacity=".36"/>'}nodes+='<circle cx="'+pts[i][0]+'" cy="'+pts[i][1]+'" r="'+(3+rnd()*7)+'" fill="'+sun+'" stroke="'+cream+'" stroke-width="2"/>'}
-  for(let i=0;i<7;i++)circuits+='<path d="M'+(50+i*130)+' 520 v-50 h45 v-30" fill="none" stroke="'+accent+'" stroke-width="4" opacity=".75"/>';
-  motif='<g>'+links+circuits+'<circle cx="450" cy="300" r="135" fill="'+accent+'" opacity=".13"/><circle cx="450" cy="300" r="96" fill="'+cream+'" opacity=".78"/><rect x="373" y="238" width="154" height="140" rx="32" fill="'+dark+'"/><rect x="397" y="267" width="106" height="56" rx="15" fill="'+sky+'"/><circle cx="421" cy="290" r="8" fill="'+sun+'"/><circle cx="478" cy="290" r="8" fill="'+sun+'"/><path d="M420 341 Q450 360 480 341" stroke="'+cream+'" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M450 238 V206 M431 206 H469" stroke="'+dark+'" stroke-width="7" stroke-linecap="round"/>'+nodes+'</g>';
- }else if(scene==='medical'){
-  motif='<g><rect x="100" y="100" width="700" height="450" rx="25" fill="'+cream+'" opacity=".8"/><rect x="130" y="135" width="280" height="360" rx="14" fill="'+sky+'"/><circle cx="270" cy="300" r="90" fill="'+accent+'" opacity=".7"/><circle cx="270" cy="300" r="57" fill="'+mid+'"/><path d="M270 225 V375 M195 300 H345" stroke="'+cream+'" stroke-width="14" stroke-linecap="round"/><rect x="455" y="155" width="270" height="26" rx="13" fill="'+mid+'"/><rect x="455" y="220" width="220" height="12" rx="6" fill="'+accent+'"/><rect x="455" y="254" width="240" height="12" rx="6" fill="'+mid+'"/><rect x="455" y="288" width="180" height="12" rx="6" fill="'+mid+'"/><rect x="455" y="356" width="145" height="95" rx="10" fill="'+sun+'"/></g>';
- }else if(scene==='energy'){
-  motif='<g><rect x="135" y="180" width="630" height="315" rx="35" fill="'+cream+'" opacity=".86"/><rect x="190" y="235" width="520" height="200" rx="20" fill="'+dark+'"/><rect x="710" y="290" width="37" height="90" rx="8" fill="'+dark+'"/><rect x="215" y="258" width="90" height="155" rx="12" fill="'+accent+'"/><rect x="320" y="258" width="90" height="155" rx="12" fill="'+sun+'"/><rect x="425" y="258" width="90" height="155" rx="12" fill="'+mid+'"/><path d="M610 254 L558 340 H610 L580 418 L666 311 H618 L646 254Z" fill="'+cream+'"/></g>';
- }else if(scene==='street'){
-  motif='<g>'+buildings+windows+'<path d="M0 650 L315 360 H585 L900 650Z" fill="'+dark+'" opacity=".78"/><path d="M425 650 L440 480 H460 L475 650Z" fill="'+cream+'" opacity=".8"/><path d="M150 490 L174 480 L215 550 L190 562Z M245 447 L270 438 L310 500 L286 510Z M590 447 L615 438 L655 500 L630 510Z" fill="'+cream+'"/><rect x="320" y="200" width="260" height="145" rx="16" fill="'+cream+'" opacity=".84"/><rect x="345" y="225" width="210" height="14" rx="7" fill="'+accent+'"/><rect x="345" y="255" width="160" height="10" rx="5" fill="'+mid+'"/><rect x="345" y="279" width="185" height="10" rx="5" fill="'+mid+'"/></g>';
- }else if(scene==='learning'){
-  motif='<g><rect x="80" y="100" width="740" height="430" rx="20" fill="'+cream+'" opacity=".87"/><rect x="115" y="140" width="280" height="330" rx="9" fill="'+dark+'"/><rect x="137" y="160" width="236" height="290" rx="4" fill="'+mid+'"/>'+Array.from({length:7},(_,i)=>'<path d="M160 '+(198+i*31)+' H'+(330+Math.floor(rnd()*23))+'" stroke="'+cream+'" stroke-width="8" stroke-linecap="round" opacity=".8"/>').join('')+'<rect x="455" y="160" width="270" height="20" rx="10" fill="'+accent+'"/><rect x="455" y="213" width="210" height="11" rx="5" fill="'+mid+'"/><rect x="455" y="245" width="235" height="11" rx="5" fill="'+mid+'"/><rect x="455" y="278" width="170" height="11" rx="5" fill="'+mid+'"/><rect x="455" y="345" width="115" height="98" rx="10" fill="'+sun+'"/></g>';
- }else if(scene==='security'){
-  motif='<g><path d="M450 105 L680 195 V345 Q650 470 450 550 Q250 470 220 345 V195Z" fill="'+cream+'" opacity=".86"/><path d="M450 150 L630 220 V340 Q600 425 450 495 Q300 425 270 340 V220Z" fill="'+mid+'"/><rect x="380" y="300" width="140" height="115" rx="18" fill="'+dark+'"/><path d="M410 302 V267 Q410 220 450 220 Q490 220 490 267 V302" fill="none" stroke="'+cream+'" stroke-width="14"/><circle cx="450" cy="343" r="12" fill="'+sun+'"/><path d="M450 355 V378" stroke="'+sun+'" stroke-width="10" stroke-linecap="round"/></g>';
- }else if(scene==='farm'){
-  motif='<g><path d="M0 310 Q180 265 340 320 T650 310 T900 320 V650 H0Z" fill="'+mid+'"/><path d="M0 390 Q180 345 340 400 T650 390 T900 400 V650 H0Z" fill="'+dark+'" opacity=".5"/>'+Array.from({length:9},(_,i)=>'<path d="M'+(i*120-20)+' 650 Q'+(i*120+30)+' 540 '+(i*120+80)+' 450" stroke="'+cream+'" stroke-width="5" fill="none" opacity=".8"/>').join('')+'<rect x="565" y="230" width="115" height="135" rx="10" fill="'+cream+'"/><rect x="590" y="258" width="65" height="40" rx="5" fill="'+accent+'"/><path d="M623 365 V450" stroke="'+dark+'" stroke-width="9"/></g>';
- }else if(scene==='nature'){
-  motif='<g>'+plants+'<path d="M0 485 Q150 430 300 485 T600 480 T900 485 V650 H0Z" fill="'+dark+'" opacity=".43"/><circle cx="720" cy="190" r="55" fill="'+sun+'" opacity=".75"/><path d="M80 500 L255 255 L430 500Z M375 500 L560 215 L745 500Z" fill="'+mid+'" opacity=".76"/><path d="M175 358 L255 255 L335 358 L285 342 L255 366 L225 342Z M480 320 L560 215 L640 320 L590 302 L560 328 L530 302Z" fill="'+cream+'" opacity=".8"/></g>';
- }else if(scene==='business'){
-  motif='<g>'+buildings+windows+'<path d="M100 478 L275 385 L435 420 L590 290 L790 335" fill="none" stroke="'+cream+'" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="275" cy="385" r="16" fill="'+sun+'" stroke="'+cream+'" stroke-width="5"/><circle cx="435" cy="420" r="16" fill="'+accent+'" stroke="'+cream+'" stroke-width="5"/><circle cx="590" cy="290" r="16" fill="'+sun+'" stroke="'+cream+'" stroke-width="5"/><rect x="120" y="510" width="660" height="42" rx="12" fill="'+cream+'" opacity=".4"/></g>';
- }else{
-  motif='<g>'+plants+'<rect x="100" y="190" width="700" height="330" rx="25" fill="'+cream+'" opacity=".4"/><path d="M110 500 Q260 420 400 500 T700 500" stroke="'+dark+'" stroke-width="9" fill="none" opacity=".5"/><circle cx="690" cy="220" r="54" fill="'+sun+'"/></g>';
- }
- const grain=[];for(let i=0;i<95;i++){grain.push('<circle cx="'+Math.floor(rnd()*900)+'" cy="'+Math.floor(rnd()*650)+'" r="'+(0.5+rnd()*1.5).toFixed(2)+'" fill="'+cream+'" opacity="'+(.03+rnd()*.08).toFixed(2)+'"/>')}
- const svg='<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+sky+'"/><stop offset=".55" stop-color="'+mid+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient><radialGradient id="light"><stop stop-color="'+sun+'" stop-opacity=".64"/><stop offset="1" stop-color="'+sun+'" stop-opacity="0"/></radialGradient><linearGradient id="vignette" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111820" stop-opacity=".04"/><stop offset=".5" stop-color="#111820" stop-opacity="0"/><stop offset="1" stop-color="#111820" stop-opacity=".38"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="22"/></filter></defs><rect width="900" height="650" fill="url(#bg)"/><circle cx="'+sx+'" cy="'+sy+'" r="190" fill="url(#light)"/>'+clouds+stars+'<path d="M0 365 Q140 280 290 360 T590 355 T900 325 V650 H0Z" fill="'+mid+'" opacity=".58"/><path d="M0 445 Q150 375 300 445 T600 432 T900 445 V650 H0Z" fill="'+dark+'" opacity=".22"/>'+motif+grain.join('')+'<rect width="900" height="650" fill="url(#vignette)"/><rect x="12" y="12" width="876" height="626" rx="26" fill="none" stroke="'+cream+'" stroke-opacity=".34" stroke-width="2"/></svg>';
- return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+function layoutText(){
+ const guide=el('typingGuide');
+ const content=guide.querySelector('.typing-guide-content');
+ const style=getComputedStyle(guide);
+ const padding=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+ const height=Math.ceil(content.getBoundingClientRect().height+padding);
+ el('typeArea').style.height=height+'px';
 }
-function movieSceneIndex(index,length=lengthMode){
- if(length==='short')return Math.max(0,Math.min(19,index));
- if(length==='long')return 20+Math.max(0,Math.min(11,index));
- return -1;
+const modeArtwork={
+ movie:{src:'./images/generated-movie.png',alt:'비가 그친 저녁 도심을 담은 영화풍 이미지'},
+ news:{src:'./images/generated-news.png',alt:'낮 시간 도심 횡단보도를 담은 뉴스용 이미지'},
+};
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function playTransition(node,keyframes,duration){
+ if(reducedMotion.matches)return;
+ node.getAnimations().forEach(animation=>animation.cancel());
+ return node.animate(keyframes,{duration,easing:'cubic-bezier(.22,1,.36,1)'});
 }
-const generatedWebpCache=new Map();
-function generatedWebp(sentence,category,index){
- const key=category+'|'+String(index)+'|'+String(sentence);
- if(generatedWebpCache.has(key))return Promise.resolve(generatedWebpCache.get(key));
- const svgData=generatedArt(sentence,category,index);
- return new Promise(resolve=>{
-  const source=new Image();
-  source.onload=()=>{
-   try{
-    const canvas=document.createElement('canvas');
-    canvas.width=900;canvas.height=650;
-    const context=canvas.getContext('2d');
-    if(!context)throw new Error('Canvas is unavailable');
-    context.drawImage(source,0,0,900,650);
-    const webp=canvas.toDataURL('image/webp',.96);
-    if(!webp.startsWith('data:image/webp'))throw new Error('WebP encoding is unavailable');
-    generatedWebpCache.set(key,webp);
-    resolve(webp);
-   }catch(error){resolve(svgData)}
-  };
-  source.onerror=()=>resolve(svgData);
-  source.src=svgData;
- });
-}
-function applyPracticeArt(node,sentence,category,index,length=lengthMode){
- node.style.backgroundRepeat='no-repeat';
- node.style.backgroundPosition='center';
- node.style.backgroundColor='#e9e2d4';
- if(category==='movie' && length!=='words'){
-  const scene=movieSceneIndex(index,length),col=scene%8,row=Math.floor(scene/8);
-  node.style.backgroundImage="url('./images/movie-scenes-grid.webp')";
-  node.style.backgroundSize='800% 400%';
-  node.style.backgroundPosition=(col/7*100)+'% '+(row/3*100)+'%';
-  node.dataset.artKey='movie|'+scene;
-  node.dataset.scene=String(scene+1);
+let artRequest=0;
+let previousArt;
+async function updateImage(){
+ const request=++artRequest;
+ const art=el('heroArt');
+ const category=mode;
+ const sentenceKey=[lang,category,lengthMode,current].join('|');
+ if(art.dataset.sentenceKey===sentenceKey)return;
+ const {src:portrait,alt}=modeArtwork[category];
+ const offset={short:0,long:20,words:32}[lengthMode]+(lang==='en'?50:0);
+ const preferred=(current+offset)%5;
+ const previous=art.dataset.artKey===category?Number(art.dataset.variant):-1;
+ const variant=preferred===previous?(preferred+1)%5:preferred;
+ const inSheet=variant<4;
+ const src=inSheet?'./images/scenes-'+category+'.png':portrait;
+ const image=new Image();
+ image.src=src;
+ try{
+  await image.decode();
+ }catch{
   return;
  }
- const key=category+'|'+String(index)+'|'+String(sentence);
- node.dataset.artKey=key;
- node.style.backgroundImage='none';
- node.style.backgroundSize='cover';
- generatedWebp(sentence,category,index).then(webp=>{
-  if(node.dataset.artKey===key)node.style.backgroundImage='url("'+webp+'")';
+ if(request!==artRequest)return;
+ previousArt?.remove();
+ if(art.dataset.artKey&&!reducedMotion.matches){
+  const outgoing=document.createElement('div');
+  outgoing.className='previous-art';
+  outgoing.style.cssText=art.style.cssText;
+  art.after(outgoing);
+  previousArt=outgoing;
+  const animation=playTransition(outgoing,[{opacity:1},{opacity:0}],300);
+  animation.onfinish=()=>outgoing.remove();
+ }
+ art.style.backgroundImage='url("'+src+'")';
+ art.style.backgroundSize=inSheet?'200% 200%':'cover';
+ art.style.backgroundPosition=inSheet?(variant%2*100)+'% '+(Math.floor(variant/2)*100)+'%':'center';
+ art.dataset.artKey=category;
+ art.dataset.sentenceKey=sentenceKey;
+ art.dataset.variant=String(variant);
+ art.setAttribute('aria-label',inSheet?'현재 문장에 표시되는 생성형 삽화':alt);
+
+}
+function updatePressed(selector,key,value){
+ document.querySelectorAll(selector).forEach(button=>{
+  const active=button.dataset[key]===String(value);
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
  });
 }
-function updateImage(sentence){
- const art=el('heroArt');
- art.style.opacity='.2';
- applyPracticeArt(art,sentence,mode,current,lengthMode);
- art.setAttribute('aria-label',mode==='movie'?'영화 연습 문장 '+(current+1)+'번의 AI 장면':mode==='news'?'뉴스 연습 문장 '+(current+1)+'번에 맞춘 WebP 이미지':'문장 내용에 맞춘 WebP 장면 일러스트');
- requestAnimationFrame(()=>{art.style.opacity='1'});
-}
-function updateMeta(){el('sentenceCount').textContent=String(current+1).padStart(2,'0')+' / '+String(list().length).padStart(2,'0');}
-function renderShelf(){
- const arr=list(),shelf=el('sentenceShelf');shelf.innerHTML='';
- const count=Math.min(7,arr.length);
- let start=Math.max(0,current-2);
- if(start+count>arr.length)start=Math.max(0,arr.length-count);
- for(let i=0;i<count;i++){
-  const idx=(start+i)%arr.length, s=arr[idx], card=document.createElement('button');
-  card.type='button';card.className='shelf-card'+(idx===current?' selected':'');
-  const art=document.createElement('div');art.className='shelf-art';art.setAttribute('aria-hidden','true');
-  applyPracticeArt(art,s,mode,idx,lengthMode);
-  const label=document.createElement('span');label.textContent=s;
-  card.appendChild(art);card.appendChild(label);card.addEventListener('click',()=>loadAt(idx));
-  shelf.appendChild(card);
- }
-}
+function updateMeta(){
+ document.body.dataset.mode=mode;
+ el('sceneCaption').textContent=mode==='movie'?'영화 대사':'뉴스';
+ updatePressed('.mode-btn','mode',mode);
+ updatePressed('[data-lang]','lang',lang);
+ updatePressed('.seg','length',lengthMode);el('sentenceCount').textContent=String(current+1).padStart(2,'0')+' / '+String(list().length).padStart(2,'0');}
 function resetMetrics(){
+ el('typeArea').classList.remove('completed');
  startedAt=null;done=false;clearInterval(interval);interval=null;
  el('timer').textContent='00:00';el('charCount').textContent='0';el('wpm').textContent='0';el('cpm').textContent='0';el('accuracy').textContent='100';el('progress').textContent='0';el('progressFill').style.width='0%';
 }
-function loadAt(idx){current=idx;loadQuote(false)}
 function loadQuote(random){
  if(random)makeDeck();
  clearTimeout(window.advanceTimer);
  const arr=list();if(current<0||current>=arr.length)current=0;
  const raw=arr[current],target=targetText(raw);
- updateImage(raw);updateMeta();renderShelf();
+ updateImage();updateMeta();
+ el('currentPrompt').textContent=target;
  el('totalCount').textContent=textUnits(target).length;
  el('typingInput').value='';el('typingInput').disabled=false;
  renderGuide('',target);layoutText();resetMetrics();
+
 }
 function nextSentence(){loadQuote(true);el('typingInput').focus()}
-function selectMode(m){mode=m;document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));decks.clear();current=-1;loadQuote(true)}
-function selectLanguage(l){lang=l;el('langKo').classList.toggle('active',l==='ko');el('langEn').classList.toggle('active',l==='en');current=-1;decks.clear();loadQuote(true)}
+function selectMode(m){mode=m;decks.clear();current=-1;loadQuote(true)}
+function selectLanguage(l){lang=l;current=-1;decks.clear();loadQuote(true)}
 function elapsed(){return startedAt?Math.max(1,Math.floor((Date.now()-startedAt)/1000)):0}
-function updateTimer(){const s=elapsed();el('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function updateTimer(){
+ const seconds=elapsed();
+ el('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+}
 function updateStats(){
  const inputChars=textUnits(el('typingInput').value),target=targetText(list()[current]);
  const aligned=alignTypedText(el('typingInput').value,target);
  const prog=Math.min(100,Math.round(aligned.targetIndex/Math.max(1,aligned.targetChars.length)*100));
  const acc=inputChars.length?Math.round(aligned.correct/inputChars.length*100):100;
+ el('typeArea').classList.toggle('completed',aligned.targetIndex>=aligned.targetChars.length);
  el('charCount').textContent=inputChars.length;el('accuracy').textContent=acc;el('progress').textContent=prog;el('progressFill').style.width=prog+'%';
  const mins=startedAt?Math.max((Date.now()-startedAt)/60000,.0167):0;
  el('wpm').textContent=mins?Math.round((inputChars.length/5)/mins):0;el('cpm').textContent=mins?Math.round(inputChars.length/mins):0;
@@ -758,7 +801,7 @@ el('typingInput').addEventListener('keyup',e=>{
 el('typingInput').addEventListener('keydown',e=>{
  if(composing||e.isComposing||e.keyCode===229)return;
  if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.key==='Tab'){e.preventDefault();return}
+ if(e.key==='Tab')return;
  if(e.key==='Escape'){e.preventDefault();nextSentence();return}
  const editOrNav=['Backspace','Delete','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','Shift','Control','Alt','Meta'];
  const input=el('typingInput'),val=textUnits(input.value),target=targetText(list()[current]);
@@ -768,8 +811,8 @@ el('typingInput').addEventListener('keydown',e=>{
  }
 });
 document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>selectMode(b.dataset.mode)));
-document.querySelectorAll('.seg').forEach(b=>b.addEventListener('click',()=>{lengthMode=b.dataset.length;document.querySelectorAll('.seg').forEach(x=>x.classList.toggle('active',x===b));decks.clear();current=-1;loadQuote(true)}));
-document.querySelectorAll('.size-btn').forEach(b=>b.addEventListener('click',()=>{fontSize=Number(b.dataset.size);document.querySelectorAll('.size-btn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.typing-guide,.typing-input').forEach(x=>x.style.fontSize=fontSize+'px');layoutText()}));
+document.querySelectorAll('.seg').forEach(b=>b.addEventListener('click',()=>{lengthMode=b.dataset.length;decks.clear();current=-1;loadQuote(true)}));
+document.querySelectorAll('.size-btn').forEach(b=>b.addEventListener('click',()=>{fontSize=Number(b.dataset.size);updatePressed('.size-btn','size',fontSize);document.querySelectorAll('.typing-guide,.typing-input').forEach(x=>x.style.fontSize=fontSize+'px');layoutText()}));
 el('newSentence').addEventListener('click',nextSentence);
 el('langKo').addEventListener('click',()=>selectLanguage('ko'));
 el('langEn').addEventListener('click',()=>selectLanguage('en'));
@@ -781,7 +824,7 @@ function applyBackground(name,save=true){
  document.body.dataset.background=chosen;
  document.body.classList.remove('dark');
  el('themeToggle').textContent='☼';
- document.querySelectorAll('.bg-choice').forEach(b=>b.classList.toggle('active',b.dataset.bg===chosen));
+ updatePressed('.bg-choice','bg',chosen);
  if(save){try{localStorage.setItem('typeai-background',chosen)}catch(e){}}
 }
 document.querySelectorAll('.bg-choice').forEach(b=>b.addEventListener('click',()=>applyBackground(b.dataset.bg)));
@@ -790,10 +833,10 @@ try{applyBackground(localStorage.getItem('typeai-background')||'cream',false)}ca
 el('ignoreCase').addEventListener('click',()=>{ignoreCase=!ignoreCase;el('ignoreCase').classList.toggle('active',ignoreCase);el('ignoreCase').setAttribute('aria-pressed',String(ignoreCase));showToast(ignoreCase?'영어 대소문자 구분을 무시해.':'대소문자를 구분해.');loadQuote(false);el('typingInput').focus()});
 el('ignorePunctuation').addEventListener('click',()=>{ignorePunctuation=!ignorePunctuation;el('ignorePunctuation').classList.toggle('active',ignorePunctuation);el('ignorePunctuation').setAttribute('aria-pressed',String(ignorePunctuation));showToast(ignorePunctuation?'특수문자를 생략해.':'특수문자 입력을 적용해.');loadQuote(false);el('typingInput').focus()});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='enter'){e.preventDefault();nextSentence()}});
-window.addEventListener('resize',()=>layoutText());
+window.addEventListener('resize',layoutText);
+document.fonts?.ready.then(layoutText);
 el('typingInput').addEventListener('paste',e=>e.preventDefault());
-const movieSceneAtlasPreload=new Image();movieSceneAtlasPreload.src='./images/movie-scenes-grid.webp';
-document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode==='movie'));current=9;loadQuote(false);
+updatePressed('.size-btn','size',fontSize);current=9;loadQuote(false);
 </script>
 </body>
 </html>
