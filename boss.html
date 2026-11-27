@@ -195,6 +195,23 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
 @keyframes proofreader-lunge{0%{transform:scale(1)}28%{transform:translateY(7%) scale(1.13,.82)}51%{transform:translateY(9%) scale(1.35,1.18)}78%{transform:translateY(2%) scale(1.08)}100%{transform:scale(1.02)}}
 @keyframes mask-surge{0%{transform:scale(1)}24%{transform:translateY(-7%) scaleX(.8)}55%{transform:translateY(3%) scale(1.24,1.13)}100%{transform:translateY(-1%) scale(1.04)}}
 @keyframes boss-recoil{0%{transform:scale(1.04)}30%{transform:translateY(-7%) scale(.94)}100%{transform:scale(1)}}
+.boss-impact{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;color:#d3a4ff}
+.boss-impact g{opacity:0;transform-origin:center}
+.arena[data-attack=deadline] .boss-impact{color:#ff714e}
+.arena[data-attack=inkwave] .boss-impact{color:#73fff4}
+.arena[data-effect=hurt][data-attack=typeburst] .boss-impact .impact-bolts{animation:impact-bolts .64s var(--ease) both}
+.arena[data-effect=hurt][data-attack=deadline] .boss-impact .impact-claw{animation:impact-claw .64s var(--ease) both}
+.arena[data-effect=hurt][data-attack=inkwave] .boss-impact .impact-wave{animation:impact-wave .66s var(--ease) both}
+.arena[data-effect=hurt] .sprite{animation:boss-strike .64s var(--ease) both}
+@keyframes boss-strike{0%{transform:scale(.93)}28%{transform:translateY(8%) scale(1.28)}100%{transform:scale(1)}}
+@keyframes impact-bolts{0%{opacity:0;transform:translateY(-40%) scale(.65)}25%{opacity:1}64%{opacity:.75}100%{opacity:0;transform:translateY(25%) scale(1.35)}}
+@keyframes impact-claw{0%{opacity:0;transform:translate(-31%,-28%) scale(.7)}25%{opacity:1}63%{opacity:.8}100%{opacity:0;transform:translate(27%,19%) scale(1.24)}}
+@keyframes impact-wave{0%{opacity:0;transform:scale(.2)}25%{opacity:1}65%{opacity:.72}100%{opacity:0;transform:scale(2)}}
+@media(prefers-reduced-motion:reduce){
+ .arena[data-effect=hurt][data-attack=typeburst] .impact-bolts,
+ .arena[data-effect=hurt][data-attack=deadline] .impact-claw,
+ .arena[data-effect=hurt][data-attack=inkwave] .impact-wave{opacity:.75}
+}
 </style>
 </head>
 <body>
@@ -210,6 +227,21 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
    <div class="sprite"><img id="bossSprite" src="./images/boss-archivist.webp" alt="공백의 사서"></div>
    <div id="impact" class="impact" aria-hidden="true"></div>
    <div class="attack-visual" aria-hidden="true"></div>
+   <svg class="boss-impact" viewBox="0 0 520 320" aria-hidden="true">
+    <g class="impact-bolts" fill="none" stroke-linejoin="bevel">
+     <path d="M105 24l33 64-21 10 72 147M251 7l42 75-32 25 32 174M403 30l-54 72 24 19-41 109" stroke="currentColor" stroke-width="18"/>
+     <path d="M105 24l33 64-21 10 72 147M251 7l42 75-32 25 32 174M403 30l-54 72 24 19-41 109" stroke="#fff4ff" stroke-width="4"/>
+    </g>
+    <g class="impact-claw" fill="currentColor">
+     <path d="M84 43Q259 67 423 223 251 128 100 87ZM63 96Q238 113 390 270 205 175 76 135ZM122 16Q270 38 435 173 272 97 132 48Z"/>
+     <path d="M84 43Q259 67 423 223M63 96Q238 113 390 270M122 16Q270 38 435 173" fill="none" stroke="#fff1c7" stroke-width="4"/>
+    </g>
+    <g class="impact-wave" fill="none" stroke="currentColor">
+     <ellipse cx="260" cy="155" rx="154" ry="101" stroke-width="11"/>
+     <ellipse cx="260" cy="155" rx="119" ry="77" stroke-width="3"/>
+     <ellipse cx="260" cy="155" rx="177" ry="117" stroke-width="2" stroke-dasharray="12 15"/>
+    </g>
+   </svg>
    <div id="sceneFx" class="scene-fx" aria-hidden="true"></div>
    <svg class="combat-art" viewBox="0 0 520 320" aria-hidden="true">
     <defs>
@@ -346,7 +378,7 @@ function displayRound(index){
  sprite.alt=rounds[index].name;
  sprite.src=bossSprites[index].src;
 }
-let savedInput='',bestPrefix=0,composing=false,attack=null,remaining=0;
+let savedInput='',composing=false,attack=null,remaining=0;
 
 function showPanel(panel){
  for(const id of ['brief','combat','result'])get(id).hidden=id!==panel;
@@ -366,7 +398,7 @@ function showEffect(effect){
   void arena.offsetWidth;
  }
  arena.dataset.effect=effect;
- const duration={hit:550,block:650,hurt:360}[effect];
+ const duration={hit:550,block:650,hurt:660}[effect];
  effectTimer=window.setTimeout(()=>delete arena.dataset.effect,duration);
 }
 const particleStyles={
@@ -443,13 +475,13 @@ function paintGuide(){
   fragment.append(span);
  });
  guide.replaceChildren(fragment);
- return {prefix,complete:prefix===expected.length&&typed.length===expected.length};
+ return prefix===expected.length&&typed.length===expected.length;
+}
+function bossHealthPercent(){
+ return Math.round(100*(phrases.length-phraseIndex)/phrases.length);
 }
 function renderHealth(){
- const total=phrases.reduce((length,phrase)=>length+units(phrase).length,0);
- const finished=phrases.slice(0,phraseIndex).reduce((length,phrase)=>length+units(phrase).length,0);
- const remainingHp=Math.max(0,total-finished-bestPrefix);
- const percent=Math.ceil(100*remainingHp/total);
+ const percent=bossHealthPercent();
  get('health').textContent=percent+'%';
  get('healthBar').style.width=percent+'%';
  get('player').textContent=health+' / 3';
@@ -474,6 +506,12 @@ function finish(won,reason){
  get('resultTitle').focus();
 }
 function resolveGuard(success,now){
+ const wasComposing=composing;
+ if(wasComposing){
+  setState('recover');
+  entry.blur();
+  composing=false;
+ }
  if(success){
   blocked++;
   showMessage('공격을 막았어요! 이어서 입력하세요.');
@@ -494,6 +532,7 @@ function resolveGuard(success,now){
  const cadence=level.cadence-(arena.dataset.phase==='final'?2:0);
  nextAttack=now+cadence*1000;
  paintGuide();
+ if(wasComposing)entry.focus();
 }
 function beginGuard(now){
  const order=rounds[roundIndex].attacks;
@@ -515,7 +554,7 @@ function tick(now){
  if(now>=expires){finish(false,'시간 종료');return}
  if(state==='fight'&&now>=nextAttack&&!composing)beginGuard(now);
  else if(state==='guard'&&now>=guardEnds){
-  if(!composing)resolveGuard(false,now);
+  resolveGuard(false,now);
  }else if(state==='guard'){
   const fraction=(guardEnds-now)/(level.guardTime*1000);
   get('guardBar').style.transform='scaleX('+fraction+')';
@@ -533,7 +572,7 @@ function start(selected,index=0){
  phrases=nextPhrases(selected);
  get('sceneFx').replaceChildren();
  health=3;
- phraseIndex=blocked=attackIndex=bestPrefix=0;
+ phraseIndex=blocked=attackIndex=0;
  composing=false;
  attack=null;
  entry.value='';
@@ -556,19 +595,14 @@ function handleInput(){
  if(now>=expires){remaining=0;get('clock').textContent='0초';finish(false,'시간 종료');return}
  if(state==='guard'){
   if(now>=guardEnds)resolveGuard(false,now);
-  else if(result.complete)resolveGuard(true,now);
+  else if(result)resolveGuard(true,now);
   return;
  }
- if(result.prefix>bestPrefix){
-  const damage=result.prefix-bestPrefix;
-  bestPrefix=result.prefix;
-  renderHealth();
-  showDamage(damage);
- }
- if(!result.complete)return;
+ if(!result)return;
+ const previousHealth=bossHealthPercent();
  phraseIndex++;
- bestPrefix=0;
  renderHealth();
+ showDamage(previousHealth-bossHealthPercent());
  showEffect('hit');
  if(phraseIndex<phrases.length)emitParticles('hit');
  if(phraseIndex===phrases.length){finish(true);return}
@@ -589,7 +623,7 @@ get('choose').addEventListener('click',()=>{
  showPanel('brief');
  get('clock').textContent='—';
  health=3;
- phraseIndex=bestPrefix=0;
+ phraseIndex=0;
  renderHealth();
  document.querySelector('[data-difficulty]').focus();
 });
