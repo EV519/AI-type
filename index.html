@@ -667,8 +667,8 @@ function layoutText(){
  el('typeArea').style.height=height+'px';
 }
 const modeArtwork={
- movie:{src:'./images/generated-movie.png',alt:'비가 그친 저녁 도심을 담은 영화풍 이미지'},
- news:{src:'./images/generated-news.png',alt:'낮 시간 도심 횡단보도를 담은 뉴스용 이미지'},
+ movie:{src:'./images/generated-movie.webp',alt:'비가 그친 저녁 도심을 담은 영화풍 이미지'},
+ news:{src:'./images/generated-news.webp',alt:'낮 시간 도심 횡단보도를 담은 뉴스용 이미지'},
 };
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function playTransition(node,keyframes,duration){
@@ -690,7 +690,7 @@ async function updateImage(){
  const previous=art.dataset.artKey===category?Number(art.dataset.variant):-1;
  const variant=preferred===previous?(preferred+1)%5:preferred;
  const inSheet=variant<4;
- const src=inSheet?'./images/scenes-'+category+'.png':portrait;
+ const src=inSheet?'./images/scenes-'+category+'.webp':portrait;
  const image=new Image();
  image.src=src;
  try{
