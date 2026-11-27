@@ -63,14 +63,6 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
 @keyframes guard-hit{35%{box-shadow:inset 0 0 20px #97e2e34c}}
 @media(max-width:860px){.arena{grid-template-columns:1fr}.stage{aspect-ratio:16/9}.console{min-height:320px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.attack-visual{position:absolute;z-index:1;inset:0;pointer-events:none;opacity:0}
-.arena[data-state=guard] .attack-visual{opacity:1}
-.arena[data-state=guard][data-attack=typeburst] .attack-visual{background:repeating-linear-gradient(0deg,transparent 0 12px,#e7bcff25 14px,transparent 16px);animation:scan .9s linear infinite}
-.arena[data-state=guard][data-attack=inkwave] .attack-visual{background:radial-gradient(ellipse at 50% 48%,transparent 23%,#bd8fff52 35%,transparent 51%);animation:wave 1.3s var(--ease) infinite}
-.arena[data-state=guard][data-attack=deadline] .attack-visual{box-shadow:inset 0 0 85px #f85f46b3;animation:charge 1.25s ease-in-out infinite alternate}
-@keyframes scan{from{background-position:0 0}to{background-position:0 16px}}
-@keyframes wave{from{transform:scale(.82);opacity:.6}to{transform:scale(1.45);opacity:.08}}
-@keyframes charge{from{opacity:.45}to{opacity:.9}}
 .stage{
  background:radial-gradient(ellipse at 48% 54%,#34224f 0,#17142b 54%,#100e19 92%);
 }
@@ -89,7 +81,6 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
 }
 .stage::after{pointer-events:none;z-index:2;background:linear-gradient(0deg,#100b1bf2,transparent 28%)}
 .boss-hp{z-index:4}
-.attack-visual{z-index:3}
 .impact{
  position:absolute;z-index:4;top:21%;left:64%;opacity:0;pointer-events:none;
  font:900 clamp(23px,3vw,39px)/1 ui-monospace,monospace;color:#e4fff9;text-shadow:3px 3px #593895,-2px -2px #20132e;
@@ -103,19 +94,6 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
 @keyframes pixel-hover{0%,100%{transform:translateY(2px)}50%{transform:translateY(-9px)}}
 .scene-fx{position:absolute;z-index:3;inset:0;pointer-events:none;overflow:hidden}
 .scene-fx i{position:absolute;left:50%;top:46%;display:block;opacity:0;box-shadow:0 0 8px #e7c9ff66}
-.attack-visual::after{content:"";position:absolute;inset:0;pointer-events:none}
-.arena[data-state=guard][data-attack=typeburst] .attack-visual::after{
- background:linear-gradient(110deg,transparent 34%,#efe0ff96 49%,#a868f96b 51%,transparent 64%);
- animation:bolt-sweep .68s var(--ease) both
-}
-.arena[data-state=guard][data-attack=inkwave] .attack-visual::after{
- border:2px solid #8dffde99;border-radius:46%;inset:31% 34%;
- box-shadow:0 0 22px #43fadd5e,inset 0 0 24px #50ffe44d;animation:shock-ring .9s var(--ease) both
-}
-.arena[data-state=guard][data-attack=deadline] .attack-visual::after{
- background:linear-gradient(180deg,#ff774468,transparent 23%,transparent 76%,#f95a3472);
- animation:deadline-frame .65s var(--ease) both
-}
 .victory-mark{
  display:none;position:absolute;z-index:4;inset:0;place-items:center;pointer-events:none;
  color:#fff4ce;font:950 clamp(34px,6.6vw,96px)/.9 'Pretendard Variable',sans-serif;
@@ -124,9 +102,6 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
 .arena[data-state=won] .victory-mark{display:grid;animation:victory-title .85s var(--ease) both}
 .arena[data-state=won] .stage::before{animation:victory-ground .9s var(--ease) both}
 .arena[data-state=won] .sprite{animation:boss-fall .85s var(--ease) both}
-@keyframes bolt-sweep{from{transform:translateX(-85%);opacity:0}30%{opacity:.9}to{transform:translateX(95%);opacity:0}}
-@keyframes shock-ring{from{transform:scale(.35);opacity:1}to{transform:scale(4.2);opacity:0}}
-@keyframes deadline-frame{from{transform:scale(1.25);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes victory-title{0%,27%{transform:scale(.8);opacity:0}72%,100%{transform:scale(1);opacity:1}}
 @keyframes boss-fall{0%{transform:translateY(0);opacity:1}38%{transform:translateY(-8px);opacity:.8}100%{transform:translateY(32px);opacity:.22}}
 @keyframes victory-ground{24%{filter:brightness(2)}100%{filter:brightness(.65)}}
@@ -195,22 +170,30 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
 @keyframes proofreader-lunge{0%{transform:scale(1)}28%{transform:translateY(7%) scale(1.13,.82)}51%{transform:translateY(9%) scale(1.35,1.18)}78%{transform:translateY(2%) scale(1.08)}100%{transform:scale(1.02)}}
 @keyframes mask-surge{0%{transform:scale(1)}24%{transform:translateY(-7%) scaleX(.8)}55%{transform:translateY(3%) scale(1.24,1.13)}100%{transform:translateY(-1%) scale(1.04)}}
 @keyframes boss-recoil{0%{transform:scale(1.04)}30%{transform:translateY(-7%) scale(.94)}100%{transform:scale(1)}}
-.boss-impact{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;color:#d3a4ff}
-.boss-impact g{opacity:0;transform-origin:center}
-.arena[data-attack=deadline] .boss-impact{color:#ff714e}
-.arena[data-attack=inkwave] .boss-impact{color:#73fff4}
-.arena[data-effect=hurt][data-attack=typeburst] .boss-impact .impact-bolts{animation:impact-bolts .64s var(--ease) both}
-.arena[data-effect=hurt][data-attack=deadline] .boss-impact .impact-claw{animation:impact-claw .64s var(--ease) both}
-.arena[data-effect=hurt][data-attack=inkwave] .boss-impact .impact-wave{animation:impact-wave .66s var(--ease) both}
+.boss-impact{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.boss-impact .pixel-pattern{opacity:0;transform-origin:center}
+.arena[data-attack=paper-storm]{--attack-ink:#ba8bff}
+.arena[data-attack=paper-storm] .pattern-paper-storm{--attack-motion:pixel-drop;--pattern-visible:1}
+.arena[data-attack=erasure]{--attack-ink:#ad85ff}
+.arena[data-attack=erasure] .pattern-erasure{--attack-motion:pixel-surge;--pattern-visible:1}
+.arena[data-attack=red-claw]{--attack-ink:#ff565b}
+.arena[data-attack=red-claw] .pattern-red-claw{--attack-motion:pixel-swipe;--pattern-visible:1}
+.arena[data-attack=ink-fangs]{--attack-ink:#ff7b46}
+.arena[data-attack=ink-fangs] .pattern-ink-fangs{--attack-motion:pixel-surge;--pattern-visible:1}
+.arena[data-attack=last-wave]{--attack-ink:#6dffef}
+.arena[data-attack=last-wave] .pattern-last-wave{--attack-motion:pixel-surge;--pattern-visible:1}
+.arena[data-attack=line-beam]{--attack-ink:#76d6ff}
+.arena[data-attack=line-beam] .pattern-line-beam{--attack-motion:pixel-swipe;--pattern-visible:1}
+.arena[data-state=guard] .pixel-pattern{opacity:calc(var(--pattern-visible,0) * .24)}
+.arena[data-effect=hurt] .pixel-pattern{animation:var(--attack-motion,none) .68s steps(9,end) both}
 .arena[data-effect=hurt] .sprite{animation:boss-strike .64s var(--ease) both}
+.arena[data-state=guard] .guard-track span{background:var(--attack-ink,var(--danger))}
 @keyframes boss-strike{0%{transform:scale(.93)}28%{transform:translateY(8%) scale(1.28)}100%{transform:scale(1)}}
-@keyframes impact-bolts{0%{opacity:0;transform:translateY(-40%) scale(.65)}25%{opacity:1}64%{opacity:.75}100%{opacity:0;transform:translateY(25%) scale(1.35)}}
-@keyframes impact-claw{0%{opacity:0;transform:translate(-31%,-28%) scale(.7)}25%{opacity:1}63%{opacity:.8}100%{opacity:0;transform:translate(27%,19%) scale(1.24)}}
-@keyframes impact-wave{0%{opacity:0;transform:scale(.2)}25%{opacity:1}65%{opacity:.72}100%{opacity:0;transform:scale(2)}}
+@keyframes pixel-drop{0%{opacity:0;transform:translateY(-38%)}25%{opacity:1}65%{opacity:.9}100%{opacity:0;transform:translateY(35%)}}
+@keyframes pixel-surge{0%{opacity:0;transform:scale(.35)}28%{opacity:1}66%{opacity:.85}100%{opacity:0;transform:scale(1.65)}}
+@keyframes pixel-swipe{0%{opacity:0;transform:translateX(-35%) scaleX(.55)}23%{opacity:1}62%{opacity:.85}100%{opacity:0;transform:translateX(31%) scaleX(1.25)}}
 @media(prefers-reduced-motion:reduce){
- .arena[data-effect=hurt][data-attack=typeburst] .impact-bolts,
- .arena[data-effect=hurt][data-attack=deadline] .impact-claw,
- .arena[data-effect=hurt][data-attack=inkwave] .impact-wave{opacity:.75}
+ .arena[data-effect=hurt] .pixel-pattern{opacity:calc(var(--pattern-visible,0) * .8)}
 }
 </style>
 </head>
@@ -226,21 +209,13 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
    <span class="round-label" id="roundLabel">1 / 3 라운드</span>
    <div class="sprite"><img id="bossSprite" src="./images/boss-archivist.webp" alt="공백의 사서"></div>
    <div id="impact" class="impact" aria-hidden="true"></div>
-   <div class="attack-visual" aria-hidden="true"></div>
-   <svg class="boss-impact" viewBox="0 0 520 320" aria-hidden="true">
-    <g class="impact-bolts" fill="none" stroke-linejoin="bevel">
-     <path d="M105 24l33 64-21 10 72 147M251 7l42 75-32 25 32 174M403 30l-54 72 24 19-41 109" stroke="currentColor" stroke-width="18"/>
-     <path d="M105 24l33 64-21 10 72 147M251 7l42 75-32 25 32 174M403 30l-54 72 24 19-41 109" stroke="#fff4ff" stroke-width="4"/>
-    </g>
-    <g class="impact-claw" fill="currentColor">
-     <path d="M84 43Q259 67 423 223 251 128 100 87ZM63 96Q238 113 390 270 205 175 76 135ZM122 16Q270 38 435 173 272 97 132 48Z"/>
-     <path d="M84 43Q259 67 423 223M63 96Q238 113 390 270M122 16Q270 38 435 173" fill="none" stroke="#fff1c7" stroke-width="4"/>
-    </g>
-    <g class="impact-wave" fill="none" stroke="currentColor">
-     <ellipse cx="260" cy="155" rx="154" ry="101" stroke-width="11"/>
-     <ellipse cx="260" cy="155" rx="119" ry="77" stroke-width="3"/>
-     <ellipse cx="260" cy="155" rx="177" ry="117" stroke-width="2" stroke-dasharray="12 15"/>
-    </g>
+   <svg class="boss-impact" viewBox="0 0 104 64" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+    <g class="pixel-pattern pattern-paper-storm" fill="var(--attack-ink)"><path d="M14 9h13v4h4v12H14zm30 8h15v4h4v13H44zm30-12h14v4h5v13H74zM7 35h13v4h4v11H7zm62 3h15v4h4v12H69z"/><path fill="#fff5ff" d="M17 12h8v3h-8zm30 9h10v3H47zM77 8h9v3h-9zM10 38h7v3h-7zm62 3h10v3H72z"/><path opacity=".7" d="M22 27h4v10h-4zm30 10h4v16h-4zm30-13h4v11h-4z"/></g>
+    <g class="pixel-pattern pattern-erasure" fill="var(--attack-ink)"><path d="M47 0h10v10h-5v9h10v10H51v8h7v9H47v9h6v9H41V51h6v-9h-8V31h10v-8h-8V12h6zM34 24h7v5h-7zm-7 5h7v5h-7zm-9 5h9v4h-9zm44 8h10v5H62zm10 5h10v4H72z"/><path fill="#fff" d="M50 4h4v8h-5v9h8v5H47v11h5v7H43v7h-3V41h7v-9h-3v-8h5V14h1z"/></g>
+    <g class="pixel-pattern pattern-red-claw" fill="var(--attack-ink)"><defs><path id="pixelClaw" d="M4 4h14v4h14v4h12v5h11v5h10v6h8v6h7v8h5v8h5v7H80v-7h-5v-7h-8v-6h-9v-6H47v-6H36v-5H24v-4H12V12H4z"/></defs><use href="#pixelClaw" transform="translate(10 -5) scale(.83)"/><use href="#pixelClaw" transform="translate(0 8) scale(.87)"/><use href="#pixelClaw" transform="translate(-5 21) scale(.75)"/><path fill="#ffe5bc" d="M16 12h19v4H16zm19 4h13v4H35zm13 4h10v4H48z"/></g>
+    <g class="pixel-pattern pattern-ink-fangs" fill="var(--attack-ink)"><defs><path id="pixelFang" d="M0 0h15v5h-3v7H9v7H6v7H3v-8H0z"/></defs><path opacity=".6" d="M9 5h86v8H9zm0 46h86v8H9z"/><use href="#pixelFang" x="14" y="6"/><use href="#pixelFang" x="38" y="6"/><use href="#pixelFang" x="62" y="6"/><use href="#pixelFang" transform="translate(92 58) rotate(180)"/><use href="#pixelFang" transform="translate(68 58) rotate(180)"/><use href="#pixelFang" transform="translate(44 58) rotate(180)"/><path fill="#ffebaf" d="M15 9h6v10h-6zm24 0h6v10h-6zm24 0h6v10h-6zm16 36h6v10h-6zM55 45h6v10h-6zM31 45h6v10h-6z"/></g>
+    <g class="pixel-pattern pattern-last-wave" fill="var(--attack-ink)"><path fill-rule="evenodd" d="M32 5h40v5h13v7h10v29H85v7H72v5H32v-5H19v-7H9V17h10v-7h13zm5 8v5H24v6h-7v15h7v6h13v5h30v-5h13v-6h7V24h-7v-6H67v-5z"/><path fill="#e7ffff" d="M37 23h30v4h8v10h-8v4H37v-4h-8V27h8zm4 5v4h-6v2h6v3h22v-3h6v-2h-6v-4z" fill-rule="evenodd"/></g>
+    <g class="pixel-pattern pattern-line-beam" fill="var(--attack-ink)"><path d="M1 26h11v-3h16v-4h48v4h16v3h11v12H92v3H76v4H28v-4H12v-3H1z"/><path fill="#f1ffff" d="M13 30h15v-3h48v3h15v4H76v3H28v-3H13z"/><path opacity=".7" d="M5 16h17v3H5zm26-6h20v3H31zm43 2h20v3H74zM7 45h17v3H7zm22 7h22v3H29zm47-3h18v3H76z"/></g>
    </svg>
    <div id="sceneFx" class="scene-fx" aria-hidden="true"></div>
    <svg class="combat-art" viewBox="0 0 520 320" aria-hidden="true">
@@ -347,9 +322,12 @@ function nextPhrases(selected){
  return round;
 }
 const attacks=[
- {name:'활자 폭주',word:'차단',effect:'typeburst'},
- {name:'잉크 파동',word:'방어막',effect:'inkwave'},
- {name:'마감 압박',word:'회피',effect:'deadline'}
+ {name:'낙장 폭우',word:'막아',effect:'paper-storm'},
+ {name:'공백 균열',word:'봉인',effect:'erasure'},
+ {name:'교정 발톱',word:'회피',effect:'red-claw'},
+ {name:'붉은 먹니',word:'방패',effect:'ink-fangs'},
+ {name:'종결 파동',word:'수호',effect:'last-wave'},
+ {name:'활자 광선',word:'차단',effect:'line-beam'}
 ];
 const get=id=>document.getElementById(id);
 const arena=get('arena'),entry=get('entry'),guide=get('guide'),message=get('message');
@@ -359,9 +337,9 @@ let health=3,phraseIndex=0,blocked=0,attackIndex=0;
 let expires=0,nextAttack=0,guardEnds=0,frame=0,effectTimer=0;
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const rounds=[
- {name:'공백의 사서',sprite:'boss-archivist.webp',attacks:[0,1,2],cadenceOffset:0},
- {name:'붉은 교정자',sprite:'boss-proofreader.webp',attacks:[2,0,1],cadenceOffset:1},
- {name:'마지막 행',sprite:'boss-last-line.webp',attacks:[1,2,0],cadenceOffset:2}
+ {name:'공백의 사서',sprite:'boss-archivist.webp',attacks:[0,1],cadenceOffset:0},
+ {name:'붉은 교정자',sprite:'boss-proofreader.webp',attacks:[2,3],cadenceOffset:1},
+ {name:'마지막 행',sprite:'boss-last-line.webp',attacks:[4,5],cadenceOffset:2}
 ];
 const bossSprites=rounds.map(({sprite})=>{
  const image=new Image();
@@ -402,9 +380,6 @@ function showEffect(effect){
  effectTimer=window.setTimeout(()=>delete arena.dataset.effect,duration);
 }
 const particleStyles={
- typeburst:{count:24,colors:['#e7baff','#a477ff','#ffffff'],range:130},
- inkwave:{count:18,colors:['#7cf8f4','#6074ea','#c0faff'],range:150},
- deadline:{count:25,colors:['#ff8e66','#ffc576','#ffe3b7'],range:175},
  block:{count:25,colors:['#75ffdb','#b9ffff','#ffffff'],range:120},
  hurt:{count:22,colors:['#ff776a','#ff9c79','#ffe0b3'],range:130},
  hit:{count:20,colors:['#c1ffff','#dbb6ff','#ffffff'],range:100},
@@ -414,12 +389,12 @@ const particleStyles={
 function emitParticles(effect){
  if(reduceMotion.matches)return;
  const layer=get('sceneFx');
- const {count,colors,range}=particleStyles[effect];
+ const {count,colors,range}=particleStyles[effect]??{count:29,colors:[getComputedStyle(arena).getPropertyValue('--attack-ink').trim(),'#fff1db'],range:155};
  const rect=layer.getBoundingClientRect();
  const spread=Math.min(range,rect.width*.39,rect.height*.48);
  const finale=effect==='victory';
- const sweep=effect==='typeburst';
- const ring=effect==='inkwave'||effect==='block';
+ const sweep=effect==='paper-storm'||effect==='line-beam';
+ const ring=effect==='last-wave'||effect==='block';
  const fragment=document.createDocumentFragment();
  const pieces=[];
  for(let i=0;i<count;i++){
@@ -607,7 +582,7 @@ function handleInput(){
  if(phraseIndex<phrases.length)emitParticles('hit');
  if(phraseIndex===phrases.length){finish(true);return}
  entry.value='';
- if(attackIndex===0){beginGuard(now);return}
+ if(attackIndex<rounds[roundIndex].attacks.length){beginGuard(now);return}
  showMessage('명중! 다음 문장을 입력하세요.');
  paintGuide();
 }
