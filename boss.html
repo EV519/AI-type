@@ -195,6 +195,30 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
 @media(prefers-reduced-motion:reduce){
  .arena[data-effect=hurt] .pixel-pattern{opacity:calc(var(--pattern-visible,0) * .8)}
 }
+.defeat-art{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0}
+.defeat-art g{display:none;transform-origin:center}
+.arena[data-round="1"] .defeat-paper,.arena[data-round="2"] .defeat-ember,.arena[data-round="3"] .defeat-mask{display:block}
+.arena[data-state=won] .defeat-art{animation:defeat-reveal 1.05s steps(12,end) both}
+.arena[data-state=won] .defeat-paper{animation:paper-scatter 1s steps(12,end) both}
+.arena[data-state=won] .defeat-ember{animation:ember-break 1s steps(12,end) both}
+.arena[data-state=won] .defeat-mask .mask-left{animation:mask-left 1s steps(12,end) both}
+.arena[data-state=won] .defeat-mask .mask-right{animation:mask-right 1s steps(12,end) both}
+.arena[data-state=won] .sprite{animation:pixel-collapse .78s steps(10,end) both}
+.arena[data-state=won] .victory-mark{animation-delay:.27s}
+@keyframes pixel-collapse{
+ 0%{opacity:1;transform:scale(1);clip-path:inset(0)}
+ 24%{opacity:1;transform:translateY(-5px) scale(1.05);filter:brightness(1.7)}
+ 47%{opacity:.78;transform:translateY(3px) scale(1.03,.94);clip-path:inset(0)}
+ 100%{opacity:0;transform:translateY(20px) scale(1.14,.55);clip-path:inset(85% 0 0)}
+}
+@keyframes defeat-reveal{0%{opacity:0}20%{opacity:1}59%{opacity:.85}100%{opacity:0}}
+@keyframes paper-scatter{from{transform:translateY(8%) scale(.45)}to{transform:translateY(-20%) scale(1.35) rotate(-9deg)}}
+@keyframes ember-break{from{transform:scale(.35)}to{transform:translateY(12%) scale(1.35)}}
+@keyframes mask-left{from{transform:translate(8%,0)}to{transform:translate(-29%,9%) rotate(-8deg)}}
+@keyframes mask-right{from{transform:translate(-8%,0)}to{transform:translate(29%,9%) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){
+ .arena[data-state=won] .defeat-art{opacity:.42}
+}
 </style>
 </head>
 <body>
@@ -242,6 +266,20 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
     </g>
    </svg>
    <div class="stage-shock" aria-hidden="true"></div>
+   <svg class="defeat-art" viewBox="0 0 104 64" shape-rendering="crispEdges" aria-hidden="true">
+    <g class="defeat-paper" fill="#d5b2ff">
+     <path d="M22 19h10v7H22zm14-8h8v5h-8zm22 5h8v10h-8zm17 6h10v6H75zM18 39h8v5h-8zm49 2h10v6H67zM35 34h8v11h-8zm18 11h5v8h-5z"/>
+     <path fill="#fff5ff" d="M24 20h6v2h-6zm14-8h4v2h-4zm22 6h4v3h-4zm17 5h6v2h-6zM37 36h4v3h-4z"/>
+    </g>
+    <g class="defeat-ember" fill="#ff7057">
+     <path d="M45 12h14v10h9v8h12v8H66v10h-9v9H45v-9h-9V38H23v-8h13v-8h9zM13 19h7v7h-7zm68-7h7v7h-7zm4 29h8v8h-8zm-62 9h6v6h-6z"/>
+     <path fill="#ffdda1" d="M48 21h8v7h8v8h-8v8h-8v-8h-8v-8h8z"/>
+    </g>
+    <g class="defeat-mask" fill="#9dfff3">
+     <path class="mask-left" d="M36 14h13v6h-4v8h-5v8h4v13h-9v-7h-7V22h8zM23 15h5v5h-5zm-3 25h6v6h-6zm12 10h5v5h-5z"/>
+     <path class="mask-right" d="M55 14h13v8h8v20h-7v7h-9V36h4v-8h-5v-8h-4zM76 15h5v5h-5zm2 25h6v6h-6zm-11 10h5v5h-5z"/>
+    </g>
+   </svg>
    <div class="victory-mark" aria-hidden="true">BOSS DOWN</div>
    <div class="boss-hp">
     <div class="line"><span>보스 체력</span><span id="health">100%</span></div>
@@ -307,14 +345,15 @@ const phraseDecks=new Map();
 const lastRounds=new Map();
 function nextPhrases(selected){
  let deck=phraseDecks.get(selected);
- if(!deck?.length){
-  deck=[...levels[selected].phrases];
-  for(let i=deck.length-1;i>0;i--){
+ if(!deck||deck.length<3){
+  const pending=deck??[];
+  const refill=levels[selected].phrases.filter(phrase=>!pending.includes(phrase));
+  for(let i=refill.length-1;i>0;i--){
    const j=Math.floor(Math.random()*(i+1));
-   [deck[i],deck[j]]=[deck[j],deck[i]];
+   [refill[i],refill[j]]=[refill[j],refill[i]];
   }
   const previous=lastRounds.get(selected)??[];
-  deck=deck.filter(phrase=>!previous.includes(phrase)).concat(deck.filter(phrase=>previous.includes(phrase)));
+  deck=pending.concat(refill.filter(phrase=>!previous.includes(phrase)),refill.filter(phrase=>previous.includes(phrase)));
   phraseDecks.set(selected,deck);
  }
  const round=deck.splice(0,3);
@@ -356,7 +395,8 @@ function displayRound(index){
  sprite.alt=rounds[index].name;
  sprite.src=bossSprites[index].src;
 }
-let savedInput='',composing=false,attack=null,remaining=0;
+let savedInput='',savedSelection=[0,0],composing=false,attack=null,remaining=0;
+let guardSpace=false,guardSpaceHeld=false;
 
 function showPanel(panel){
  for(const id of ['brief','combat','result'])get(id).hidden=id!==panel;
@@ -503,6 +543,8 @@ function resolveGuard(success,now){
  }
  setState('fight');
  entry.value=savedInput;
+ entry.setSelectionRange(...savedSelection);
+ guardSpace=success;
  attack=null;
  const cadence=level.cadence-(arena.dataset.phase==='final'?2:0);
  nextAttack=now+cadence*1000;
@@ -514,6 +556,8 @@ function beginGuard(now){
  attack=attacks[order[attackIndex++%order.length]];
  arena.dataset.attack=attack.effect;
  savedInput=entry.value;
+ savedSelection=[entry.selectionStart,entry.selectionEnd,entry.selectionDirection];
+ guardSpace=guardSpaceHeld=false;
  entry.value='';
  guardEnds=now+level.guardTime*1000;
  get('guardBar').style.transform='scaleX(1)';
@@ -549,6 +593,7 @@ function start(selected,index=0){
  health=3;
  phraseIndex=blocked=attackIndex=0;
  composing=false;
+ guardSpace=guardSpaceHeld=false;
  attack=null;
  entry.value='';
  const now=performance.now();
@@ -564,6 +609,7 @@ function start(selected,index=0){
 }
 function handleInput(){
  if(state!=='fight'&&state!=='guard')return;
+ if(state==='fight'&&entry.value!==savedInput)guardSpace=false;
  const result=paintGuide();
  if(composing)return;
  const now=performance.now();
@@ -606,9 +652,28 @@ entry.addEventListener('compositionstart',()=>{composing=true});
 entry.addEventListener('compositionend',()=>{composing=false;handleInput()});
 entry.addEventListener('input',handleInput);
 entry.addEventListener('paste',event=>event.preventDefault());
+entry.addEventListener('beforeinput',event=>{
+ if(state==='fight'&&guardSpace&&!composing&&!event.isComposing&&event.data===' '&&event.cancelable){
+  guardSpace=false;
+  event.preventDefault();
+ }
+});
 entry.addEventListener('keydown',event=>{
+ if(event.key===' '&&!composing&&!event.isComposing){
+  if(state==='fight'&&(guardSpace||(event.repeat&&guardSpaceHeld))){
+   guardSpace=false;
+   guardSpaceHeld=true;
+   event.preventDefault();
+  }else if(state==='guard'&&paintGuide()){
+   event.preventDefault();
+   handleInput();
+   guardSpace=false;
+   guardSpaceHeld=true;
+  }
+ }
  if(event.key==='Enter'&&!composing&&!event.isComposing)event.preventDefault();
 });
+entry.addEventListener('keyup',event=>{if(event.key===' ')guardSpaceHeld=false});
 </script>
 </body>
 </html>
