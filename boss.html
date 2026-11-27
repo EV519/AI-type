@@ -178,6 +178,14 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
 @media(prefers-reduced-motion:reduce){
  .arena[data-effect=hit] .slash-fx,.arena[data-effect=block] .shield-fx{opacity:.9}
 }
+.round-label{position:absolute;z-index:4;top:14px;left:14px;padding:6px 10px;border:1px solid #ffffff40;border-radius:6px;background:#100e19e6;color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em}
+.stage .sprite{inset:0 auto auto 50%;height:92%;aspect-ratio:2/3;translate:-50% 0;overflow:hidden;animation:none;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.arena[data-round="2"] .stage{background:radial-gradient(ellipse at 50% 50%,#56212d,#160e1a 74%)}
+.arena[data-round="3"] .stage{background:radial-gradient(ellipse at 50% 50%,#164451,#0d1527 74%)}
+.stage .sprite img{width:300%;max-width:none;object-fit:fill;image-rendering:auto;filter:none;left:calc(var(--boss-panel,0) * -100%)}
+.arena[data-round="2"]{--boss-panel:1}
+.arena[data-round="3"]{--boss-panel:2}
+.arena[data-state=won] .sprite{animation:boss-fall .85s var(--ease) both}
 </style>
 </head>
 <body>
@@ -186,10 +194,11 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
   <a class="brand" href="./index.html">type.ai<span>_</span></a>
   <a class="return" href="./index.html">타자 연습으로</a>
  </header>
- <h1 class="title">마감의 감시자</h1>
+ <h1 class="title" id="bossTitle">공백의 사서</h1>
  <section class="arena" id="arena" aria-label="타자 보스전">
   <div class="stage">
-   <div class="sprite"><img id="bossSprite" src="./images/deadline-warden-pixel.png" alt="보랏빛 코어와 황동 키를 가진 기계식 타자기 보스의 도트 그래픽"></div>
+   <span class="round-label" id="roundLabel">1 / 3 라운드</span>
+   <div class="sprite"><img id="bossSprite" src="./images/printing-archive-bosses.webp" alt="공백의 사서"></div>
    <div id="impact" class="impact" aria-hidden="true"></div>
    <div class="attack-visual" aria-hidden="true"></div>
    <div id="sceneFx" class="scene-fx" aria-hidden="true"></div>
@@ -227,10 +236,10 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
    <div class="stats"><span>내 체력 <strong id="player">3 / 3</strong></span><span>남은 시간 <strong id="clock">—</strong></span></div>
    <div class="brief" id="brief">
     <h2>타자로 보스를 쓰러뜨려라</h2>
-    <p>문장을 정확히 칠수록 보스 체력이 줄어요. 공격 예고가 뜨면 화면에 나온 방어 단어를 먼저 입력하세요.</p>
+    <p>세 라운드의 보스를 차례로 쓰러뜨리세요. 문장을 정확히 치고, 공격 예고가 뜨면 방어 단어를 먼저 입력하세요.</p>
     <div class="actions">
-     <button class="primary" data-difficulty="normal">쉬움 · 50초</button>
-     <button data-difficulty="hard">도전 · 40초</button>
+     <button class="primary" data-difficulty="normal">쉬움 · 라운드당 50초</button>
+     <button data-difficulty="hard">도전 · 라운드당 40초</button>
     </div>
    </div>
    <div class="combat" id="combat" hidden>
@@ -242,7 +251,7 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
    <div class="result" id="result" hidden>
     <h2 id="resultTitle" tabindex="-1"></h2>
     <p id="resultLine"></p>
-    <div class="actions"><button class="primary" id="retry">다시 도전</button><button id="choose">난이도 선택</button></div>
+    <div class="actions"><button class="primary" id="nextRound" hidden>다음 라운드</button><button class="primary" id="retry">다시 도전</button><button id="choose">난이도 선택</button></div>
    </div>
   </div>
  </section>
@@ -308,6 +317,19 @@ let state='idle',difficulty='normal',level=levels.normal,phrases=levels.normal.p
 let health=3,phraseIndex=0,blocked=0,attackIndex=0;
 let expires=0,nextAttack=0,guardEnds=0,frame=0,effectTimer=0;
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const rounds=[
+ {name:'공백의 사서',attacks:[0,1,2],cadenceOffset:0},
+ {name:'붉은 교정자',attacks:[2,0,1],cadenceOffset:1},
+ {name:'마지막 행',attacks:[1,2,0],cadenceOffset:2}
+];
+let roundIndex=0;
+function displayRound(index){
+ roundIndex=index;
+ arena.dataset.round=index+1;
+ get('roundLabel').textContent=(index+1)+' / '+rounds.length+' 라운드';
+ get('bossTitle').textContent=rounds[index].name;
+ get('bossSprite').alt=rounds[index].name;
+}
 let savedInput='',bestPrefix=0,composing=false,attack=null,remaining=0;
 
 function showPanel(panel){
@@ -427,7 +449,10 @@ function finish(won,reason){
  cancelAnimationFrame(frame);
  if(won)emitParticles('victory');
  showPanel('result');
- get('resultTitle').textContent=won?'보스 격파!':reason;
+ const canAdvance=won&&roundIndex<rounds.length-1;
+ get('nextRound').hidden=!canAdvance;
+ get('retry').hidden=canAdvance;
+ get('resultTitle').textContent=won?(canAdvance?(roundIndex+1)+'라운드 클리어!':'3라운드 전부 클리어!'):reason;
  const spent=Math.min(level.duration,Math.max(0,Math.ceil((performance.now()-expires+level.duration*1000)/1000)));
  get('resultLine').textContent='소요 시간 '+spent+'초 · 공격 방어 '+blocked+'회 · 완성한 문장 '+phraseIndex+' / '+phrases.length;
  get('resultTitle').focus();
@@ -455,7 +480,8 @@ function resolveGuard(success,now){
  paintGuide();
 }
 function beginGuard(now){
- attack=attacks[attackIndex++%attacks.length];
+ const order=rounds[roundIndex].attacks;
+ attack=attacks[order[attackIndex++%order.length]];
  arena.dataset.attack=attack.effect;
  savedInput=entry.value;
  entry.value='';
@@ -481,12 +507,13 @@ function tick(now){
  }
  if(state==='fight'||state==='guard')frame=requestAnimationFrame(tick);
 }
-function start(selected){
+function start(selected,index=0){
  cancelAnimationFrame(frame);
  window.clearTimeout(effectTimer);
  delete arena.dataset.effect;
  difficulty=selected;
- level=levels[selected];
+ displayRound(index);
+ level={...levels[selected],cadence:levels[selected].cadence-rounds[index].cadenceOffset};
  phrases=nextPhrases(selected);
  get('sceneFx').replaceChildren();
  health=3;
@@ -535,9 +562,11 @@ function handleInput(){
  paintGuide();
 }
 document.querySelectorAll('[data-difficulty]').forEach(button=>button.addEventListener('click',()=>start(button.dataset.difficulty)));
-get('retry').addEventListener('click',()=>start(difficulty));
+get('retry').addEventListener('click',()=>start(difficulty,state==='won'?0:roundIndex));
+get('nextRound').addEventListener('click',()=>start(difficulty,roundIndex+1));
 get('choose').addEventListener('click',()=>{
  setState('idle');
+ displayRound(0);
  window.clearTimeout(effectTimer);
  delete arena.dataset.effect;
  get('sceneFx').replaceChildren();
