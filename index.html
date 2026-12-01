@@ -435,6 +435,7 @@ body.dark .pill.active{background:#344f39;border-color:#6d9b72}
  <p class="mode-note">영화 대사는 창작 문장이고, 뉴스 문장은 기사체 예시예요. 모드 이미지는 생성형 이미지예요.</p>
 </main>
 <div class="toast" id="toast"></div>
+<script src="./extra-prompts.js"></script>
 <script>
 const bank={
 ko:{
@@ -599,6 +600,17 @@ words:["emergency plans","medical imaging","safe streets","digital literacy","cl
 }
 };
 
+const addedArtwork={movie:new Map(),news:new Map()};
+for(const [category,prompts] of Object.entries(extraPrompts)){
+ prompts.forEach(([ko,en],index)=>{
+  const length=(index>=24&&index<32)||index>=40?'long':'short';
+  const scene=index<32?{sheet:index<16?'a':'b',tile:index%16}:null;
+  for(const [language,quote] of Object.entries({ko,en})){
+   bank[language][category][length].push(quote);
+   addedArtwork[category].set(quote,scene);
+  }
+ });
+}
 let mode='movie', lang='ko', lengthMode='short', current=-1, startedAt=null, interval=null, done=false, ignoreCase=false, ignorePunctuation=false, fontSize=23, composing=false;
 const el=id=>document.getElementById(id);
 const decks=new Map();
@@ -693,8 +705,13 @@ async function updateImage(){
  const preferred=(current+offset)%5;
  const previous=art.dataset.artKey===category?Number(art.dataset.variant):-1;
  const variant=preferred===previous?(preferred+1)%5:preferred;
- const inSheet=variant<4;
- const src=inSheet?'./images/scenes-'+category+'.webp':portrait;
+ const quote=list()[current];
+ const isAdded=addedArtwork[category].has(quote);
+ const newScene=addedArtwork[category].get(quote);
+ const columns=newScene?4:!isAdded&&variant<4?2:1;
+ const tile=newScene?newScene.tile:variant;
+ const src=newScene?'./images/typing-'+category+'-'+newScene.sheet+'.webp':
+  columns===2?'./images/scenes-'+category+'.webp':portrait;
  const image=new Image();
  image.src=src;
  try{
@@ -714,12 +731,13 @@ async function updateImage(){
   animation.onfinish=()=>outgoing.remove();
  }
  art.style.backgroundImage='url("'+src+'")';
- art.style.backgroundSize=inSheet?'200% 200%':'cover';
- art.style.backgroundPosition=inSheet?(variant%2*100)+'% '+(Math.floor(variant/2)*100)+'%':'center';
+ const cellStep=100/(columns-1);
+ art.style.backgroundSize=columns>1?(columns*100)+'% '+(columns*100)+'%':'cover';
+ art.style.backgroundPosition=columns>1?(tile%columns*cellStep)+'% '+(Math.floor(tile/columns)*cellStep)+'%':'center';
  art.dataset.artKey=category;
  art.dataset.sentenceKey=sentenceKey;
  art.dataset.variant=String(variant);
- art.setAttribute('aria-label',inSheet?'현재 문장에 표시되는 생성형 삽화':alt);
+ art.setAttribute('aria-label',columns>1?'현재 문장에 표시되는 생성형 삽화':alt);
 
 }
 function updatePressed(selector,key,value){
