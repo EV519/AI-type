@@ -602,6 +602,7 @@ words:["emergency plans","medical imaging","safe streets","digital literacy","cl
 
 const addedArtwork={movie:new Map(),news:new Map()};
 for(const [category,prompts] of Object.entries(extraPrompts)){
+ if(category==='movie')continue;
  prompts.forEach(([ko,en],index)=>{
   const length=(index>=24&&index<32)||index>=40?'long':'short';
   const scene=index<32?{sheet:index<16?'a':'b',tile:index%16}:null;
@@ -610,6 +611,29 @@ for(const [category,prompts] of Object.entries(extraPrompts)){
    if(scene)addedArtwork[category].set(quote,scene);
   }
  });
+}
+// Short excerpts verified against AFI, StarWars.com, and Disney's quote collections.
+const movieQuotes=[
+ ['포스가 함께하길.','May the Force be with you.','포스','the Force'],
+ ['돌아오겠다.',"I'll be back.",'돌아오겠다','be back'],
+ ['계속 헤엄쳐.','Just keep swimming.','헤엄쳐','swimming'],
+ ['무한한 공간, 저 너머로!','To infinity and beyond!','무한한 공간','infinity and beyond'],
+ ['더 큰 배가 필요하겠어.',"You're gonna need a bigger boat.",'더 큰 배','a bigger boat'],
+ ['휴스턴, 문제가 생겼다.','Houston, we have a problem.','문제','a problem'],
+ ['당신을 위해 건배.',"Here's looking at you, kid.",'건배','looking at you'],
+ ['토토, 우리 이제 캔자스에 있는 게 아닌 것 같아.',"Toto, I've a feeling we're not in Kansas anymore.",'캔자스','Kansas']
+];
+for(const [language,offset] of [['ko',0],['en',1]]){
+ const practice={short:[],long:[],words:[]};
+ movieQuotes.forEach((entry,tile)=>{
+  const line=entry[offset],words=entry[offset+2];
+  practice[tile>=4?'long':'short'].push(line);
+  practice.words.push(words);
+  const scene={sheet:'quotes',tile,rows:2};
+  addedArtwork.movie.set(line,scene);
+  addedArtwork.movie.set(words,scene);
+ });
+ bank[language].movie=practice;
 }
 let mode='movie', lang='ko', lengthMode='short', current=-1, startedAt=null, interval=null, done=false, ignoreCase=false, ignorePunctuation=false, fontSize=23, composing=false;
 const el=id=>document.getElementById(id);
@@ -708,7 +732,8 @@ function prepareArtwork(src){
  return decodedArtwork.get(src);
 }
 function warmArtwork(category){
- const files=['a','b','fallback'].map(sheet=>'./images/typing-'+category+'-'+sheet+'.webp');
+ const sheets=category==='movie'?['quotes']:['a','b','fallback'];
+ const files=sheets.map(sheet=>'./images/typing-'+category+'-'+sheet+'.webp');
  files.push('./images/scenes-'+category+'.webp',modeArtwork[category].src);
  for(const file of files)prepareArtwork(file).catch(()=>{});
 }
@@ -740,7 +765,7 @@ async function updateImage(){
  const newScene=addedArtwork[category].get(quote);
  const fallbackTile=newScene?null:nextFallbackArtwork(category);
  const columns=newScene||fallbackTile<12?4:fallbackTile<16?2:1;
- const rows=newScene?4:fallbackTile<12?3:columns;
+ const rows=newScene?(newScene.rows??4):fallbackTile<12?3:columns;
  const tile=newScene?newScene.tile:fallbackTile%12;
  const src=newScene?'./images/typing-'+category+'-'+newScene.sheet+'.webp':
   columns===4?'./images/typing-'+category+'-fallback.webp':
