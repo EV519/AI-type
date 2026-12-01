@@ -607,7 +607,7 @@ for(const [category,prompts] of Object.entries(extraPrompts)){
   const scene=index<32?{sheet:index<16?'a':'b',tile:index%16}:null;
   for(const [language,quote] of Object.entries({ko,en})){
    bank[language][category][length].push(quote);
-   addedArtwork[category].set(quote,scene);
+   if(scene)addedArtwork[category].set(quote,scene);
   }
  });
 }
@@ -694,6 +694,23 @@ function playTransition(node,keyframes,duration){
 }
 let artRequest=0;
 let previousArt;
+const fallbackArtworkDecks=new Map();
+function nextFallbackArtwork(category){
+ let deck=fallbackArtworkDecks.get(category);
+ if(!deck?.length){
+  deck=Array.from({length:17},(_,tile)=>tile);
+  for(let i=deck.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [deck[i],deck[j]]=[deck[j],deck[i]];
+  }
+  fallbackArtworkDecks.set(category,deck);
+ }
+ const previous=el('heroArt').dataset;
+ if(previous.artKey===category&&deck.length>1&&String(deck.at(-1))===previous.fallbackTile){
+  [deck[0],deck[deck.length-1]]=[deck.at(-1),deck[0]];
+ }
+ return deck.pop();
+}
 async function updateImage(){
  const request=++artRequest;
  const art=el('heroArt');
@@ -701,16 +718,14 @@ async function updateImage(){
  const sentenceKey=[lang,category,lengthMode,current].join('|');
  if(art.dataset.sentenceKey===sentenceKey)return;
  const {src:portrait,alt}=modeArtwork[category];
- const offset={short:0,long:20,words:32}[lengthMode]+(lang==='en'?50:0);
- const preferred=(current+offset)%5;
- const previous=art.dataset.artKey===category?Number(art.dataset.variant):-1;
- const variant=preferred===previous?(preferred+1)%5:preferred;
  const quote=list()[current];
- const isAdded=addedArtwork[category].has(quote);
  const newScene=addedArtwork[category].get(quote);
- const columns=newScene?4:!isAdded&&variant<4?2:1;
- const tile=newScene?newScene.tile:variant;
+ const fallbackTile=newScene?null:nextFallbackArtwork(category);
+ const columns=newScene||fallbackTile<12?4:fallbackTile<16?2:1;
+ const rows=newScene?4:fallbackTile<12?3:columns;
+ const tile=newScene?newScene.tile:fallbackTile%12;
  const src=newScene?'./images/typing-'+category+'-'+newScene.sheet+'.webp':
+  columns===4?'./images/typing-'+category+'-fallback.webp':
   columns===2?'./images/scenes-'+category+'.webp':portrait;
  const image=new Image();
  image.src=src;
@@ -731,13 +746,12 @@ async function updateImage(){
   animation.onfinish=()=>outgoing.remove();
  }
  art.style.backgroundImage='url("'+src+'")';
- const cellStep=100/(columns-1);
- art.style.backgroundSize=columns>1?(columns*100)+'% '+(columns*100)+'%':'cover';
- art.style.backgroundPosition=columns>1?(tile%columns*cellStep)+'% '+(Math.floor(tile/columns)*cellStep)+'%':'center';
+ art.style.backgroundSize=columns>1?(columns*100)+'% '+(rows*100)+'%':'cover';
+ art.style.backgroundPosition=columns>1?(tile%columns*100/(columns-1))+'% '+(Math.floor(tile/columns)*100/(rows-1))+'%':'center';
  art.dataset.artKey=category;
  art.dataset.sentenceKey=sentenceKey;
- art.dataset.variant=String(variant);
- art.setAttribute('aria-label',columns>1?'현재 문장에 표시되는 생성형 삽화':alt);
+ art.dataset.fallbackTile=fallbackTile??'';
+ art.setAttribute('aria-label',newScene?'현재 문장에 표시되는 생성형 삽화':columns>1?(category==='movie'?'영화 연습용 배경 이미지':'뉴스 연습용 배경 이미지'):alt);
 
 }
 function updatePressed(selector,key,value){
@@ -858,7 +872,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 window.addEventListener('resize',layoutText);
 document.fonts?.ready.then(layoutText);
 el('typingInput').addEventListener('paste',e=>e.preventDefault());
-updatePressed('.size-btn','size',fontSize);current=9;loadQuote(false);
+updatePressed('.size-btn','size',fontSize);loadQuote(true);
 </script>
 </body>
 </html>
