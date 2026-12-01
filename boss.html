@@ -175,25 +175,34 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
 .arena[data-attack=paper-storm]{--attack-ink:#ba8bff}
 .arena[data-attack=paper-storm] .pattern-paper-storm{--attack-motion:pixel-drop;--pattern-visible:1}
 .arena[data-attack=erasure]{--attack-ink:#ad85ff}
-.arena[data-attack=erasure] .pattern-erasure{--attack-motion:pixel-surge;--pattern-visible:1}
+.arena[data-attack=erasure] .pattern-erasure{--attack-motion:pixel-split;--pattern-visible:1}
 .arena[data-attack=red-claw]{--attack-ink:#ff565b}
 .arena[data-attack=red-claw] .pattern-red-claw{--attack-motion:pixel-swipe;--pattern-visible:1}
 .arena[data-attack=ink-fangs]{--attack-ink:#ff7b46}
-.arena[data-attack=ink-fangs] .pattern-ink-fangs{--attack-motion:pixel-surge;--pattern-visible:1}
+.arena[data-attack=ink-fangs] .pattern-ink-fangs{--attack-motion:pixel-bite;--pattern-visible:1}
 .arena[data-attack=last-wave]{--attack-ink:#6dffef}
 .arena[data-attack=last-wave] .pattern-last-wave{--attack-motion:pixel-surge;--pattern-visible:1}
 .arena[data-attack=line-beam]{--attack-ink:#76d6ff}
-.arena[data-attack=line-beam] .pattern-line-beam{--attack-motion:pixel-swipe;--pattern-visible:1}
-.arena[data-state=guard] .pixel-pattern{opacity:calc(var(--pattern-visible,0) * .24)}
+.arena[data-attack=line-beam] .pattern-line-beam{--attack-motion:pixel-beam;--pattern-visible:1}
+/* Hold the warning silhouette as the guard timer charges, then release and leave a short trail. */
+.arena[data-state=guard] .pixel-pattern{opacity:calc(var(--pattern-visible,0) * (.16 + .25 * var(--guard-charge,0)))}
 .arena[data-effect=hurt] .pixel-pattern{animation:var(--attack-motion,none) .68s steps(9,end) both}
+.boss-impact .pattern-trails{opacity:.24;pointer-events:none}
+.arena[data-state=guard] .pattern-trails{visibility:hidden}
+.arena[data-effect=hurt] .pattern-trails .pixel-pattern{animation-delay:.07s}
+.arena[data-state=guard] .stage{outline:2px solid color-mix(in srgb,var(--attack-ink) calc(18% + 53% * var(--guard-charge,0)),transparent);outline-offset:-2px}
 .arena[data-effect=hurt] .sprite{animation:boss-strike .64s var(--ease) both}
 .arena[data-state=guard] .guard-track span{background:var(--attack-ink,var(--danger))}
 @keyframes boss-strike{0%{transform:scale(.93)}28%{transform:translateY(8%) scale(1.28)}100%{transform:scale(1)}}
 @keyframes pixel-drop{0%{opacity:0;transform:translateY(-38%)}25%{opacity:1}65%{opacity:.9}100%{opacity:0;transform:translateY(35%)}}
 @keyframes pixel-surge{0%{opacity:0;transform:scale(.35)}28%{opacity:1}66%{opacity:.85}100%{opacity:0;transform:scale(1.65)}}
 @keyframes pixel-swipe{0%{opacity:0;transform:translateX(-35%) scaleX(.55)}23%{opacity:1}62%{opacity:.85}100%{opacity:0;transform:translateX(31%) scaleX(1.25)}}
+@keyframes pixel-split{0%{opacity:0;transform:scaleX(.08)}20%{opacity:1;transform:scaleX(.3)}43%{opacity:1;transform:translateX(2%) scaleX(1.22)}70%{opacity:.75;transform:translateX(-2%) scaleX(1.06)}100%{opacity:0;transform:scaleX(1.35)}}
+@keyframes pixel-bite{0%{opacity:0;transform:scaleY(1.42)}22%{opacity:1;transform:scaleY(1.18)}43%{opacity:1;transform:scaleY(.46)}70%{opacity:.72;transform:scaleY(.55)}100%{opacity:0;transform:scaleY(.4)}}
+@keyframes pixel-beam{0%{opacity:0;transform:scale(.4,.08)}20%{opacity:.82;transform:scale(1,.16)}40%{opacity:1;transform:scale(1.2,1.13)}66%{opacity:.9;transform:scale(1.15,.58)}100%{opacity:0;transform:scale(1.23,.06)}}
 @media(prefers-reduced-motion:reduce){
  .arena[data-effect=hurt] .pixel-pattern{opacity:calc(var(--pattern-visible,0) * .8)}
+ .boss-impact .pattern-trails{display:none}
 }
 .defeat-art{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0}
 .defeat-art g{display:none;transform-origin:center}
@@ -234,12 +243,20 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
    <div class="sprite"><img id="bossSprite" src="./images/boss-archivist.webp" alt="공백의 사서"></div>
    <div id="impact" class="impact" aria-hidden="true"></div>
    <svg class="boss-impact" viewBox="0 0 104 64" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
-    <g class="pixel-pattern pattern-paper-storm" fill="var(--attack-ink)"><path d="M14 9h13v4h4v12H14zm30 8h15v4h4v13H44zm30-12h14v4h5v13H74zM7 35h13v4h4v11H7zm62 3h15v4h4v12H69z"/><path fill="#fff5ff" d="M17 12h8v3h-8zm30 9h10v3H47zM77 8h9v3h-9zM10 38h7v3h-7zm62 3h10v3H72z"/><path opacity=".7" d="M22 27h4v10h-4zm30 10h4v16h-4zm30-13h4v11h-4z"/></g>
-    <g class="pixel-pattern pattern-erasure" fill="var(--attack-ink)"><path d="M47 0h10v10h-5v9h10v10H51v8h7v9H47v9h6v9H41V51h6v-9h-8V31h10v-8h-8V12h6zM34 24h7v5h-7zm-7 5h7v5h-7zm-9 5h9v4h-9zm44 8h10v5H62zm10 5h10v4H72z"/><path fill="#fff" d="M50 4h4v8h-5v9h8v5H47v11h5v7H43v7h-3V41h7v-9h-3v-8h5V14h1z"/></g>
-    <g class="pixel-pattern pattern-red-claw" fill="var(--attack-ink)"><defs><path id="pixelClaw" d="M4 4h14v4h14v4h12v5h11v5h10v6h8v6h7v8h5v8h5v7H80v-7h-5v-7h-8v-6h-9v-6H47v-6H36v-5H24v-4H12V12H4z"/></defs><use href="#pixelClaw" transform="translate(10 -5) scale(.83)"/><use href="#pixelClaw" transform="translate(0 8) scale(.87)"/><use href="#pixelClaw" transform="translate(-5 21) scale(.75)"/><path fill="#ffe5bc" d="M16 12h19v4H16zm19 4h13v4H35zm13 4h10v4H48z"/></g>
-    <g class="pixel-pattern pattern-ink-fangs" fill="var(--attack-ink)"><defs><path id="pixelFang" d="M0 0h15v5h-3v7H9v7H6v7H3v-8H0z"/></defs><path opacity=".6" d="M9 5h86v8H9zm0 46h86v8H9z"/><use href="#pixelFang" x="14" y="6"/><use href="#pixelFang" x="38" y="6"/><use href="#pixelFang" x="62" y="6"/><use href="#pixelFang" transform="translate(92 58) rotate(180)"/><use href="#pixelFang" transform="translate(68 58) rotate(180)"/><use href="#pixelFang" transform="translate(44 58) rotate(180)"/><path fill="#ffebaf" d="M15 9h6v10h-6zm24 0h6v10h-6zm24 0h6v10h-6zm16 36h6v10h-6zM55 45h6v10h-6zM31 45h6v10h-6z"/></g>
-    <g class="pixel-pattern pattern-last-wave" fill="var(--attack-ink)"><path fill-rule="evenodd" d="M32 5h40v5h13v7h10v29H85v7H72v5H32v-5H19v-7H9V17h10v-7h13zm5 8v5H24v6h-7v15h7v6h13v5h30v-5h13v-6h7V24h-7v-6H67v-5z"/><path fill="#e7ffff" d="M37 23h30v4h8v10h-8v4H37v-4h-8V27h8zm4 5v4h-6v2h6v3h22v-3h6v-2h-6v-4z" fill-rule="evenodd"/></g>
-    <g class="pixel-pattern pattern-line-beam" fill="var(--attack-ink)"><path d="M1 26h11v-3h16v-4h48v4h16v3h11v12H92v3H76v4H28v-4H12v-3H1z"/><path fill="#f1ffff" d="M13 30h15v-3h48v3h15v4H76v3H28v-3H13z"/><path opacity=".7" d="M5 16h17v3H5zm26-6h20v3H31zm43 2h20v3H74zM7 45h17v3H7zm22 7h22v3H29zm47-3h18v3H76z"/></g>
+    <g class="pattern-trails">
+     <use class="pixel-pattern pattern-paper-storm" href="#art-paper-storm"/>
+     <use class="pixel-pattern pattern-erasure" href="#art-erasure"/>
+     <use class="pixel-pattern pattern-red-claw" href="#art-red-claw"/>
+     <use class="pixel-pattern pattern-ink-fangs" href="#art-ink-fangs"/>
+     <use class="pixel-pattern pattern-last-wave" href="#art-last-wave"/>
+     <use class="pixel-pattern pattern-line-beam" href="#art-line-beam"/>
+    </g>
+    <g class="pixel-pattern pattern-paper-storm"><g id="art-paper-storm" fill="var(--attack-ink)"><path d="M14 9h13v4h4v12H14zm30 8h15v4h4v13H44zm30-12h14v4h5v13H74zM7 35h13v4h4v11H7zm62 3h15v4h4v12H69z"/><path fill="#fff5ff" d="M17 12h8v3h-8zm30 9h10v3H47zM77 8h9v3h-9zM10 38h7v3h-7zm62 3h10v3H72z"/><path opacity=".7" d="M22 27h4v10h-4zm30 10h4v16h-4zm30-13h4v11h-4z"/></g></g>
+    <g class="pixel-pattern pattern-erasure"><g id="art-erasure" fill="var(--attack-ink)"><path d="M47 0h10v10h-5v9h10v10H51v8h7v9H47v9h6v9H41V51h6v-9h-8V31h10v-8h-8V12h6zM34 24h7v5h-7zm-7 5h7v5h-7zm-9 5h9v4h-9zm44 8h10v5H62zm10 5h10v4H72z"/><path fill="#fff" d="M50 4h4v8h-5v9h8v5H47v11h5v7H43v7h-3V41h7v-9h-3v-8h5V14h1z"/></g></g>
+    <g class="pixel-pattern pattern-red-claw"><g id="art-red-claw" fill="var(--attack-ink)"><defs><path id="pixelClaw" d="M4 4h14v4h14v4h12v5h11v5h10v6h8v6h7v8h5v8h5v7H80v-7h-5v-7h-8v-6h-9v-6H47v-6H36v-5H24v-4H12V12H4z"/></defs><use href="#pixelClaw" transform="translate(10 -5) scale(.83)"/><use href="#pixelClaw" transform="translate(0 8) scale(.87)"/><use href="#pixelClaw" transform="translate(-5 21) scale(.75)"/><path fill="#ffe5bc" d="M16 12h19v4H16zm19 4h13v4H35zm13 4h10v4H48z"/></g></g>
+    <g class="pixel-pattern pattern-ink-fangs"><g id="art-ink-fangs" fill="var(--attack-ink)"><defs><path id="pixelFang" d="M0 0h15v5h-3v7H9v7H6v7H3v-8H0z"/></defs><path opacity=".6" d="M9 5h86v8H9zm0 46h86v8H9z"/><use href="#pixelFang" x="14" y="6"/><use href="#pixelFang" x="38" y="6"/><use href="#pixelFang" x="62" y="6"/><use href="#pixelFang" transform="translate(92 58) rotate(180)"/><use href="#pixelFang" transform="translate(68 58) rotate(180)"/><use href="#pixelFang" transform="translate(44 58) rotate(180)"/><path fill="#ffebaf" d="M15 9h6v10h-6zm24 0h6v10h-6zm24 0h6v10h-6zm16 36h6v10h-6zM55 45h6v10h-6zM31 45h6v10h-6z"/></g></g>
+    <g class="pixel-pattern pattern-last-wave"><g id="art-last-wave" fill="var(--attack-ink)"><path fill-rule="evenodd" d="M32 5h40v5h13v7h10v29H85v7H72v5H32v-5H19v-7H9V17h10v-7h13zm5 8v5H24v6h-7v15h7v6h13v5h30v-5h13v-6h7V24h-7v-6H67v-5z"/><path fill="#e7ffff" d="M37 23h30v4h8v10h-8v4H37v-4h-8V27h8zm4 5v4h-6v2h6v3h22v-3h6v-2h-6v-4z" fill-rule="evenodd"/></g></g>
+    <g class="pixel-pattern pattern-line-beam"><g id="art-line-beam" fill="var(--attack-ink)"><path d="M1 26h11v-3h16v-4h48v4h16v3h11v12H92v3H76v4H28v-4H12v-3H1z"/><path fill="#f1ffff" d="M13 30h15v-3h48v3h15v4H76v3H28v-3H13z"/><path opacity=".7" d="M5 16h17v3H5zm26-6h20v3H31zm43 2h20v3H74zM7 45h17v3H7zm22 7h22v3H29zm47-3h18v3H76z"/></g></g>
    </svg>
    <div id="sceneFx" class="scene-fx" aria-hidden="true"></div>
    <svg class="combat-art" viewBox="0 0 520 320" aria-hidden="true">
@@ -416,7 +433,7 @@ function showEffect(effect){
   void arena.offsetWidth;
  }
  arena.dataset.effect=effect;
- const duration={hit:550,block:650,hurt:660}[effect];
+ const duration={hit:550,block:650,hurt:760}[effect];
  effectTimer=window.setTimeout(()=>delete arena.dataset.effect,duration);
 }
 const particleStyles={
@@ -560,6 +577,7 @@ function beginGuard(now){
  guardSpace=guardSpaceHeld=false;
  entry.value='';
  guardEnds=now+level.guardTime*1000;
+ arena.style.setProperty('--guard-charge','0');
  get('guardBar').style.transform='scaleX(1)';
  setState('guard');
  emitParticles(attack.effect);
@@ -576,6 +594,7 @@ function tick(now){
   resolveGuard(false,now);
  }else if(state==='guard'){
   const fraction=(guardEnds-now)/(level.guardTime*1000);
+  arena.style.setProperty('--guard-charge',1-fraction);
   get('guardBar').style.transform='scaleX('+fraction+')';
   showMessage(attack.name+' 예고! '+Math.ceil((guardEnds-now)/1000)+'초 안에 방어 단어를 입력하세요.',true);
  }
