@@ -197,8 +197,8 @@ body.dark .typing-guide .typed-wrong{color:#ff8792}
 .art-panel .hero-art{min-height:0}
 .previous-art{position:absolute;inset:0;pointer-events:none}
 .art-panel .hero-art,.previous-art{container-type:size}
-.quote-art-tile{position:absolute;inset:0;margin:auto;width:min(92%,calc(352cqh / 3));aspect-ratio:4/3;background-repeat:no-repeat}
-.quote-art-single{position:absolute;inset:6% 4%;background:center / contain no-repeat}
+.quote-art-tile{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background-repeat:no-repeat}
+.quote-art-single{position:absolute;inset:0;background:center / cover no-repeat}
 .stats-section{display:grid;gap:10px}
 .stats-heading,.progress-track{grid-column:1/-1;margin:0}
 .stats-section .stat{box-shadow:none;background:var(--surface-2);border-color:var(--line);border-radius:12px}
@@ -362,6 +362,7 @@ body.dark .pill.active{background:#344f39;border-color:#6d9b72}
 }
 
 .art-panel{background:#10171d}
+.art-panel{align-self:start;aspect-ratio:3/2}
 .art-panel .hero-art{background-color:transparent}
 .art-panel::after{pointer-events:none}
 .scene-caption{background:linear-gradient(0deg,#0b1019df,transparent)}
@@ -371,6 +372,18 @@ body.dark .pill.active{background:#344f39;border-color:#6d9b72}
 .previous-stats{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;color:var(--quiet);font-size:12px;font-variant-numeric:tabular-nums}
 .previous-stats[hidden]{display:none}
 .previous-stats strong{color:var(--ink);font-weight:650}
+body[data-length=words] .art-panel{display:none}
+body[data-length=words] .work-grid{grid-template-columns:minmax(0,1fr);max-width:700px;margin-inline:auto}
+body[data-length=words] .type-area{min-height:108px}
+body[data-length=words] .typing-guide,body[data-length=words] .typing-input{text-align:center}
+.word-neighbors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 6px;color:var(--quiet);font-size:13px}
+.word-neighbors[hidden]{display:none}
+.word-neighbors div{min-width:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.word-neighbors div:last-child{text-align:right}
+.word-neighbors strong{display:block;margin-top:3px;color:var(--ink);font-size:16px;overflow-wrap:anywhere}
+@media(min-width:901px){
+ body[data-mode=movie][data-length=short] .work-grid{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+}
 </style>
 </head>
 <body>
@@ -409,6 +422,10 @@ body.dark .pill.active{background:#344f39;border-color:#6d9b72}
      <button class="new-btn" id="newSentence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.36-6.36L21 8m0-5v5h-5m5 4A9 9 0 0 1 5.64 18.36L3 16m0 5v-5h5"/></svg>다른 문장</button>
     </div>
     <span class="visually-hidden" id="currentPrompt"></span>
+    <div class="word-neighbors" id="wordNeighbors" hidden>
+     <div>이전 단어<strong id="previousWord"></strong></div>
+     <div>다음 단어<strong id="upcomingWord"></strong></div>
+    </div>
     <div class="type-area" id="typeArea">
      <div class="typing-guide" id="typingGuide" aria-hidden="true"><div class="typing-guide-content"><span class="untyped">한 문장씩 천천히 입력하며 리듬을 만들어 보자.</span></div></div>
      <textarea id="typingInput" class="typing-input" aria-label="제시된 문장을 입력하세요" aria-describedby="currentPrompt" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
@@ -692,18 +709,30 @@ const extraMovieShorts=[
 ];
 for(const [language,offset] of [['ko',0],['en',1]]){
  const practice={short:[],long:[],words:[]};
- movieQuotes.forEach((entry,tile)=>{
-  const line=entry[offset],words=entry[offset+2];
+ const shortExcerpts=[...movieQuotes,...extraMovieShorts].map((entry,index)=>{
+  if(index===11)return offset===0?'위대한 예술가는 어디에서든 나올 수 있다.':'A great artist can come from anywhere.';
+  return entry[offset];
+ });
+ function addShort(index,scene){
+  const excerpt=shortExcerpts[index];
+  // A second quote makes very short excerpts useful without padding them with narration.
+  const fits=candidate=>candidate!==excerpt&&[...excerpt+' '+candidate].length>=20&&[...excerpt+' '+candidate].length<=(offset===0?30:42);
+  const followUp=excerpt.length<20
+   ?shortExcerpts.slice(index+1).concat(shortExcerpts.slice(0,index)).find(fits)
+   :null;
+  const line=followUp?excerpt+' '+followUp:excerpt;
   practice.short.push(line);
+  addedArtwork.movie.set(line,scene);
+ }
+ movieQuotes.forEach((entry,tile)=>{
+  const words=entry[offset+2];
   practice.words.push(words);
   const scene=tile<16?{file:'./images/typing-movie-quote-'+(tile+1)+'.webp'}:movieAtlasScene(tile-16);
-  addedArtwork.movie.set(line,scene);
+  addShort(tile,scene);
   addedArtwork.movie.set(words,scene);
  });
- extraMovieShorts.forEach((entry,index)=>{
-  const line=entry[offset];
-  practice.short.push(line);
-  addedArtwork.movie.set(line,{
+ extraMovieShorts.forEach((_,index)=>{
+  addShort(movieQuotes.length+index,{
    atlas:'./images/movie-short-'+(1+Math.floor(index/13))+'.webp',
    tile:index%13,
    rows:4
@@ -721,17 +750,25 @@ for(const [language,offset] of [['ko',0],['en',1]]){
 }
 let mode='movie', lang='ko', lengthMode='short', current=-1, startedAt=null, finishedAt=null, interval=null, ignoreCase=false, ignorePunctuation=false, fontSize=23, composing=false;
 const el=id=>document.getElementById(id);
-const decks=new Map();
 function list(){return bank[lang][mode][lengthMode]}
-function makeDeck(){
- const arr=list(), key=lang+'|'+mode+'|'+lengthMode;
- let d=decks.get(key);
- if(!d||d.length===0){
-  d=Array.from({length:arr.length},(_,i)=>i);
-  if(current>=0&&d.length>1)d=d.filter(i=>i!==current);
-  for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
- }
- current=d.pop();decks.set(key,d);return current;
+function randomPromptIndex(){
+ const length=list().length;
+ if(current<0||length<=1)return Math.floor(Math.random()*length);
+ const pick=Math.floor(Math.random()*(length-1));
+ return pick>=current?pick+1:pick;
+}
+let displayedWord=null,previousWord=null,upcomingWordIndex=null;
+function updateWordNeighbors(advanced){
+ const words=lengthMode==='words';
+ el('wordNeighbors').hidden=!words;
+ if(!words){displayedWord=previousWord=upcomingWordIndex=null;return}
+ const key=lang+'|'+mode;
+ if(displayedWord?.key!==key)previousWord=null;
+ else if(advanced)previousWord=displayedWord.quote;
+ displayedWord={key,quote:list()[current]};
+ el('previousWord').textContent=previousWord?targetText(previousWord):'—';
+ if(upcomingWordIndex===null)upcomingWordIndex=randomPromptIndex();
+ el('upcomingWord').textContent=targetText(list()[upcomingWordIndex]);
 }
 function targetText(s){return ignorePunctuation?Array.from(s).filter(ch=>!/[\p{P}\p{S}]/u.test(ch)).join(''):s}
 function textUnits(value){
@@ -855,8 +892,9 @@ async function updateImage(){
  const src=newScene?.atlas??newScene?.file??(newScene?'./images/typing-'+category+'-'+newScene.sheet+'.webp':
   columns===4?'./images/typing-'+category+'-fallback.webp':
   columns===2?'./images/scenes-'+category+'.webp':portrait);
+ let image;
  try{
-  await prepareArtwork(src);
+  image=await prepareArtwork(src);
  }catch{
   return;
  }
@@ -873,16 +911,19 @@ async function updateImage(){
   animation.onfinish=()=>outgoing.remove();
  }
  art.replaceChildren();
- art.style.backgroundImage=newScene?.atlas||newScene?.file?'none':'url("'+src+'")';
- if(newScene?.atlas){
+ const hasAtlas=Boolean(newScene?.atlas)||columns>1;
+ art.style.backgroundImage=hasAtlas||newScene?.file?'none':'url("'+src+'")';
+ if(hasAtlas){
   const tileArt=document.createElement('span');
   tileArt.className='quote-art-tile';
   tileArt.style.backgroundImage='url("'+src+'")';
-  const atlasRows=newScene.rows??3;
-  tileArt.style.aspectRatio=atlasRows===4?'16/9':'4/3';
-  if(atlasRows===4)tileArt.style.width='min(92%, calc(1408cqh / 9))';
-  tileArt.style.backgroundSize='400% '+(atlasRows*100)+'%';
-  tileArt.style.backgroundPosition=(newScene.tile%4*100/3)+'% '+(Math.floor(newScene.tile/4)*100/(atlasRows-1))+'%';
+  const atlasColumns=newScene?.atlas?4:columns;
+  const atlasRows=newScene?.atlas?(newScene.rows??3):rows;
+  const ratio=(image.naturalWidth/atlasColumns)/(image.naturalHeight/atlasRows);
+  tileArt.style.aspectRatio=String(ratio);
+  tileArt.style.width='max(100%, '+(ratio*100)+'cqh)';
+  tileArt.style.backgroundSize=(atlasColumns*100)+'% '+(atlasRows*100)+'%';
+  tileArt.style.backgroundPosition=(tile%atlasColumns*100/(atlasColumns-1))+'% '+(Math.floor(tile/atlasColumns)*100/(atlasRows-1))+'%';
   art.append(tileArt);
  }else if(newScene?.file){
   const frame=document.createElement('span');
@@ -913,6 +954,7 @@ function updatePressed(selector,key,value){
 }
 function updateMeta(){
  document.body.dataset.mode=mode;
+ document.body.dataset.length=lengthMode;
  el('sceneCaption').textContent=mode==='movie'?(lengthMode==='long'?'명대사 모음':'영화 대사'):'뉴스';
  updatePressed('.mode-btn','mode',mode);
  updatePressed('[data-lang]','lang',lang);
@@ -929,11 +971,17 @@ function loadQuote(random){
   el('previousAccuracy').textContent=el('accuracy').textContent+'%';
   el('previousStats').hidden=false;
  }
- if(random)makeDeck();
+ if(random){
+  current=lengthMode==='words'?(upcomingWordIndex??randomPromptIndex()):randomPromptIndex();
+  upcomingWordIndex=null;
+ }
  clearTimeout(window.advanceTimer);
  const arr=list();if(current<0||current>=arr.length)current=0;
  const raw=arr[current],target=targetText(raw);
- updateImage();updateMeta();
+ if(lengthMode==='words')++artRequest;
+ else updateImage();
+ updateMeta();
+ updateWordNeighbors(random);
  el('currentPrompt').textContent=target;
  el('totalCount').textContent=textUnits(target).length;
  el('typingInput').value='';el('typingInput').disabled=false;
@@ -941,8 +989,13 @@ function loadQuote(random){
 
 }
 function nextSentence(){loadQuote(true);el('typingInput').focus()}
-function selectMode(m){mode=m;decks.clear();current=-1;loadQuote(true)}
-function selectLanguage(l){lang=l;current=-1;decks.clear();loadQuote(true)}
+function resetPromptSelection(){
+ current=-1;
+ displayedWord=previousWord=upcomingWordIndex=null;
+ loadQuote(true);
+}
+function selectMode(m){mode=m;resetPromptSelection()}
+function selectLanguage(l){lang=l;resetPromptSelection()}
 function elapsed(){return startedAt?Math.max(1,Math.floor(((finishedAt??Date.now())-startedAt)/1000)):0}
 function updateTimer(){
  const seconds=elapsed();
@@ -1012,7 +1065,7 @@ el('typingInput').addEventListener('keydown',e=>{
  }else if(e.key==='Enter')e.preventDefault();
 });
 document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>selectMode(b.dataset.mode)));
-document.querySelectorAll('.seg').forEach(b=>b.addEventListener('click',()=>{lengthMode=b.dataset.length;decks.clear();current=-1;loadQuote(true)}));
+document.querySelectorAll('.seg').forEach(b=>b.addEventListener('click',()=>{lengthMode=b.dataset.length;resetPromptSelection()}));
 document.querySelectorAll('.size-btn').forEach(b=>b.addEventListener('click',()=>{fontSize=Number(b.dataset.size);updatePressed('.size-btn','size',fontSize);document.querySelectorAll('.typing-guide,.typing-input').forEach(x=>x.style.fontSize=fontSize+'px');layoutText()}));
 el('newSentence').addEventListener('click',nextSentence);
 el('langKo').addEventListener('click',()=>selectLanguage('ko'));
