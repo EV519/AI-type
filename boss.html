@@ -310,7 +310,7 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
     <p>세 라운드의 보스를 차례로 쓰러뜨리세요. 문장을 정확히 치고, 공격 예고가 뜨면 방어 문장을 먼저 입력하세요.</p>
     <div class="actions">
      <button class="primary" data-difficulty="normal">쉬움 · 65초 · 체력 3</button>
-     <button data-difficulty="hard">도전 · 55초 · 체력 2</button>
+     <button data-difficulty="hard">어려움 · 60초 · 체력 2</button>
     </div>
    </div>
    <div class="combat" id="combat" hidden>
@@ -329,8 +329,8 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
 </main>
 <script>
 const levels={
- normal:{duration:65,cadence:9,guardTime:6,maxHealth:3},
- hard:{duration:55,cadence:7,guardTime:5,maxHealth:2}
+ normal:{duration:65,cadence:14,guardTime:8,maxHealth:3,phraseCount:3},
+ hard:{duration:60,cadence:14,guardTime:6,maxHealth:2,phraseCount:5}
 };
 const attackPhrases=[
  '어둠 속에서 비상등이 켜진다',
@@ -349,20 +349,24 @@ const attackPhrases=[
  '금이 간 가면이 조용히 흔들린다',
  '차가운 손잡이가 손끝에서 돌아간다'
 ];
-let phraseDeck=[];
-let lastRoundPhrases=[];
-function nextPhrases(){
+const phraseDecks=new Map();
+const lastRoundPhrases=new Map();
+function nextPhrases(count){
+ let phraseDeck=phraseDecks.get(count)??[];
  if(!phraseDeck.length){
   const shuffled=[...attackPhrases];
   for(let i=shuffled.length-1;i>0;i--){
    const j=Math.floor(Math.random()*(i+1));
    [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
   }
-  phraseDeck=shuffled.filter(phrase=>!lastRoundPhrases.includes(phrase))
-   .concat(shuffled.filter(phrase=>lastRoundPhrases.includes(phrase)));
+  const previous=lastRoundPhrases.get(count)??[];
+  phraseDeck=shuffled.filter(phrase=>!previous.includes(phrase))
+   .concat(shuffled.filter(phrase=>previous.includes(phrase)));
+  phraseDecks.set(count,phraseDeck);
  }
- lastRoundPhrases=phraseDeck.splice(0,3);
- return lastRoundPhrases;
+ const roundPhrases=phraseDeck.splice(0,count);
+ lastRoundPhrases.set(count,roundPhrases);
+ return roundPhrases;
 }
 const attacks=[
  {name:'낙장 폭우',prompt:'종이를 걷어 내',effect:'paper-storm'},
@@ -594,7 +598,7 @@ function start(selected,index=0){
  difficulty=selected;
  displayRound(index);
  level={...levels[selected],cadence:levels[selected].cadence-rounds[index].cadenceOffset};
- phrases=nextPhrases();
+ phrases=nextPhrases(level.phraseCount);
  get('sceneFx').replaceChildren();
  health=level.maxHealth;
  phraseIndex=blocked=attackIndex=0;
