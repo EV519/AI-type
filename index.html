@@ -644,6 +644,34 @@ const movieQuotes=[
 function movieAtlasScene(index){
  return {atlas:'./images/movie-practice-'+(1+Math.floor(index/12))+'.webp',tile:index%12};
 }
+const extraMovieShorts=[
+ ['여행길을 떠올리며. 인생은 초콜릿 상자 같았어.','Thinking back on the journey. Life was like a box of chocolates.'],
+ ['화려한 무도회에서. 그대가 내 손을 잡아 줄래요?','At the ball. May I have this dance?'],
+ ['새날을 기다리며. 내일은 또 다른 날이니까.','Looking toward a new day. Tomorrow is another day.'],
+ ['결승선을 바라보며. 난 속도 그 자체야.','Eyes on the finish line. I am speed.'],
+ ['오래된 책을 펼치며. 현재를 즐겨라.','Opening an old book. Carpe diem.'],
+ ['바다를 살피며. 아직 끝난 게 아니야.','Looking out to sea. It ain’t over till it’s over.'],
+ ['새벽에 그림을 그리며. 내 꿈을 믿어야 했어.','Painting at dawn. I had to have faith in my dream.'],
+ ['작은 새싹을 지키며. 난 살고 싶어.','Watching over a seedling. I wanna live.'],
+ ['친구와 밤길을 걸으며. 오하나는 가족이란 뜻이야.','Walking home together. Ohana means family.'],
+ ['카메라 앞에서. 제 얼굴을 가까이 찍을 준비가 됐어요.','Facing the camera. I’m ready for my close-up.'],
+ ['산을 올려다보며. 모험이 저 밖에 있어!','Looking up at the mountain. Adventure is out there!'],
+ ['햇살 드는 주방에서. 누구나 요리할 수 있어.','In a sunlit kitchen. Anyone can cook.'],
+ ['회중시계 앞에서. 늦었어, 늦었다고!','Checking a pocket watch. I’m late, I’m late!'],
+ ['구름 위로 떠오르며. 날아오르는 거야.','Rising above the clouds. Don’t just fly, soar.'],
+ ['작은 극장 무대에서. 쇼는 계속돼야 해.','On a small stage. The show must go on.'],
+ ['야구 장갑을 내려놓으며. 야구에서 우는 건 없어!','Setting down the glove. There’s no crying in baseball!'],
+ ['열차 식당에서 건배하며. 아름다운 우정의 시작이군.','Raising a toast. The beginning of a beautiful friendship.'],
+ ['흐린 창가에서, 상대를 바라보며. 네가 보여.','By a fogged-up window. I see you.'],
+ ['무대 뒤에서 차례를 기다리며. 쇼 타임이야!','Waiting in the wings. It’s showtime!'],
+ ['밤거리에서 택시를 잡으며. 나 여기 걷고 있잖아!','On a crowded city street. I’m walking here!'],
+ ['아침 시장 골목에서. 나는 세상의 왕이다!','Stepping into the morning light. I’m the king of the world!'],
+ ['피아노 건반을 바라보며. 연주해, 샘.','Looking toward the piano. Play it, Sam.'],
+ ['오두막에 들어서며. 집이 제일 편하지.','Stepping into the cabin. Home sweet home.'],
+ ['햇살이 비치는 들판에서. 꿈꾸는 걸 멈추라곤 못 해.','In a sunlit field. They can’t order me to stop dreaming.'],
+ ['달빛 아래서 길을 찾으며. 앞에 길은 필요 없어.','Looking ahead by moonlight. We don’t need roads.'],
+ ['바닷가 계단을 오르며. 계속 앞으로 나아가.','Climbing the seaside steps. Keep moving forward.']
+];
 const movieLeadIns=[
  ['출격을 앞둔 조종사의 인사','A pilot says goodbye'],
  ['경찰서 접수대에서 돌아서며','At the police desk'],
@@ -680,6 +708,15 @@ for(const [language,offset] of [['ko',0],['en',1]]){
   const scene=tile<16?{file:'./images/typing-movie-quote-'+(tile+1)+'.webp'}:movieAtlasScene(tile-16);
   addedArtwork.movie.set(short,scene);
   addedArtwork.movie.set(words,scene);
+ });
+ extraMovieShorts.forEach((entry,index)=>{
+  const line=entry[offset];
+  practice.short.push(line);
+  addedArtwork.movie.set(line,{
+   atlas:'./images/movie-short-'+(1+Math.floor(index/13))+'.webp',
+   tile:index%13,
+   rows:4
+  });
  });
  for(let i=0;i<76;i++){
   const tile=i%movieQuotes.length;
@@ -789,7 +826,7 @@ function prepareArtwork(src){
 }
 function warmArtwork(category){
  const files=category==='movie'
-  ?Array.from({length:7},(_,i)=>movieAtlasScene(i*12).atlas)
+  ?Array.from({length:7},(_,i)=>movieAtlasScene(i*12).atlas).concat('./images/movie-short-1.webp','./images/movie-short-2.webp')
   :['a','b','fallback'].map(sheet=>'./images/typing-'+category+'-'+sheet+'.webp');
  files.push('./images/scenes-'+category+'.webp',modeArtwork[category].src);
  for(const file of files)prepareArtwork(file).catch(()=>{});
@@ -850,8 +887,11 @@ async function updateImage(){
   const tileArt=document.createElement('span');
   tileArt.className='quote-art-tile';
   tileArt.style.backgroundImage='url("'+src+'")';
-  tileArt.style.backgroundSize='400% 300%';
-  tileArt.style.backgroundPosition=(newScene.tile%4*100/3)+'% '+(Math.floor(newScene.tile/4)*50)+'%';
+  const atlasRows=newScene.rows??3;
+  tileArt.style.aspectRatio=atlasRows===4?'16/9':'4/3';
+  if(atlasRows===4)tileArt.style.width='min(100%, calc(1600cqh / 9))';
+  tileArt.style.backgroundSize='400% '+(atlasRows*100)+'%';
+  tileArt.style.backgroundPosition=(newScene.tile%4*100/3)+'% '+(Math.floor(newScene.tile/4)*100/(atlasRows-1))+'%';
   art.append(tileArt);
  }
  art.style.backgroundSize=columns>1?(columns*100)+'% '+(rows*100)+'%':newScene?.file?'contain':'cover';
@@ -958,7 +998,7 @@ el('typingInput').addEventListener('keydown',e=>{
  const advances=e.key==='Enter'||e.key===' '||e.key==='Spacebar'||e.key.length===1;
  if(alignTypedText(input.value,target).targetIndex>=textUnits(target).length&&advances&&!editOrNav.includes(e.key)){
   e.preventDefault();nextSentence();
- }
+ }else if(e.key==='Enter')e.preventDefault();
 });
 document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>selectMode(b.dataset.mode)));
 document.querySelectorAll('.seg').forEach(b=>b.addEventListener('click',()=>{lengthMode=b.dataset.length;decks.clear();current=-1;loadQuote(true)}));
@@ -986,6 +1026,9 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 window.addEventListener('resize',layoutText);
 document.fonts?.ready.then(layoutText);
 el('typingInput').addEventListener('paste',e=>e.preventDefault());
+el('typingInput').addEventListener('beforeinput',e=>{
+ if(e.inputType==='insertLineBreak'||e.inputType==='insertParagraph')e.preventDefault();
+});
 updatePressed('.size-btn','size',fontSize);loadQuote(true);
 </script>
 </body>
