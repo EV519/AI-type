@@ -332,7 +332,7 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
 const levels={
  normal:{duration:63,cadence:14,guardTime:8,maxHealth:3,phraseCount:3},
  hard:{duration:60,cadence:12,guardTime:6,maxHealth:2,phraseCount:5},
- expert:{duration:45,cadence:10,guardTime:5,maxHealth:2,phraseCount:6}
+ expert:{duration:45,cadence:10,guardTime:5,maxHealth:2,phraseCount:5}
 };
 const attackPhrases=[
  '어둠 속에서 비상등이 켜진다',
@@ -353,22 +353,56 @@ const attackPhrases=[
 ];
 const phraseDecks=new Map();
 const lastRoundPhrases=new Map();
-function nextPhrases(count){
- let phraseDeck=phraseDecks.get(count)??[];
+const creatorPhrases=[
+ '새벽 첫차가 터널을 빠져나오자 강변의 안개가 걷혔다',
+ '파도가 밀려올 때마다 등대의 하얀 벽이 희미하게 빛났다',
+ '빗방울에 젖은 운동장을 가로질러 친구가 손을 흔들었다',
+ '마지막 손님이 떠난 빵집에는 따뜻한 버터 향이 남았다',
+ '유리 온실 안에서 작은 새싹들이 햇빛 쪽으로 몸을 돌렸다',
+ '별빛이 약해지자 천문대는 망원경의 방향을 다시 맞췄다',
+ '버스가 언덕에 오르자 창문 아래로 붉은 지붕이 펼쳐졌다',
+ '바람이 멎자 나뭇잎 사이에서 작은 새의 울음이 들렸다',
+ '수영장 문이 열리자 물결에 반사된 햇빛이 천장에 번졌다',
+ '공연 직전 무대 뒤에서 베이스 줄을 한 번 더 조율했다',
+ '자전거를 세워 둔 벤치 옆으로 단풍잎이 겹겹이 쌓였다',
+ '소나기가 그친 골목에는 간판 불빛과 젖은 우산이 보였다',
+ '부두에 닿은 배의 갑판 위로 갈매기 한 마리가 날아왔다',
+ '연구실 창가에 놓인 로봇이 천천히 손가락을 구부렸다',
+ '서점의 문을 닫기 전에 창가의 책 한 권을 제자리에 뒀다',
+ '축제가 끝난 마당에서 학생들은 남은 전구를 하나씩 껐다',
+ '눈 덮인 정류장에 서 있던 아이가 손바닥에 입김을 불었다',
+ '조용하던 동굴 안에서 물방울이 돌바닥을 두드리기 시작했다',
+ '나무 다리를 건너자 풀잎 사이로 반딧불이가 떠올랐다',
+ '오래된 카메라의 필름을 감자 작은 톱니 소리가 들렸다',
+ '달걀을 깨뜨린 그릇에 밀가루를 넣고 반죽을 고루 섞었다',
+ '아침 시장을 천천히 걸으며 갓 볶은 커피 냄새를 맡았다',
+ '강물이 불어나자 다리 아래의 잔잔한 소용돌이가 커졌다',
+ '문을 열고 들어온 고양이는 젖은 앞발을 천천히 털었다',
+ '구름 뒤로 해가 숨자 산책로에 길게 드리웠던 그림자가 사라졌다',
+ '지붕에 부딪히던 빗소리가 잦아들자 창문을 조금 열었다',
+ '유리병에 모아 둔 조개껍데기가 창가에서 하얗게 빛났다',
+ '눈 쌓인 계단을 내려와 골목 끝의 작은 식당에 들어갔다',
+ '가방에서 지도와 손전등을 꺼내 갈림길의 표지판을 비췄다',
+ '석양이 사라진 자리에는 산등성이를 따라 이어진 불빛만 남았다'
+];
+function nextPhrases(selected){
+ const count=levels[selected].phraseCount;
+ let phraseDeck=phraseDecks.get(selected)??[];
  if(phraseDeck.length<count){
   const remaining=phraseDeck;
-  const shuffled=attackPhrases.filter(phrase=>!remaining.includes(phrase));
+  const pool=selected==='expert'?creatorPhrases:attackPhrases;
+  const shuffled=pool.filter(phrase=>!remaining.includes(phrase));
   for(let i=shuffled.length-1;i>0;i--){
    const j=Math.floor(Math.random()*(i+1));
    [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
   }
-  const previous=lastRoundPhrases.get(count)??[];
+  const previous=lastRoundPhrases.get(selected)??[];
   phraseDeck=remaining.concat(shuffled.filter(phrase=>!previous.includes(phrase)),
    shuffled.filter(phrase=>previous.includes(phrase)));
-  phraseDecks.set(count,phraseDeck);
+  phraseDecks.set(selected,phraseDeck);
  }
  const roundPhrases=phraseDeck.splice(0,count);
- lastRoundPhrases.set(count,roundPhrases);
+ lastRoundPhrases.set(selected,roundPhrases);
  return roundPhrases;
 }
 const attacks=[
@@ -601,7 +635,7 @@ function start(selected,index=0){
  difficulty=selected;
  displayRound(index);
  level={...levels[selected],cadence:levels[selected].cadence-rounds[index].cadenceOffset};
- phrases=nextPhrases(level.phraseCount);
+ phrases=nextPhrases(selected);
  get('sceneFx').replaceChildren();
  health=level.maxHealth;
  phraseIndex=blocked=attackIndex=0;
