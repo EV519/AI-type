@@ -311,6 +311,7 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
     <div class="actions">
      <button class="primary" data-difficulty="normal">쉬움 · 63초 · 체력 3</button>
      <button data-difficulty="hard">어려움 · 60초 · 체력 2</button>
+     <button data-difficulty="expert">제작자 난이도 · 55초 · 체력 2</button>
     </div>
    </div>
    <div class="combat" id="combat" hidden>
@@ -330,7 +331,8 @@ textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #
 <script>
 const levels={
  normal:{duration:63,cadence:14,guardTime:8,maxHealth:3,phraseCount:3},
- hard:{duration:60,cadence:12,guardTime:6,maxHealth:2,phraseCount:5}
+ hard:{duration:60,cadence:12,guardTime:6,maxHealth:2,phraseCount:5},
+ expert:{duration:55,cadence:10,guardTime:5,maxHealth:2,phraseCount:6}
 };
 const attackPhrases=[
  '어둠 속에서 비상등이 켜진다',
@@ -353,15 +355,16 @@ const phraseDecks=new Map();
 const lastRoundPhrases=new Map();
 function nextPhrases(count){
  let phraseDeck=phraseDecks.get(count)??[];
- if(!phraseDeck.length){
-  const shuffled=[...attackPhrases];
+ if(phraseDeck.length<count){
+  const remaining=phraseDeck;
+  const shuffled=attackPhrases.filter(phrase=>!remaining.includes(phrase));
   for(let i=shuffled.length-1;i>0;i--){
    const j=Math.floor(Math.random()*(i+1));
    [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
   }
   const previous=lastRoundPhrases.get(count)??[];
-  phraseDeck=shuffled.filter(phrase=>!previous.includes(phrase))
-   .concat(shuffled.filter(phrase=>previous.includes(phrase)));
+  phraseDeck=remaining.concat(shuffled.filter(phrase=>!previous.includes(phrase)),
+   shuffled.filter(phrase=>previous.includes(phrase)));
   phraseDecks.set(count,phraseDeck);
  }
  const roundPhrases=phraseDeck.splice(0,count);
