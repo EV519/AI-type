@@ -406,13 +406,28 @@ function nextPhrases(selected){
  return roundPhrases;
 }
 const attacks=[
- {name:'낙장 폭우',prompt:'종이를 걷어 내',effect:'paper-storm'},
- {name:'공백 균열',prompt:'틈을 단단히 막아',effect:'erasure'},
- {name:'교정 발톱',prompt:'뒤로 한발 물러서',effect:'red-claw'},
- {name:'붉은 먹니',prompt:'방패를 들어 올려',effect:'ink-fangs'},
- {name:'종결 파동',prompt:'한 발도 물러서지 마',effect:'last-wave'},
- {name:'활자 광선',prompt:'빛을 가려 줘',effect:'line-beam'}
+ {name:'낙장 폭우',prompts:['종이를 걷어 내','머리 위를 가려','쏟아지는 종이를 피해','종잇장을 털어 내'],effect:'paper-storm'},
+ {name:'공백 균열',prompts:['틈을 단단히 막아','벌어진 틈을 닫아','갈라진 바닥을 피해','바닥의 금을 메워'],effect:'erasure'},
+ {name:'교정 발톱',prompts:['뒤로 한 발 물러서','옆으로 몸을 피하자','발톱을 재빨리 피해','몸을 낮춰 지나가'],effect:'red-claw'},
+ {name:'붉은 먹니',prompts:['방패를 들어 올려','턱이 닫히기 전에 피해','양팔로 방패를 잡아','아래쪽 틈으로 빠져'],effect:'ink-fangs'},
+ {name:'종결 파동',prompts:['한 발도 물러서지 마','두 발로 버텨 내','파도가 지나갈 때까지 버텨','자세를 낮추고 버텨'],effect:'last-wave'},
+ {name:'활자 광선',prompts:['빛을 가려 줘','빛줄기 옆으로 비켜','눈앞의 빛을 막아','번쩍이는 선을 피해'],effect:'line-beam'}
 ];
+const guardDecks=new Map();
+const lastGuardPrompts=new Map();
+function drawGuardPrompt({effect,prompts}){
+ let deck=guardDecks.get(effect);
+ if(!deck?.length){
+  deck=[...prompts];
+  guardDecks.set(effect,deck);
+ }
+ const previous=lastGuardPrompts.get(effect);
+ const choices=deck.length>1?deck.filter(prompt=>prompt!==previous):deck;
+ const prompt=choices[Math.floor(Math.random()*choices.length)];
+ deck.splice(deck.indexOf(prompt),1);
+ lastGuardPrompts.set(effect,prompt);
+ return prompt;
+}
 const get=id=>document.getElementById(id);
 const arena=get('arena'),entry=get('entry'),guide=get('guide'),message=get('message');
 const units=text=>Array.from(text.normalize('NFC'));
@@ -598,7 +613,8 @@ function resolveGuard(success,now){
 }
 function beginGuard(now){
  const order=rounds[roundIndex].attacks;
- attack=attacks[order[attackIndex++%order.length]];
+ const pattern=attacks[order[attackIndex++%order.length]];
+ attack={...pattern,prompt:drawGuardPrompt(pattern)};
  arena.dataset.attack=attack.effect;
  savedInput=entry.value;
  savedSelection=[entry.selectionStart,entry.selectionEnd,entry.selectionDirection];
