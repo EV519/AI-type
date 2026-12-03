@@ -197,7 +197,8 @@ body.dark .typing-guide .typed-wrong{color:#ff8792}
 .art-panel .hero-art{min-height:0}
 .previous-art{position:absolute;inset:0;pointer-events:none}
 .art-panel .hero-art,.previous-art{container-type:size}
-.quote-art-tile{position:absolute;inset:0;margin:auto;width:min(100%,calc(400cqh / 3));aspect-ratio:4/3;background-repeat:no-repeat}
+.quote-art-tile{position:absolute;inset:0;margin:auto;width:min(92%,calc(352cqh / 3));aspect-ratio:4/3;background-repeat:no-repeat}
+.quote-art-single{position:absolute;inset:6% 4%;background:center / contain no-repeat}
 .stats-section{display:grid;gap:10px}
 .stats-heading,.progress-track{grid-column:1/-1;margin:0}
 .stats-section .stat{box-shadow:none;background:var(--surface-2);border-color:var(--line);border-radius:12px}
@@ -367,6 +368,9 @@ body.dark .pill.active{background:#344f39;border-color:#6d9b72}
 .type-area:focus-within{outline:2px solid var(--focus);outline-offset:3px}
 .type-area.completed:focus-within{outline-color:#38896b}
 .stat-value strong,.current-count,#timer{font-variant-numeric:tabular-nums}
+.previous-stats{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;color:var(--quiet);font-size:12px;font-variant-numeric:tabular-nums}
+.previous-stats[hidden]{display:none}
+.previous-stats strong{color:var(--ink);font-weight:650}
 </style>
 </head>
 <body>
@@ -440,6 +444,12 @@ body.dark .pill.active{background:#344f39;border-color:#6d9b72}
     <div class="stat"><span class="stat-label">PROG</span><div class="stat-value"><strong id="progress">0</strong><small>%</small></div><span class="stat-caption">진행률</span></div>
    </div>
    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+   <p class="previous-stats" id="previousStats" hidden>
+    <span>이전 문장</span>
+    <span>WPM <strong id="previousWpm"></strong></span>
+    <span>CPM <strong id="previousCpm"></strong></span>
+    <span>ACC <strong id="previousAccuracy"></strong></span>
+   </p>
   </section>
  </section>
  <p class="mode-note">영화 대사는 창작 문장이고, 뉴스 문장은 기사체 예시예요. 모드 이미지는 생성형 이미지예요.</p>
@@ -863,17 +873,22 @@ async function updateImage(){
   animation.onfinish=()=>outgoing.remove();
  }
  art.replaceChildren();
- art.style.backgroundImage=newScene?.atlas?'none':'url("'+src+'")';
+ art.style.backgroundImage=newScene?.atlas||newScene?.file?'none':'url("'+src+'")';
  if(newScene?.atlas){
   const tileArt=document.createElement('span');
   tileArt.className='quote-art-tile';
   tileArt.style.backgroundImage='url("'+src+'")';
   const atlasRows=newScene.rows??3;
   tileArt.style.aspectRatio=atlasRows===4?'16/9':'4/3';
-  if(atlasRows===4)tileArt.style.width='min(100%, calc(1600cqh / 9))';
+  if(atlasRows===4)tileArt.style.width='min(92%, calc(1408cqh / 9))';
   tileArt.style.backgroundSize='400% '+(atlasRows*100)+'%';
   tileArt.style.backgroundPosition=(newScene.tile%4*100/3)+'% '+(Math.floor(newScene.tile/4)*100/(atlasRows-1))+'%';
   art.append(tileArt);
+ }else if(newScene?.file){
+  const frame=document.createElement('span');
+  frame.className='quote-art-single';
+  frame.style.backgroundImage='url("'+src+'")';
+  art.append(frame);
  }
  art.style.backgroundSize=columns>1?(columns*100)+'% '+(rows*100)+'%':newScene?.file?'contain':'cover';
  art.style.backgroundPosition=columns>1?(tile%columns*100/(columns-1))+'% '+(Math.floor(tile/columns)*100/(rows-1))+'%':'center';
@@ -908,6 +923,12 @@ function resetMetrics(){
  el('timer').textContent='00:00';el('charCount').textContent='0';el('wpm').textContent='0';el('cpm').textContent='0';el('accuracy').textContent='100';el('progress').textContent='0';el('progressFill').style.width='0%';
 }
 function loadQuote(random){
+ if(random&&finishedAt!==null){
+  el('previousWpm').textContent=el('wpm').textContent;
+  el('previousCpm').textContent=el('cpm').textContent;
+  el('previousAccuracy').textContent=el('accuracy').textContent+'%';
+  el('previousStats').hidden=false;
+ }
  if(random)makeDeck();
  clearTimeout(window.advanceTimer);
  const arr=list();if(current<0||current>=arr.length)current=0;
