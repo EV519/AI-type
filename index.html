@@ -359,6 +359,14 @@ body.dark .pill.active{background:#344f39;border-color:#6d9b72}
  .topbar{height:auto}
  .work-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+.art-panel{background:#10171d}
+.art-panel .hero-art{background-color:transparent}
+.art-panel::after{pointer-events:none}
+.scene-caption{background:linear-gradient(0deg,#0b1019df,transparent)}
+.type-area:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.type-area.completed:focus-within{outline-color:#38896b}
+.stat-value strong,.current-count,#timer{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -645,68 +653,41 @@ function movieAtlasScene(index){
  return {atlas:'./images/movie-practice-'+(1+Math.floor(index/12))+'.webp',tile:index%12};
 }
 const extraMovieShorts=[
- ['여행길을 떠올리며. 인생은 초콜릿 상자 같았어.','Thinking back on the journey. Life was like a box of chocolates.'],
- ['화려한 무도회에서. 그대가 내 손을 잡아 줄래요?','At the ball. May I have this dance?'],
- ['새날을 기다리며. 내일은 또 다른 날이니까.','Looking toward a new day. Tomorrow is another day.'],
- ['결승선을 바라보며. 난 속도 그 자체야.','Eyes on the finish line. I am speed.'],
- ['오래된 책을 펼치며. 현재를 즐겨라.','Opening an old book. Carpe diem.'],
- ['바다를 살피며. 아직 끝난 게 아니야.','Looking out to sea. It ain’t over till it’s over.'],
- ['새벽에 그림을 그리며. 내 꿈을 믿어야 했어.','Painting at dawn. I had to have faith in my dream.'],
- ['작은 새싹을 지키며. 난 살고 싶어.','Watching over a seedling. I wanna live.'],
- ['친구와 밤길을 걸으며. 오하나는 가족이란 뜻이야.','Walking home together. Ohana means family.'],
- ['카메라 앞에서. 제 얼굴을 가까이 찍을 준비가 됐어요.','Facing the camera. I’m ready for my close-up.'],
- ['산을 올려다보며. 모험이 저 밖에 있어!','Looking up at the mountain. Adventure is out there!'],
- ['햇살 드는 주방에서. 누구나 요리할 수 있어.','In a sunlit kitchen. Anyone can cook.'],
- ['회중시계 앞에서. 늦었어, 늦었다고!','Checking a pocket watch. I’m late, I’m late!'],
- ['구름 위로 떠오르며. 날아오르는 거야.','Rising above the clouds. Don’t just fly, soar.'],
- ['작은 극장 무대에서. 쇼는 계속돼야 해.','On a small stage. The show must go on.'],
- ['야구 장갑을 내려놓으며. 야구에서 우는 건 없어!','Setting down the glove. There’s no crying in baseball!'],
- ['열차 식당에서 건배하며. 아름다운 우정의 시작이군.','Raising a toast. The beginning of a beautiful friendship.'],
- ['흐린 창가에서, 상대를 바라보며. 네가 보여.','By a fogged-up window. I see you.'],
- ['무대 뒤에서 차례를 기다리며. 쇼 타임이야!','Waiting in the wings. It’s showtime!'],
- ['밤거리에서 택시를 잡으며. 나 여기 걷고 있잖아!','On a crowded city street. I’m walking here!'],
- ['아침 시장 골목에서. 나는 세상의 왕이다!','Stepping into the morning light. I’m the king of the world!'],
- ['피아노 건반을 바라보며. 연주해, 샘.','Looking toward the piano. Play it, Sam.'],
- ['오두막에 들어서며. 집이 제일 편하지.','Stepping into the cabin. Home sweet home.'],
- ['햇살이 비치는 들판에서. 꿈꾸는 걸 멈추라곤 못 해.','In a sunlit field. They can’t order me to stop dreaming.'],
- ['달빛 아래서 길을 찾으며. 앞에 길은 필요 없어.','Looking ahead by moonlight. We don’t need roads.'],
- ['바닷가 계단을 오르며. 계속 앞으로 나아가.','Climbing the seaside steps. Keep moving forward.']
-];
-const movieLeadIns=[
- ['출격을 앞둔 조종사의 인사','A pilot says goodbye'],
- ['경찰서 접수대에서 돌아서며','At the police desk'],
- ['바다에서 건네는 응원','A word of encouragement'],
- ['장난감 우주비행사의 외침','The toy astronaut calls out'],
- ['상어를 본 뒤','After spotting the shark'],
- ['우주선에서 보낸 교신','A call from the capsule'],
- ['잔을 들어 올리며','Raising a glass'],
- ['낯선 풍경 앞에서','In unfamiliar country'],
- ['아들의 이야기를 듣고','After hearing his son out'],
- ['카드판에서 판돈을 올리며','At the card table'],
- ['뜻밖의 감탄이 터져 나온 순간','A moment of approval'],
- ['음식 평론가가 내린 결론','The critic gives his verdict'],
- ['옷장을 뒤지며 던진 질문','Searching the closet'],
- ['떨어지는 순간의 한마디','A quip on the way down'],
- ['긴장한 상대에게 묻는다','A question in the dark'],
- ['집이 그리워진 순간','Longing for home'],
- ['거울 속 자신을 향해','Speaking to his reflection'],
- ['멀리 있는 집을 떠올리며','Thinking of home'],
- ['들판에서 들려온 목소리','A voice in the field'],
- ['거스름돈을 건네는 순간','A line about the change'],
- ['조용히 털어놓은 비밀','A secret whispered aloud'],
- ['교실에서 선생님을 향해','A salute in the classroom'],
- ['거래를 앞두고 내린 결정','A decision before a deal'],
- ['헤어지기 전 남긴 말','A farewell before parting']
+ ['인생은 초콜릿 상자 같았어.','Life was like a box of chocolates.'],
+ ['그대가 내 손을 잡아 줄래요?','May I have this dance?'],
+ ['내일은 또 다른 날이니까.','Tomorrow is another day.'],
+ ['난 속도 그 자체야.','I am speed.'],
+ ['현재를 즐겨라.','Carpe diem.'],
+ ['아직 끝난 게 아니야.','It ain’t over till it’s over.'],
+ ['내 꿈을 믿어야 했어.','I had to have faith in my dream.'],
+ ['난 살고 싶어.','I wanna live.'],
+ ['오하나는 가족이란 뜻이야.','Ohana means family.'],
+ ['제 얼굴을 가까이 찍을 준비가 됐어요.','I’m ready for my close-up.'],
+ ['모험이 저 밖에 있어!','Adventure is out there!'],
+ ['누구나 요리할 수 있어.','Anyone can cook.'],
+ ['늦었어, 늦었다고!','I’m late, I’m late!'],
+ ['날아오르는 거야.','Don’t just fly, soar.'],
+ ['쇼는 계속돼야 해.','The show must go on.'],
+ ['야구에서 우는 건 없어!','There’s no crying in baseball!'],
+ ['아름다운 우정의 시작이군.','The beginning of a beautiful friendship.'],
+ ['네가 보여.','I see you.'],
+ ['쇼 타임이야!','It’s showtime!'],
+ ['나 여기 걷고 있잖아!','I’m walking here!'],
+ ['나는 세상의 왕이다!','I’m the king of the world!'],
+ ['연주해, 샘.','Play it, Sam.'],
+ ['집이 제일 편하지.','Home sweet home.'],
+ ['꿈꾸는 걸 멈추라곤 못 해.','They can’t order me to stop dreaming.'],
+ ['앞에 길은 필요 없어.','We don’t need roads.'],
+ ['계속 앞으로 나아가.','Keep moving forward.']
 ];
 for(const [language,offset] of [['ko',0],['en',1]]){
  const practice={short:[],long:[],words:[]};
  movieQuotes.forEach((entry,tile)=>{
   const line=entry[offset],words=entry[offset+2];
-  const short=Array.from(line).length<20?movieLeadIns[tile][offset]+'. '+line:line;
-  practice.short.push(short);
+  practice.short.push(line);
   practice.words.push(words);
   const scene=tile<16?{file:'./images/typing-movie-quote-'+(tile+1)+'.webp'}:movieAtlasScene(tile-16);
-  addedArtwork.movie.set(short,scene);
+  addedArtwork.movie.set(line,scene);
   addedArtwork.movie.set(words,scene);
  });
  extraMovieShorts.forEach((entry,index)=>{
@@ -728,7 +709,7 @@ for(const [language,offset] of [['ko',0],['en',1]]){
  }
  bank[language].movie=practice;
 }
-let mode='movie', lang='ko', lengthMode='short', current=-1, startedAt=null, interval=null, done=false, ignoreCase=false, ignorePunctuation=false, fontSize=23, composing=false;
+let mode='movie', lang='ko', lengthMode='short', current=-1, startedAt=null, finishedAt=null, interval=null, ignoreCase=false, ignorePunctuation=false, fontSize=23, composing=false;
 const el=id=>document.getElementById(id);
 const decks=new Map();
 function list(){return bank[lang][mode][lengthMode]}
@@ -923,7 +904,7 @@ function updateMeta(){
  updatePressed('.seg','length',lengthMode);el('sentenceCount').textContent=String(current+1).padStart(2,'0')+' / '+String(list().length).padStart(2,'0');}
 function resetMetrics(){
  el('typeArea').classList.remove('completed');
- startedAt=null;done=false;clearInterval(interval);interval=null;
+ startedAt=null;finishedAt=null;clearInterval(interval);interval=null;
  el('timer').textContent='00:00';el('charCount').textContent='0';el('wpm').textContent='0';el('cpm').textContent='0';el('accuracy').textContent='100';el('progress').textContent='0';el('progressFill').style.width='0%';
 }
 function loadQuote(random){
@@ -941,7 +922,7 @@ function loadQuote(random){
 function nextSentence(){loadQuote(true);el('typingInput').focus()}
 function selectMode(m){mode=m;decks.clear();current=-1;loadQuote(true)}
 function selectLanguage(l){lang=l;current=-1;decks.clear();loadQuote(true)}
-function elapsed(){return startedAt?Math.max(1,Math.floor((Date.now()-startedAt)/1000)):0}
+function elapsed(){return startedAt?Math.max(1,Math.floor(((finishedAt??Date.now())-startedAt)/1000)):0}
 function updateTimer(){
  const seconds=elapsed();
  el('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
@@ -949,16 +930,25 @@ function updateTimer(){
 function updateStats(){
  const inputChars=textUnits(el('typingInput').value),target=targetText(list()[current]);
  const aligned=alignTypedText(el('typingInput').value,target);
+ const complete=!composing&&aligned.targetIndex>=aligned.targetChars.length;
+ if(complete&&startedAt!==null&&finishedAt===null){
+  finishedAt=Date.now();
+  clearInterval(interval);
+  interval=null;
+  updateTimer();
+ }else if(!complete&&finishedAt!==null){
+  finishedAt=null;
+  interval=setInterval(updateTimer,250);
+ }
  const prog=Math.min(100,Math.round(aligned.targetIndex/Math.max(1,aligned.targetChars.length)*100));
  const acc=inputChars.length?Math.round(aligned.correct/inputChars.length*100):100;
- el('typeArea').classList.toggle('completed',aligned.targetIndex>=aligned.targetChars.length);
+ el('typeArea').classList.toggle('completed',complete);
  el('charCount').textContent=inputChars.length;el('accuracy').textContent=acc;el('progress').textContent=prog;el('progressFill').style.width=prog+'%';
- const mins=startedAt?Math.max((Date.now()-startedAt)/60000,.0167):0;
+ const mins=startedAt?Math.max(((finishedAt??Date.now())-startedAt)/60000,.0167):0;
  el('wpm').textContent=mins?Math.round((inputChars.length/5)/mins):0;el('cpm').textContent=mins?Math.round(inputChars.length/mins):0;
 }
 function showToast(s){el('toast').textContent=s;el('toast').classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el('toast').classList.remove('show'),1800)}
 function refreshTypingView(){
- if(done)return;
  const input=el('typingInput'),val=input.value,target=targetText(list()[current]);
  if(val.length&&!startedAt){startedAt=Date.now();interval=setInterval(updateTimer,250)}
  renderGuide(val,target);updateStats();layoutText();
@@ -994,7 +984,7 @@ el('typingInput').addEventListener('keydown',e=>{
  if(e.key==='Tab')return;
  if(e.key==='Escape'){e.preventDefault();nextSentence();return}
  const editOrNav=['Backspace','Delete','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','Shift','Control','Alt','Meta'];
- const input=el('typingInput'),val=textUnits(input.value),target=targetText(list()[current]);
+ const input=el('typingInput'),target=targetText(list()[current]);
  const advances=e.key==='Enter'||e.key===' '||e.key==='Spacebar'||e.key.length===1;
  if(alignTypedText(input.value,target).targetIndex>=textUnits(target).length&&advances&&!editOrNav.includes(e.key)){
   e.preventDefault();nextSentence();
