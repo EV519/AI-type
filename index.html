@@ -199,6 +199,7 @@ body.dark .typing-guide .typed-wrong{color:#ff8792}
 .art-panel .hero-art,.previous-art{container-type:size}
 .quote-art-tile{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background-repeat:no-repeat}
 .quote-art-single{position:absolute;inset:0;background:center / cover no-repeat}
+.art-status{position:absolute;inset:0;display:grid;place-items:center;color:#e4eaf2;font-size:13px}
 .stats-section{display:grid;gap:10px}
 .stats-heading,.progress-track{grid-column:1/-1;margin:0}
 .stats-section .stat{box-shadow:none;background:var(--surface-2);border-color:var(--line);border-radius:12px}
@@ -848,14 +849,17 @@ function playTransition(node,keyframes,duration){
  return node.animate(keyframes,{duration,easing:'cubic-bezier(.22,1,.36,1)'});
 }
 let artRequest=0;
-let previousArt;
 const decodedArtwork=new Map();
 const warmedCategories=new Set();
 function prepareArtwork(src){
  if(!decodedArtwork.has(src)){
   const image=new Image();
-  image.src=src;
-  decodedArtwork.set(src,image.decode().then(()=>image).catch(error=>{
+  const load=new Promise((resolve,reject)=>{
+   image.onload=()=>resolve(image);
+   image.onerror=()=>reject(new Error('Artwork unavailable'));
+   image.src=src;
+  });
+  decodedArtwork.set(src,load.catch(error=>{
    decodedArtwork.delete(src);
    throw error;
   }));
@@ -875,27 +879,27 @@ async function updateImage(){
  const category=mode;
  const sentenceKey=[lang,category,lengthMode,current].join('|');
  if(art.dataset.sentenceKey===sentenceKey)return;
+ delete art.dataset.sentenceKey;
+ const status=document.createElement('span');
+ status.className='art-status';
+ status.textContent='이미지 불러오는 중';
+ art.replaceChildren(status);
  const scene=addedArtwork[category].get(list()[current]);
- if(!scene)return;
- const src=scene.atlas??scene.file;
+ if(!scene){status.textContent='이 문장에 연결된 이미지가 없어요';return}
+ let src=scene.atlas??scene.file;
  let image;
  try{
   image=await prepareArtwork(src);
  }catch{
-  return;
+  if(request!==artRequest)return;
+  src+='?retry=1';
+  try{image=await prepareArtwork(src)}
+  catch{
+   if(request===artRequest)status.textContent='이미지를 불러오지 못했어요';
+   return;
+  }
  }
  if(request!==artRequest)return;
- previousArt?.remove();
- if(art.dataset.artKey&&!reducedMotion.matches){
-  const outgoing=document.createElement('div');
-  outgoing.className='previous-art';
-  outgoing.style.cssText=art.style.cssText;
-  if(art.firstElementChild)outgoing.append(art.firstElementChild.cloneNode(true));
-  art.after(outgoing);
-  previousArt=outgoing;
-  const animation=playTransition(outgoing,[{opacity:1},{opacity:0}],95);
-  animation.onfinish=()=>outgoing.remove();
- }
  art.replaceChildren();
  if(scene.atlas){
   const tileArt=document.createElement('span');
@@ -915,6 +919,7 @@ async function updateImage(){
   frame.style.backgroundImage='url("'+src+'")';
   art.append(frame);
  }
+ playTransition(art.firstElementChild,[{opacity:.65},{opacity:1}],90);
  art.dataset.artKey=category;
  art.dataset.sentenceKey=sentenceKey;
  if(!warmedCategories.has(category)){
