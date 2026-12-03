@@ -642,7 +642,7 @@ for(const [category,prompts] of Object.entries(extraPrompts)){
  if(category==='movie')continue;
  prompts.forEach(([ko,en],index)=>{
   const length=(index>=24&&index<32)||index>=40?'long':'short';
-  const scene=index<32?{sheet:index<16?'a':'b',tile:index%16}:null;
+  const scene=index<32?{atlas:'./images/typing-news-'+(index<16?'a':'b')+'.webp',tile:index%16,rows:4}:null;
   for(const [language,quote] of Object.entries({ko,en})){
    bank[language][category][length].push(quote);
    if(scene)addedArtwork[category].set(quote,scene);
@@ -676,8 +676,8 @@ const movieQuotes=[
  ['거절할 수 없는 제안을 하지.','I’m gonna make him an offer he can’t refuse.','제안','an offer'],
  ['우리에게는 언제나 파리가 있잖아.','We’ll always have Paris.','언제나','always']
 ];
-function movieAtlasScene(index){
- return {atlas:'./images/movie-practice-'+(1+Math.floor(index/12))+'.webp',tile:index%12};
+function wideScene(category,index){
+ return {atlas:'./images/wide-'+category+'-'+(1+Math.floor(index/16))+'.webp',tile:index%16,rows:4};
 }
 const extraMovieShorts=[
  ['인생은 초콜릿 상자 같았어.','Life was like a box of chocolates.'],
@@ -727,32 +727,46 @@ for(const [language,offset] of [['ko',0],['en',1]]){
  movieQuotes.forEach((entry,tile)=>{
   const words=entry[offset+2];
   practice.words.push(words);
-  const scene=tile<16?{file:'./images/typing-movie-quote-'+(tile+1)+'.webp'}:movieAtlasScene(tile-16);
+  const scene=tile<8?{file:'./images/typing-movie-quote-'+(tile+1)+'.webp'}:wideScene('short',tile-8);
   addShort(tile,scene);
   addedArtwork.movie.set(words,scene);
  });
- extraMovieShorts.forEach((_,index)=>{
-  addShort(movieQuotes.length+index,{
-   atlas:'./images/movie-short-'+(1+Math.floor(index/13))+'.webp',
-   tile:index%13,
-   rows:4
-  });
- });
+ extraMovieShorts.forEach((_,index)=>addShort(movieQuotes.length+index,wideScene('short',movieQuotes.length+index-8)));
  for(let i=0;i<76;i++){
   const tile=i%movieQuotes.length;
   const cycle=Math.floor(i/movieQuotes.length);
   const lines=[0,3+cycle,8+cycle,14+cycle,19+cycle].map(step=>movieQuotes[(tile+step)%movieQuotes.length]);
   const passage=lines.map(quote=>quote[offset]).join(' ');
   practice.long.push(passage);
-  addedArtwork.movie.set(passage,movieAtlasScene(i+8));
+  addedArtwork.movie.set(passage,wideScene('movie',i));
  }
  bank[language].movie=practice;
+ let newsIndex=0;
+ for(const length of ['short','long']){
+  for(const quote of bank[language].news[length]){
+   if(!addedArtwork.news.has(quote))addedArtwork.news.set(quote,wideScene('news',newsIndex++));
+  }
+ }
 }
 let mode='movie', lang='ko', lengthMode='short', current=-1, startedAt=null, finishedAt=null, interval=null, ignoreCase=false, ignorePunctuation=false, fontSize=23, composing=false;
 const el=id=>document.getElementById(id);
 function list(){return bank[lang][mode][lengthMode]}
+const seenPrompts=new Map();
 function randomPromptIndex(){
  const length=list().length;
+ if(lengthMode!=='words'){
+  const key=mode+'|'+lengthMode;
+  let seen=seenPrompts.get(key);
+  if(!seen||seen.size>=length){
+   seen=new Set();
+   seenPrompts.set(key,seen);
+  }
+  const unseen=Array.from({length},(_,index)=>index).filter(index=>!seen.has(index));
+  const available=unseen.length>1?unseen.filter(index=>index!==current):unseen;
+  const pick=available[Math.floor(Math.random()*available.length)];
+  seen.add(pick);
+  return pick;
+ }
  if(current<0||length<=1)return Math.floor(Math.random()*length);
  const pick=Math.floor(Math.random()*(length-1));
  return pick>=current?pick+1:pick;
@@ -827,10 +841,6 @@ function layoutText(){
  const height=Math.ceil(content.getBoundingClientRect().height+padding);
  el('typeArea').style.height=height+'px';
 }
-const modeArtwork={
- movie:{src:'./images/generated-movie.webp',alt:'비가 그친 저녁 도심을 담은 영화풍 이미지'},
- news:{src:'./images/generated-news.webp',alt:'낮 시간 도심 횡단보도를 담은 뉴스용 이미지'},
-};
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function playTransition(node,keyframes,duration){
  if(reducedMotion.matches)return;
@@ -854,27 +864,10 @@ function prepareArtwork(src){
 }
 function warmArtwork(category){
  const files=category==='movie'
-  ?Array.from({length:7},(_,i)=>movieAtlasScene(i*12).atlas).concat('./images/movie-short-1.webp','./images/movie-short-2.webp')
-  :['a','b','fallback'].map(sheet=>'./images/typing-'+category+'-'+sheet+'.webp');
- files.push('./images/scenes-'+category+'.webp',modeArtwork[category].src);
+  ?Array.from({length:3},(_,i)=>wideScene('short',i*16).atlas)
+  :['a','b'].map(sheet=>'./images/typing-'+category+'-'+sheet+'.webp');
+ files.push(...Array.from({length:category==='movie'?5:3},(_,i)=>wideScene(category,i*16).atlas));
  for(const file of files)prepareArtwork(file).catch(()=>{});
-}
-const fallbackArtworkDecks=new Map();
-function nextFallbackArtwork(category){
- let deck=fallbackArtworkDecks.get(category);
- if(!deck?.length){
-  deck=Array.from({length:17},(_,tile)=>tile);
-  for(let i=deck.length-1;i>0;i--){
-   const j=Math.floor(Math.random()*(i+1));
-   [deck[i],deck[j]]=[deck[j],deck[i]];
-  }
-  fallbackArtworkDecks.set(category,deck);
- }
- const previous=el('heroArt').dataset;
- if(previous.artKey===category&&deck.length>1&&String(deck.at(-1))===previous.fallbackTile){
-  [deck[0],deck[deck.length-1]]=[deck.at(-1),deck[0]];
- }
- return deck.pop();
 }
 async function updateImage(){
  const request=++artRequest;
@@ -882,16 +875,9 @@ async function updateImage(){
  const category=mode;
  const sentenceKey=[lang,category,lengthMode,current].join('|');
  if(art.dataset.sentenceKey===sentenceKey)return;
- const {src:portrait,alt}=modeArtwork[category];
- const quote=list()[current];
- const newScene=addedArtwork[category].get(quote);
- const fallbackTile=newScene?null:nextFallbackArtwork(category);
- const columns=newScene?.file?1:newScene||fallbackTile<12?4:fallbackTile<16?2:1;
- const rows=newScene?(newScene.rows??4):fallbackTile<12?3:columns;
- const tile=newScene?newScene.tile:fallbackTile%12;
- const src=newScene?.atlas??newScene?.file??(newScene?'./images/typing-'+category+'-'+newScene.sheet+'.webp':
-  columns===4?'./images/typing-'+category+'-fallback.webp':
-  columns===2?'./images/scenes-'+category+'.webp':portrait);
+ const scene=addedArtwork[category].get(list()[current]);
+ if(!scene)return;
+ const src=scene.atlas??scene.file;
  let image;
  try{
   image=await prepareArtwork(src);
@@ -911,38 +897,33 @@ async function updateImage(){
   animation.onfinish=()=>outgoing.remove();
  }
  art.replaceChildren();
- const hasAtlas=Boolean(newScene?.atlas)||columns>1;
- art.style.backgroundImage=hasAtlas||newScene?.file?'none':'url("'+src+'")';
- if(hasAtlas){
+ if(scene.atlas){
   const tileArt=document.createElement('span');
   tileArt.className='quote-art-tile';
   tileArt.style.backgroundImage='url("'+src+'")';
-  const atlasColumns=newScene?.atlas?4:columns;
-  const atlasRows=newScene?.atlas?(newScene.rows??3):rows;
+  const atlasColumns=4;
+  const atlasRows=scene.rows;
   const ratio=(image.naturalWidth/atlasColumns)/(image.naturalHeight/atlasRows);
   tileArt.style.aspectRatio=String(ratio);
   tileArt.style.width='max(100%, '+(ratio*100)+'cqh)';
   tileArt.style.backgroundSize=(atlasColumns*100)+'% '+(atlasRows*100)+'%';
-  tileArt.style.backgroundPosition=(tile%atlasColumns*100/(atlasColumns-1))+'% '+(Math.floor(tile/atlasColumns)*100/(atlasRows-1))+'%';
+  tileArt.style.backgroundPosition=(scene.tile%atlasColumns*100/(atlasColumns-1))+'% '+(Math.floor(scene.tile/atlasColumns)*100/(atlasRows-1))+'%';
   art.append(tileArt);
- }else if(newScene?.file){
+ }else{
   const frame=document.createElement('span');
   frame.className='quote-art-single';
   frame.style.backgroundImage='url("'+src+'")';
   art.append(frame);
  }
- art.style.backgroundSize=columns>1?(columns*100)+'% '+(rows*100)+'%':newScene?.file?'contain':'cover';
- art.style.backgroundPosition=columns>1?(tile%columns*100/(columns-1))+'% '+(Math.floor(tile/columns)*100/(rows-1))+'%':'center';
  art.dataset.artKey=category;
  art.dataset.sentenceKey=sentenceKey;
- art.dataset.fallbackTile=fallbackTile??'';
  if(!warmedCategories.has(category)){
   warmedCategories.add(category);
   const warm=()=>warmArtwork(category);
   if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:700});
   else setTimeout(warm,0);
  }
- art.setAttribute('aria-label',newScene?'현재 문장에 표시되는 생성형 삽화':columns>1?(category==='movie'?'영화 연습용 배경 이미지':'뉴스 연습용 배경 이미지'):alt);
+ art.setAttribute('aria-label','현재 제시문의 장면 이미지');
 
 }
 function updatePressed(selector,key,value){
