@@ -3,741 +3,264 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100e19">
-<title>마감의 감시자 · type.ai</title>
-<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<meta name="theme-color" content="#0e101a">
+<title>타자 요격전 · type.ai</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
-:root{color-scheme:dark;--page:#100e19;--panel:#191625;--edge:#393246;--ink:#f7f3fc;--muted:#bcb4cc;--violet:#c9a4ff;--cyan:#97e2e3;--danger:#ffad92;--ease:cubic-bezier(.22,1,.36,1)}
+:root{color-scheme:dark;font-family:Pretendard,system-ui,sans-serif;background:#0e101a;color:#edf2ff;--ink:#edf2ff;--muted:#a3abc8;--cyan:#8af6db;--line:#353a54}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 16% 5%,#2a1b40,transparent 53%),var(--page);color:var(--ink);font-family:'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif}
-button,textarea{font:inherit}
-button,a{touch-action:manipulation}
-button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
-.shell{width:min(94%,1500px);margin:auto;padding:0 clamp(12px,2vw,30px) 32px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--edge)}
-.brand{color:var(--ink);font-size:25px;font-weight:850;letter-spacing:-.065em;text-decoration:none}
-.brand span{color:var(--violet)}
-.return{color:var(--muted);text-underline-offset:4px;font-size:14px}
-.title{margin:22px 0 16px;font-size:clamp(32px,4vw,58px);letter-spacing:-.07em;line-height:1.05}
-.arena{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr);gap:16px}
-.stage,.console{min-width:0;border:1px solid var(--edge);border-radius:18px;overflow:hidden}
-.stage{position:relative;isolation:isolate;aspect-ratio:16/10;background:#181328}
-.stage img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-.stage::after{position:absolute;inset:0;content:"";pointer-events:none;background:linear-gradient(0deg,#100b1bef,transparent 39%,transparent 84%,#17102766)}
-.boss-hp{position:absolute;z-index:1;inset:auto 24px 22px}
-.line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:700}
-.bar{height:8px;margin-top:9px;border-radius:20px;background:#e7dcff25;overflow:hidden}
-.bar span{display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a35fff,#f9b6ff);transition:width .18s ease}
-.console{display:flex;flex-direction:column;gap:16px;padding:20px;background:linear-gradient(150deg,#262034,var(--panel) 53%)}
-.stats{display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--muted);font-size:14px}
-.stats strong{color:var(--ink);font-size:25px;font-variant-numeric:tabular-nums;letter-spacing:-.045em}
-#player{color:var(--cyan)}
-.message{margin:0;color:var(--muted);min-height:1.5em;font-size:14px;line-height:1.5}
-.brief{flex:1;display:grid;align-content:center;gap:12px}
-.brief h2,.result h2{margin:0;font-size:clamp(24px,2.6vw,40px);letter-spacing:-.055em}
-.brief p,.result p{margin:0;color:var(--muted);line-height:1.6}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-button{border:1px solid var(--edge);border-radius:8px;padding:11px 15px;color:var(--ink);background:#211a30;cursor:pointer;font-weight:720}
-.primary{background:var(--violet);border-color:var(--violet);color:#1c1031}
-button:hover{filter:brightness(1.12)}
-.combat{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
-.prompt{flex:1;min-height:100px;display:flex;align-items:center;padding:13px 15px;border:1px solid #50435e;border-radius:10px;background:#120f1d}
-#guide{font-size:clamp(22px,2.2vw,32px);font-weight:650;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;color:#ddd3eb;letter-spacing:-.035em}
-.hit{color:var(--cyan)}
-.wrong{color:#ff999f;text-decoration:underline;text-underline-offset:.14em}
-textarea{display:block;width:100%;min-height:51px;resize:none;border:1px solid #544767;border-radius:8px;padding:13px;background:#14101f;color:var(--ink)}
-.warning{color:var(--danger)}
-.arena[data-state=guard] .prompt{border-color:var(--danger);background:#2b1924}
-.arena[data-state=guard] .boss-hp .bar{box-shadow:0 0 18px #ff916a80}
-.arena[data-state=guard] .stage img{filter:saturate(1.15) brightness(1.13)}
-.arena[data-phase=final] .boss-hp .bar span{background:linear-gradient(90deg,#fc716c,#ffbe83)}
-.arena[data-effect=hit] .stage img{animation:boss-hit .27s var(--ease)}
-.arena[data-effect=hurt] .console{animation:player-hit .32s var(--ease)}
-.arena[data-effect=block] .prompt{animation:guard-hit .34s var(--ease)}
-.arena[data-state=won] .stage img{filter:saturate(.65) brightness(.76);transition:filter .5s}
-.result{flex:1;display:grid;align-content:center;gap:12px}
-.result h2{color:var(--violet)}
+body{margin:0;background:radial-gradient(ellipse at top,#252141,#0e101a 68%);min-height:100vh}
+main{width:min(100% - 28px,840px);margin:auto;padding:22px 0 32px}
+header,.hud,.input-row,.actions{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;margin-bottom:16px}
+header a{color:var(--ink);text-decoration:none;font-weight:800}header a:first-child{font-size:23px}header span{color:var(--cyan)}header a:last-child{color:var(--muted);font-size:13px}
+.hud{justify-content:space-between;padding:13px 16px;background:#141829;border:1px solid var(--line);border-radius:12px 12px 0 0}
+.hud small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
+.hud strong{font-size:15px;font-variant-numeric:tabular-nums}
+.boss-meter{width:min(36%,200px)}progress{display:block;width:100%;height:6px;margin-top:5px;accent-color:#c6a1ff}
+.stage{--boss:#be9dff;position:relative;overflow:hidden;isolation:isolate;height:clamp(315px,57vh,530px);background:radial-gradient(ellipse at top,color-mix(in srgb,var(--boss) 19%,#111627),#0e1424 68%);border-inline:1px solid var(--line)}
+.stage[data-round="2"]{--boss:#ff8298}.stage[data-round="3"]{--boss:#85e9ff}
+.lanes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);background:repeating-linear-gradient(0deg,transparent 0 29px,#b2c6ff12 30px 31px)}
+.lanes i{border-right:1px solid #aab6ff19}.lanes i:last-child{border:0}
+.boss{position:absolute;top:9px;width:100%;display:grid;justify-items:center;gap:3px;pointer-events:none}
+.boss img{width:92px;height:84px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 12px var(--boss));animation:float 2.8s steps(8,end) infinite}
+.boss strong{font-size:12px;color:var(--boss);background:#101521;padding:3px 8px;border-radius:4px}
+@keyframes float{50%{transform:translateY(5px)}}
+.floor{position:absolute;bottom:33px;width:100%;border-top:2px dashed #ff779980;pointer-events:none}
+.ship{position:absolute;bottom:8px;left:50%;width:36px;height:19px;transform:translateX(-50%);background:var(--cyan);clip-path:polygon(40% 0,60% 0,60% 27%,72% 27%,72% 56%,100% 56%,100% 100%,0 100%,0 56%,28% 56%,28% 27%,40% 27%);pointer-events:none}
+.objects{position:absolute;inset:0;pointer-events:none}
+.block{position:absolute;top:0;left:0;transform:translate(-50%,0);width:min(89%,144px);max-width:calc(25% - 8px);min-height:34px;display:block;text-align:center;padding:6px 3px;background:#242344;border:2px solid var(--boss);box-shadow:inset 0 -4px #111528,0 3px #080b1466;color:#fff;font-size:clamp(13px,2.2vw,20px);font-weight:850;white-space:nowrap}
+.block.match{background:#215054;border-color:var(--cyan)}.block.match b{color:var(--cyan)}
+.block.danger{border-color:#ff8298;background:#442237}
+.fx{position:absolute;pointer-events:none;z-index:3}
+.fx.bolt{width:7px;height:20px;background:#e8fff9;box-shadow:0 0 12px #61ffda;clip-path:polygon(30% 0,70% 0,100% 36%,80% 100%,20% 100%,0 36%)}
+.fx.spark{width:6px;height:6px;background:var(--cyan);box-shadow:0 0 9px var(--cyan)}
+.stage.miss{box-shadow:inset 0 0 43px #ff648884}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:18px;background:#0d1023c9;z-index:4}
 [hidden]{display:none!important}
-@keyframes boss-hit{40%{filter:brightness(1.23);transform:scale(1.015)}}
-@keyframes player-hit{35%{box-shadow:inset 0 0 0 2px #ff8b73}}
-@keyframes guard-hit{35%{box-shadow:inset 0 0 20px #97e2e34c}}
-@media(max-width:860px){.arena{grid-template-columns:1fr}.stage{aspect-ratio:16/9}.console{min-height:320px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.stage{
- background:radial-gradient(ellipse at 48% 54%,#34224f 0,#17142b 54%,#100e19 92%);
-}
-.stage::before{
- content:"";position:absolute;inset:51% -35% -45%;
- background:
-  linear-gradient(#b695e92c 1px,transparent 1px),
-  linear-gradient(90deg,#b695e924 1px,transparent 1px);
- background-size:32px 20px;transform:perspective(125px) rotateX(38deg);
- mask-image:linear-gradient(transparent,#000 43%);
-}
-.sprite{position:absolute;inset:4% 9% 15%;z-index:1;display:grid;place-items:center;animation:pixel-hover 3.2s steps(7,end) infinite}
-.stage .sprite img{
- position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;
- filter:drop-shadow(0 12px 10px #0d071ba0);
-}
-.stage::after{pointer-events:none;z-index:2;background:linear-gradient(0deg,#100b1bf2,transparent 28%)}
-.boss-hp{z-index:4}
-.impact{
- position:absolute;z-index:4;top:21%;left:64%;opacity:0;pointer-events:none;
- font:900 clamp(23px,3vw,39px)/1 ui-monospace,monospace;color:#e4fff9;text-shadow:3px 3px #593895,-2px -2px #20132e;
-}
-.guard-track{height:4px;overflow:hidden;border-radius:4px;background:#ffad9230;visibility:hidden}
-.guard-track span{display:block;height:100%;background:var(--danger);transform-origin:left}
-.arena[data-state=guard] .guard-track{visibility:visible}
-.arena[data-state=guard] .sprite{animation-duration:.62s}
-.arena[data-phase=final] .stage{background:radial-gradient(ellipse at 50% 52%,#49213e,#161127 70%)}
-.arena[data-state=won] .sprite{animation:none;transform:translateY(16px);opacity:.6;transition:opacity .4s,transform .4s}
-@keyframes pixel-hover{0%,100%{transform:translateY(2px)}50%{transform:translateY(-9px)}}
-.scene-fx{position:absolute;z-index:3;inset:0;pointer-events:none;overflow:hidden}
-.scene-fx i{position:absolute;left:50%;top:46%;display:block;opacity:0;box-shadow:0 0 8px #e7c9ff66}
-.victory-mark{
- display:none;position:absolute;z-index:4;inset:0;place-items:center;pointer-events:none;
- color:#fff4ce;font:950 clamp(34px,6.6vw,96px)/.9 'Pretendard Variable',sans-serif;
- letter-spacing:-.075em;text-shadow:3px 4px #5a327f,0 0 30px #ffbd8177
-}
-.arena[data-state=won] .victory-mark{display:grid;animation:victory-title .85s var(--ease) both}
-.arena[data-state=won] .stage::before{animation:victory-ground .9s var(--ease) both}
-.arena[data-state=won] .sprite{animation:boss-fall .85s var(--ease) both}
-@keyframes victory-title{0%,27%{transform:scale(.8);opacity:0}72%,100%{transform:scale(1);opacity:1}}
-@keyframes boss-fall{0%{transform:translateY(0);opacity:1}38%{transform:translateY(-8px);opacity:.8}100%{transform:translateY(32px);opacity:.22}}
-@keyframes victory-ground{24%{filter:brightness(2)}100%{filter:brightness(.65)}}
-.stage-shock{position:absolute;z-index:3;inset:0;pointer-events:none;opacity:0}
-.arena[data-effect=hurt] .stage-shock{
- background:radial-gradient(ellipse at center,transparent 38%,#fc61577a);
- animation:impact-fade .34s ease-out both
-}
-.arena[data-effect=block] .stage-shock{
- background:radial-gradient(ellipse at center,#91ffe51c,transparent 40%,#7dffe274 84%,transparent);
- animation:shield-pulse .4s var(--ease) both
-}
-.arena[data-state=won] .stage-shock{
- background:radial-gradient(ellipse at 50% 46%,#fff7c6b8,#f7a9f456 28%,transparent 68%);
- animation:core-collapse 1s var(--ease) both
-}
-.arena[data-state=won] .victory-mark{background:linear-gradient(0deg,transparent 24%,#140b2a82 48%,transparent 72%)}
-.arena[data-state=won] .result h2{animation:result-rise .6s var(--ease) .16s both}
-@keyframes impact-fade{from{opacity:.85}to{opacity:0}}
-@keyframes shield-pulse{0%{opacity:0;transform:scale(.72)}28%{opacity:.85}100%{opacity:0;transform:scale(1.1)}}
-@keyframes core-collapse{0%{opacity:0;transform:scale(.35)}18%{opacity:.8;transform:scale(.82)}44%,100%{opacity:0;transform:scale(1.4)}}
-@keyframes result-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-/* Combat silhouettes stay separate from the timing and input UI. */
-.combat-art{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;overflow:hidden}
-.slash-fx,.shield-fx,.shield-ripple{opacity:0;transform-box:fill-box;transform-origin:center}
-.slash-fx{filter:drop-shadow(0 0 9px #ae74ff)}
-.shield-fx{filter:drop-shadow(0 0 11px #54ffdf)}
-.arena[data-effect=hit] .slash-fx{animation:blade-cut .55s var(--ease) both}
-.arena[data-effect=block] .shield-fx{animation:shield-catch .65s var(--ease) both}
-.arena[data-effect=block] .shield-ripple{animation:shield-echo .55s ease-out .07s both}
-.arena[data-state=won][data-effect=hit] .slash-fx{filter:drop-shadow(0 0 12px #ffca82)}
-@keyframes blade-cut{
- 0%{opacity:0;transform:translate(-65px,31px) rotate(-12deg) scale(.63,.55)}
- 19%{opacity:1;transform:translate(-3px,0) rotate(0) scale(1,1)}
- 38%{opacity:.92;transform:translate(20px,-8px) rotate(3deg) scale(1.07,1)}
- 100%{opacity:0;transform:translate(74px,-33px) rotate(7deg) scale(1.15,.25)}
-}
-@keyframes shield-catch{
- 0%{opacity:0;transform:translateY(16px) scale(.64)}
- 19%{opacity:1;transform:translateY(-4px) scale(1.06)}
- 36%{opacity:1;transform:translateY(0) scale(1)}
- 68%{opacity:.86;transform:scale(1)}
- 100%{opacity:0;transform:translateY(-8px) scale(1.06)}
-}
-@keyframes shield-echo{
- from{opacity:.9;transform:scale(.95)}
- to{opacity:0;transform:scale(1.65)}
-}
-@media(prefers-reduced-motion:reduce){
- .arena[data-effect=hit] .slash-fx,.arena[data-effect=block] .shield-fx{opacity:.9}
-}
-.round-label{position:absolute;z-index:4;top:14px;left:14px;padding:6px 10px;border:1px solid #ffffff40;border-radius:6px;background:#100e19e6;color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em}
-.stage .sprite{inset:7% 15% 11%;overflow:visible}
-.arena[data-round="2"] .stage{background:radial-gradient(ellipse at 50% 50%,#56212d,#160e1a 74%)}
-.arena[data-round="3"] .stage{background:radial-gradient(ellipse at 50% 50%,#164451,#0d1527 74%)}
-.stage .sprite img{object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 10px 10px #080412aa)}
-.arena[data-round="2"] .sprite{animation:ink-breathe 2.7s steps(8,end) infinite}
-.arena[data-round="3"] .sprite{animation-duration:4s}
-.arena[data-state=guard][data-round="1"] .sprite{animation:archivist-cast .82s var(--ease) both}
-.arena[data-state=guard][data-round="2"] .sprite{animation:proofreader-lunge .68s var(--ease) both}
-.arena[data-state=guard][data-round="3"] .sprite{animation:mask-surge .9s var(--ease) both}
-.arena[data-effect=block] .sprite{animation:boss-recoil .38s var(--ease) both}
-.arena[data-state=won] .sprite{animation:boss-fall .85s var(--ease) both}
-@keyframes ink-breathe{0%,100%{transform:scale(1)}50%{transform:translateY(2px) scale(1.018,.982)}}
-@keyframes archivist-cast{0%{transform:translateY(0)}26%{transform:translateY(-12%) rotate(-5deg) scale(.93)}56%{transform:translateY(6%) rotate(3deg) scale(1.12)}100%{transform:translateY(0) scale(1.02)}}
-@keyframes proofreader-lunge{0%{transform:scale(1)}28%{transform:translateY(7%) scale(1.13,.82)}51%{transform:translateY(9%) scale(1.35,1.18)}78%{transform:translateY(2%) scale(1.08)}100%{transform:scale(1.02)}}
-@keyframes mask-surge{0%{transform:scale(1)}24%{transform:translateY(-7%) scaleX(.8)}55%{transform:translateY(3%) scale(1.24,1.13)}100%{transform:translateY(-1%) scale(1.04)}}
-@keyframes boss-recoil{0%{transform:scale(1.04)}30%{transform:translateY(-7%) scale(.94)}100%{transform:scale(1)}}
-.boss-impact{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-.boss-impact .pixel-pattern{opacity:0;transform-origin:center}
-.arena[data-attack=paper-storm]{--attack-ink:#ba8bff}
-.arena[data-attack=paper-storm] .pattern-paper-storm{--attack-motion:pixel-drop;--pattern-visible:1}
-.arena[data-attack=erasure]{--attack-ink:#ad85ff}
-.arena[data-attack=erasure] .pattern-erasure{--attack-motion:pixel-split;--pattern-visible:1}
-.arena[data-attack=red-claw]{--attack-ink:#ff565b}
-.arena[data-attack=red-claw] .pattern-red-claw{--attack-motion:pixel-swipe;--pattern-visible:1}
-.arena[data-attack=ink-fangs]{--attack-ink:#ff7b46}
-.arena[data-attack=ink-fangs] .pattern-ink-fangs{--attack-motion:pixel-bite;--pattern-visible:1}
-.arena[data-attack=last-wave]{--attack-ink:#6dffef}
-.arena[data-attack=last-wave] .pattern-last-wave{--attack-motion:pixel-surge;--pattern-visible:1}
-.arena[data-attack=line-beam]{--attack-ink:#76d6ff}
-.arena[data-attack=line-beam] .pattern-line-beam{--attack-motion:pixel-beam;--pattern-visible:1}
-/* Hold the warning silhouette as the guard timer charges, then release and leave a short trail. */
-.arena[data-state=guard] .pixel-pattern{opacity:calc(var(--pattern-visible,0) * (.16 + .25 * var(--guard-charge,0)))}
-.arena[data-effect=hurt] .pixel-pattern{animation:var(--attack-motion,none) .68s steps(9,end) both}
-.boss-impact .pattern-trails{opacity:.24;pointer-events:none}
-.arena[data-state=guard] .pattern-trails{visibility:hidden}
-.arena[data-effect=hurt] .pattern-trails .pixel-pattern{animation-delay:.07s}
-.arena[data-state=guard] .stage{outline:2px solid color-mix(in srgb,var(--attack-ink) calc(18% + 53% * var(--guard-charge,0)),transparent);outline-offset:-2px}
-.arena[data-effect=hurt] .sprite{animation:boss-strike .64s var(--ease) both}
-.arena[data-state=guard] .guard-track span{background:var(--attack-ink,var(--danger))}
-@keyframes boss-strike{0%{transform:scale(.93)}28%{transform:translateY(8%) scale(1.28)}100%{transform:scale(1)}}
-@keyframes pixel-drop{0%{opacity:0;transform:translateY(-38%)}25%{opacity:1}65%{opacity:.9}100%{opacity:0;transform:translateY(35%)}}
-@keyframes pixel-surge{0%{opacity:0;transform:scale(.35)}28%{opacity:1}66%{opacity:.85}100%{opacity:0;transform:scale(1.65)}}
-@keyframes pixel-swipe{0%{opacity:0;transform:translateX(-35%) scaleX(.55)}23%{opacity:1}62%{opacity:.85}100%{opacity:0;transform:translateX(31%) scaleX(1.25)}}
-@keyframes pixel-split{0%{opacity:0;transform:scaleX(.08)}20%{opacity:1;transform:scaleX(.3)}43%{opacity:1;transform:translateX(2%) scaleX(1.22)}70%{opacity:.75;transform:translateX(-2%) scaleX(1.06)}100%{opacity:0;transform:scaleX(1.35)}}
-@keyframes pixel-bite{0%{opacity:0;transform:scaleY(1.42)}22%{opacity:1;transform:scaleY(1.18)}43%{opacity:1;transform:scaleY(.46)}70%{opacity:.72;transform:scaleY(.55)}100%{opacity:0;transform:scaleY(.4)}}
-@keyframes pixel-beam{0%{opacity:0;transform:scale(.4,.08)}20%{opacity:.82;transform:scale(1,.16)}40%{opacity:1;transform:scale(1.2,1.13)}66%{opacity:.9;transform:scale(1.15,.58)}100%{opacity:0;transform:scale(1.23,.06)}}
-@media(prefers-reduced-motion:reduce){
- .arena[data-effect=hurt] .pixel-pattern{opacity:calc(var(--pattern-visible,0) * .8)}
- .boss-impact .pattern-trails{display:none}
-}
-.defeat-art{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0}
-.defeat-art g{display:none;transform-origin:center}
-.arena[data-round="1"] .defeat-paper,.arena[data-round="2"] .defeat-ember,.arena[data-round="3"] .defeat-mask{display:block}
-.arena[data-state=won] .defeat-art{animation:defeat-reveal 1.05s steps(12,end) both}
-.arena[data-state=won] .defeat-paper{animation:paper-scatter 1s steps(12,end) both}
-.arena[data-state=won] .defeat-ember{animation:ember-break 1s steps(12,end) both}
-.arena[data-state=won] .defeat-mask .mask-left{animation:mask-left 1s steps(12,end) both}
-.arena[data-state=won] .defeat-mask .mask-right{animation:mask-right 1s steps(12,end) both}
-.arena[data-state=won] .sprite{animation:pixel-collapse .78s steps(10,end) both}
-.arena[data-state=won] .victory-mark{animation-delay:.27s}
-@keyframes pixel-collapse{
- 0%{opacity:1;transform:scale(1);clip-path:inset(0)}
- 24%{opacity:1;transform:translateY(-5px) scale(1.05);filter:brightness(1.7)}
- 47%{opacity:.78;transform:translateY(3px) scale(1.03,.94);clip-path:inset(0)}
- 100%{opacity:0;transform:translateY(20px) scale(1.14,.55);clip-path:inset(85% 0 0)}
-}
-@keyframes defeat-reveal{0%{opacity:0}20%{opacity:1}59%{opacity:.85}100%{opacity:0}}
-@keyframes paper-scatter{from{transform:translateY(8%) scale(.45)}to{transform:translateY(-20%) scale(1.35) rotate(-9deg)}}
-@keyframes ember-break{from{transform:scale(.35)}to{transform:translateY(12%) scale(1.35)}}
-@keyframes mask-left{from{transform:translate(8%,0)}to{transform:translate(-29%,9%) rotate(-8deg)}}
-@keyframes mask-right{from{transform:translate(-8%,0)}to{transform:translate(29%,9%) rotate(8deg)}}
-@media(prefers-reduced-motion:reduce){
- .arena[data-state=won] .defeat-art{opacity:.42}
-}
+.card{width:min(100%,440px);padding:23px;background:#171b30;border:1px solid #626985;border-radius:14px;box-shadow:0 14px 50px #0008}
+h1,h2,p{margin:0}h1,h2{font-size:clamp(22px,4vw,34px)}.card p{color:var(--muted);line-height:1.55;margin:8px 0 16px;font-size:14px}
+.actions{flex-wrap:wrap;gap:7px}button{padding:8px 12px;border:1px solid #687297;border-radius:6px;background:#292f50;color:var(--ink);font:inherit;font-weight:750;cursor:pointer}button:hover,button:focus-visible{border-color:var(--cyan)}
+.console{background:#141829;border:1px solid var(--line);border-radius:0 0 12px 12px;padding:12px 15px}
+.input-row input{width:100%;min-width:0;background:#0d1221;border:1px solid #5a6289;border-radius:8px;padding:10px 12px;color:var(--ink);font:inherit;font-size:17px;outline:none}.input-row input:focus{border-color:var(--cyan)}.input-row input:disabled{opacity:.55}
+.console p{color:var(--muted);font-size:12px;margin-top:7px;min-height:16px}
+@media(prefers-reduced-motion:reduce){.boss img{animation:none}.fx{display:none}}
 </style>
 </head>
 <body>
-<main class="shell">
- <header class="top">
-  <a class="brand" href="./index.html">type.ai<span>_</span></a>
-  <a class="return" href="./index.html">타자 연습으로</a>
- </header>
- <h1 class="title" id="bossTitle">공백의 사서</h1>
- <section class="arena" id="arena" aria-label="타자 보스전">
-  <div class="stage">
-   <span class="round-label" id="roundLabel">1 / 3 라운드</span>
-   <div class="sprite"><img id="bossSprite" src="./images/boss-archivist.webp" alt="공백의 사서"></div>
-   <div id="impact" class="impact" aria-hidden="true"></div>
-   <svg class="boss-impact" viewBox="0 0 104 64" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
-    <g class="pattern-trails">
-     <use class="pixel-pattern pattern-paper-storm" href="#art-paper-storm"/>
-     <use class="pixel-pattern pattern-erasure" href="#art-erasure"/>
-     <use class="pixel-pattern pattern-red-claw" href="#art-red-claw"/>
-     <use class="pixel-pattern pattern-ink-fangs" href="#art-ink-fangs"/>
-     <use class="pixel-pattern pattern-last-wave" href="#art-last-wave"/>
-     <use class="pixel-pattern pattern-line-beam" href="#art-line-beam"/>
-    </g>
-    <g class="pixel-pattern pattern-paper-storm"><g id="art-paper-storm" fill="var(--attack-ink)"><path d="M14 9h13v4h4v12H14zm30 8h15v4h4v13H44zm30-12h14v4h5v13H74zM7 35h13v4h4v11H7zm62 3h15v4h4v12H69z"/><path fill="#fff5ff" d="M17 12h8v3h-8zm30 9h10v3H47zM77 8h9v3h-9zM10 38h7v3h-7zm62 3h10v3H72z"/><path opacity=".7" d="M22 27h4v10h-4zm30 10h4v16h-4zm30-13h4v11h-4z"/></g></g>
-    <g class="pixel-pattern pattern-erasure"><g id="art-erasure" fill="var(--attack-ink)"><path d="M47 0h10v10h-5v9h10v10H51v8h7v9H47v9h6v9H41V51h6v-9h-8V31h10v-8h-8V12h6zM34 24h7v5h-7zm-7 5h7v5h-7zm-9 5h9v4h-9zm44 8h10v5H62zm10 5h10v4H72z"/><path fill="#fff" d="M50 4h4v8h-5v9h8v5H47v11h5v7H43v7h-3V41h7v-9h-3v-8h5V14h1z"/></g></g>
-    <g class="pixel-pattern pattern-red-claw"><g id="art-red-claw" fill="var(--attack-ink)"><defs><path id="pixelClaw" d="M4 4h14v4h14v4h12v5h11v5h10v6h8v6h7v8h5v8h5v7H80v-7h-5v-7h-8v-6h-9v-6H47v-6H36v-5H24v-4H12V12H4z"/></defs><use href="#pixelClaw" transform="translate(10 -5) scale(.83)"/><use href="#pixelClaw" transform="translate(0 8) scale(.87)"/><use href="#pixelClaw" transform="translate(-5 21) scale(.75)"/><path fill="#ffe5bc" d="M16 12h19v4H16zm19 4h13v4H35zm13 4h10v4H48z"/></g></g>
-    <g class="pixel-pattern pattern-ink-fangs"><g id="art-ink-fangs" fill="var(--attack-ink)"><defs><path id="pixelFang" d="M0 0h15v5h-3v7H9v7H6v7H3v-8H0z"/></defs><path opacity=".6" d="M9 5h86v8H9zm0 46h86v8H9z"/><use href="#pixelFang" x="14" y="6"/><use href="#pixelFang" x="38" y="6"/><use href="#pixelFang" x="62" y="6"/><use href="#pixelFang" transform="translate(92 58) rotate(180)"/><use href="#pixelFang" transform="translate(68 58) rotate(180)"/><use href="#pixelFang" transform="translate(44 58) rotate(180)"/><path fill="#ffebaf" d="M15 9h6v10h-6zm24 0h6v10h-6zm24 0h6v10h-6zm16 36h6v10h-6zM55 45h6v10h-6zM31 45h6v10h-6z"/></g></g>
-    <g class="pixel-pattern pattern-last-wave"><g id="art-last-wave" fill="var(--attack-ink)"><path fill-rule="evenodd" d="M32 5h40v5h13v7h10v29H85v7H72v5H32v-5H19v-7H9V17h10v-7h13zm5 8v5H24v6h-7v15h7v6h13v5h30v-5h13v-6h7V24h-7v-6H67v-5z"/><path fill="#e7ffff" d="M37 23h30v4h8v10h-8v4H37v-4h-8V27h8zm4 5v4h-6v2h6v3h22v-3h6v-2h-6v-4z" fill-rule="evenodd"/></g></g>
-    <g class="pixel-pattern pattern-line-beam"><g id="art-line-beam" fill="var(--attack-ink)"><path d="M1 26h11v-3h16v-4h48v4h16v3h11v12H92v3H76v4H28v-4H12v-3H1z"/><path fill="#f1ffff" d="M13 30h15v-3h48v3h15v4H76v3H28v-3H13z"/><path opacity=".7" d="M5 16h17v3H5zm26-6h20v3H31zm43 2h20v3H74zM7 45h17v3H7zm22 7h22v3H29zm47-3h18v3H76z"/></g></g>
-   </svg>
-   <div id="sceneFx" class="scene-fx" aria-hidden="true"></div>
-   <svg class="combat-art" viewBox="0 0 520 320" aria-hidden="true">
-    <defs>
-     <linearGradient id="cutGlow" x1="0" y1="1" x2="1" y2="0">
-      <stop stop-color="#7d4eff" stop-opacity=".08"/><stop offset=".56" stop-color="#b984ff"/><stop offset="1" stop-color="#e9ffff"/>
-     </linearGradient>
-     <linearGradient id="guardGlass" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#b9fff2" stop-opacity=".89"/><stop offset=".48" stop-color="#31daba" stop-opacity=".47"/><stop offset="1" stop-color="#426dff" stop-opacity=".33"/>
-     </linearGradient>
-     <path id="shieldShape" d="M260 85 314 107v39c0 37-21 62-54 79-33-17-54-42-54-79v-39Z"/>
-    </defs>
-    <use href="#shieldShape" class="shield-ripple" fill="none" stroke="#80fce9" stroke-width="3"/>
-    <g class="shield-fx" stroke-linejoin="round">
-     <use href="#shieldShape" fill="url(#guardGlass)" stroke="#75ffe4" stroke-width="5"/>
-     <path d="M260 96 303 114v32c0 29-15 51-43 68-28-17-43-39-43-68v-32Z" fill="none" stroke="#effff9" stroke-width="1.7"/>
-     <path d="m200 127-16-8m17 55-17 7m136-54 16-8m-17 55 17 7" fill="none" stroke="#a5ffed" stroke-width="3" stroke-linecap="round"/>
-    </g>
-    <g class="slash-fx">
-     <path d="M70 240Q213 191 448 70 336 170 231 211 153 242 70 240Z" fill="url(#cutGlow)"/>
-     <path d="M105 233Q248 188 448 70 323 165 245 199 175 228 105 233Z" fill="#f3faff"/>
-     <path d="M123 251Q289 224 414 112" fill="none" stroke="#d7a1ff" stroke-width="2.5" stroke-linecap="round"/>
-     <path d="m331 108 23-16m-63 98 12-13m48 3 20-12m-160 63 20-5" fill="none" stroke="#fcf5ff" stroke-width="3" stroke-linecap="round"/>
-    </g>
-   </svg>
-   <div class="stage-shock" aria-hidden="true"></div>
-   <svg class="defeat-art" viewBox="0 0 104 64" shape-rendering="crispEdges" aria-hidden="true">
-    <g class="defeat-paper" fill="#d5b2ff">
-     <path d="M22 19h10v7H22zm14-8h8v5h-8zm22 5h8v10h-8zm17 6h10v6H75zM18 39h8v5h-8zm49 2h10v6H67zM35 34h8v11h-8zm18 11h5v8h-5z"/>
-     <path fill="#fff5ff" d="M24 20h6v2h-6zm14-8h4v2h-4zm22 6h4v3h-4zm17 5h6v2h-6zM37 36h4v3h-4z"/>
-    </g>
-    <g class="defeat-ember" fill="#ff7057">
-     <path d="M45 12h14v10h9v8h12v8H66v10h-9v9H45v-9h-9V38H23v-8h13v-8h9zM13 19h7v7h-7zm68-7h7v7h-7zm4 29h8v8h-8zm-62 9h6v6h-6z"/>
-     <path fill="#ffdda1" d="M48 21h8v7h8v8h-8v8h-8v-8h-8v-8h8z"/>
-    </g>
-    <g class="defeat-mask" fill="#9dfff3">
-     <path class="mask-left" d="M36 14h13v6h-4v8h-5v8h4v13h-9v-7h-7V22h8zM23 15h5v5h-5zm-3 25h6v6h-6zm12 10h5v5h-5z"/>
-     <path class="mask-right" d="M55 14h13v8h8v20h-7v7h-9V36h4v-8h-5v-8h-4zM76 15h5v5h-5zm2 25h6v6h-6zm-11 10h5v5h-5z"/>
-    </g>
-   </svg>
-   <div class="victory-mark" aria-hidden="true">BOSS DOWN</div>
-   <div class="boss-hp">
-    <div class="line"><span>보스 체력</span><span id="health">100%</span></div>
-    <div class="bar" aria-hidden="true"><span id="healthBar"></span></div>
+<main>
+<header><a href="./index.html">type<span>.ai</span></a><a href="./index.html">타자 연습으로</a></header>
+<section class="hud" aria-label="전투 기록">
+ <div><small>라운드</small><strong id="round">1 / 3</strong></div>
+ <div><small>내 체력</small><strong id="health">—</strong></div>
+ <div><small>요격</small><strong id="score">0</strong></div>
+ <div class="boss-meter"><small>보스 체력</small><strong id="enemy">—</strong><progress id="meter" value="1" max="1" aria-label="보스 체력"></progress></div>
+</section>
+<section class="stage" id="stage" aria-label="단어 블록 전장">
+ <div class="lanes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <div class="boss"><img id="bossImage" src="./images/boss-archivist.webp" alt=""><strong id="bossName">공백의 사서</strong></div>
+ <div class="floor" aria-hidden="true"></div><div class="ship" aria-hidden="true"></div>
+ <div class="objects" id="objects"></div>
+ <div class="overlay" id="overlay">
+  <div class="card">
+   <h1 id="title" tabindex="-1">타자 요격전</h1>
+   <p id="description">떨어지는 블록의 단어를 입력해 요격하세요. 한글 입력이 조합 중이면 Enter로 확정하세요. 블록이 방어선에 닿으면 체력을 잃어요.</p>
+   <div class="actions" id="select">
+    <button data-level="easy">쉬움</button><button data-level="hard">어려움</button><button data-level="creator">제작자 난이도</button>
+   </div>
+   <div class="actions" id="result" hidden>
+    <button id="continue">다음 라운드</button><button id="menu">난이도 선택</button>
    </div>
   </div>
-  <div class="console">
-   <div class="stats"><span>내 체력 <strong id="player">3 / 3</strong></span><span>남은 시간 <strong id="clock">—</strong></span></div>
-   <div class="brief" id="brief">
-    <h2>타자로 보스를 쓰러뜨려라</h2>
-    <p>세 라운드의 보스를 차례로 쓰러뜨리세요. 문장을 정확히 치고, 공격 예고가 뜨면 방어 문장을 먼저 입력하세요.</p>
-    <div class="actions">
-     <button class="primary" data-difficulty="normal">쉬움 · 63초 · 체력 3</button>
-     <button data-difficulty="hard">어려움 · 60초 · 체력 2</button>
-     <button data-difficulty="expert">제작자 난이도 · 50초 · 체력 1</button>
-    </div>
-   </div>
-   <div class="combat" id="combat" hidden>
-    <p class="message" id="message" role="status"></p>
-    <div class="guard-track" aria-hidden="true"><span id="guardBar"></span></div>
-    <div class="prompt"><div id="guide"></div></div>
-    <textarea id="entry" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="전투 문장 입력" aria-describedby="guide"></textarea>
-   </div>
-   <div class="result" id="result" hidden>
-    <h2 id="resultTitle" tabindex="-1"></h2>
-    <p id="resultLine"></p>
-    <div class="actions"><button class="primary" id="nextRound" hidden>다음 라운드</button><button class="primary" id="retry">다시 도전</button><button id="choose">난이도 선택</button></div>
-   </div>
-  </div>
- </section>
+ </div>
+</section>
+<div class="console">
+ <div class="input-row"><input id="entry" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="요격할 단어 입력" placeholder="떨어지는 단어 입력" disabled></div>
+ <p id="feedback" aria-live="polite">난이도를 선택해 시작하세요.</p>
+</div>
 </main>
 <script>
+const bosses=[
+ {name:'공백의 사서',image:'boss-archivist.webp',words:'서랍 책갈피 활자 도서관 서가 편지 사서 종이 색연필 책상 봉투 원고 목차 여백 초안 표지 쪽지 노트 필사 초본 만년필 기록장'.split(' ')},
+ {name:'붉은 교정자',image:'boss-proofreader.webp',words:'불씨 번개 그림자 폭풍 석양 파편 잉크 바람 붉은빛 줄무늬 교정 도장 불꽃 흔적 발자국 기류 구름 등불 흔들림 잔불 색조 궤적'.split(' ')},
+ {name:'마지막 행',image:'boss-last-line.webp',words:'은하 혜성 달빛 별무리 궤도 파동 성운 가면 새벽 유성 별빛 지평선 무중력 망원경 조각 달무리 여명 시간 역광 행성 밤하늘 물결'.split(' ')}
+];
 const levels={
- normal:{duration:63,cadence:14,guardTime:8,maxHealth:3,phraseCount:3},
- hard:{duration:60,cadence:12,guardTime:6,maxHealth:2,phraseCount:5},
- expert:{duration:50,cadence:10,guardTime:5,maxHealth:1,phraseCount:5}
+ easy:{label:'쉬움',health:3,targets:7,interval:2200,fall:7500},
+ hard:{label:'어려움',health:2,targets:10,interval:1570,fall:5600},
+ creator:{label:'제작자 난이도',health:1,targets:13,interval:1040,fall:4150}
 };
-const attackPhrases=[
- '어둠 속에서 비상등이 켜진다',
- '닫힌 문 너머로 활자가 쏟아진다',
- '푸른 불빛이 복도를 가로지른다',
- '가면 사이로 찬바람이 새어 나온다',
- '종이 한 장이 허공에서 멈춘다',
- '붉은 잉크가 바닥에 번진다',
- '창문 너머로 자정의 종이 울린다',
- '마지막 활자가 제자리를 찾는다',
- '오래된 인쇄기가 천천히 돌아간다',
- '바람이 책장을 한꺼번에 넘긴다',
- '검은 그림자가 계단을 타고 오른다',
- '멈췄던 시계가 다시 움직인다',
- '책상 밑에서 작은 불꽃이 튄다',
- '금이 간 가면이 조용히 흔들린다',
- '차가운 손잡이가 손끝에서 돌아간다'
-];
-const phraseDecks=new Map();
-const lastRoundPhrases=new Map();
-const creatorPhrases=[
- '새벽 첫차가 터널을 빠져나오자 강변의 안개가 걷혔다',
- '파도가 밀려올 때마다 등대의 하얀 벽이 희미하게 빛났다',
- '빗방울에 젖은 운동장을 가로질러 친구가 손을 흔들었다',
- '마지막 손님이 떠난 빵집에는 따뜻한 버터 향이 남았다',
- '유리 온실 안에서 작은 새싹들이 햇빛 쪽으로 몸을 돌렸다',
- '별빛이 약해지자 천문대는 망원경의 방향을 다시 맞췄다',
- '버스가 언덕에 오르자 창문 아래로 붉은 지붕이 펼쳐졌다',
- '바람이 멎자 나뭇잎 사이에서 작은 새의 울음이 들렸다',
- '수영장 문이 열리자 물결에 반사된 햇빛이 천장에 번졌다',
- '공연 직전 무대 뒤에서 베이스 줄을 한 번 더 조율했다',
- '자전거를 세워 둔 벤치 옆으로 단풍잎이 겹겹이 쌓였다',
- '소나기가 그친 골목에는 간판 불빛과 젖은 우산이 보였다',
- '부두에 닿은 배의 갑판 위로 갈매기 한 마리가 날아왔다',
- '연구실 창가에 놓인 로봇이 천천히 손가락을 구부렸다',
- '서점의 문을 닫기 전에 창가의 책 한 권을 제자리에 뒀다',
- '축제가 끝난 마당에서 학생들은 남은 전구를 하나씩 껐다',
- '눈 덮인 정류장에 서 있던 아이가 손바닥에 입김을 불었다',
- '조용하던 동굴 안에서 물방울이 돌바닥을 두드리기 시작했다',
- '나무 다리를 건너자 풀잎 사이로 반딧불이가 떠올랐다',
- '오래된 카메라의 필름을 감자 작은 톱니 소리가 들렸다',
- '달걀을 깨뜨린 그릇에 밀가루를 넣고 반죽을 고루 섞었다',
- '아침 시장을 천천히 걸으며 갓 볶은 커피 냄새를 맡았다',
- '강물이 불어나자 다리 아래의 잔잔한 소용돌이가 커졌다',
- '문을 열고 들어온 고양이는 젖은 앞발을 천천히 털었다',
- '구름 뒤로 해가 숨자 산책로에 길게 드리웠던 그림자가 사라졌다',
- '지붕에 부딪히던 빗소리가 잦아들자 창문을 조금 열었다',
- '유리병에 모아 둔 조개껍데기가 창가에서 하얗게 빛났다',
- '눈 쌓인 계단을 내려와 골목 끝의 작은 식당에 들어갔다',
- '가방에서 지도와 손전등을 꺼내 갈림길의 표지판을 비췄다',
- '석양이 사라진 자리에는 산등성이를 따라 이어진 불빛만 남았다'
-];
-function nextPhrases(selected){
- const count=levels[selected].phraseCount;
- let phraseDeck=phraseDecks.get(selected)??[];
- if(phraseDeck.length<count){
-  const remaining=phraseDeck;
-  const pool=selected==='expert'?creatorPhrases:attackPhrases;
-  const shuffled=pool.filter(phrase=>!remaining.includes(phrase));
-  for(let i=shuffled.length-1;i>0;i--){
-   const j=Math.floor(Math.random()*(i+1));
-   [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
-  }
-  const previous=lastRoundPhrases.get(selected)??[];
-  phraseDeck=remaining.concat(shuffled.filter(phrase=>!previous.includes(phrase)),
-   shuffled.filter(phrase=>previous.includes(phrase)));
-  phraseDecks.set(selected,phraseDeck);
+function shuffled(items,random=Math.random){
+ const copy=[...items];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
  }
- const roundPhrases=phraseDeck.splice(0,count);
- lastRoundPhrases.set(selected,roundPhrases);
- return roundPhrases;
+ return copy;
 }
-const attacks=[
- {name:'낙장 폭우',prompts:['종이를 걷어 내','머리 위를 가려','쏟아지는 종이를 피해','종잇장을 털어 내'],effect:'paper-storm'},
- {name:'공백 균열',prompts:['틈을 단단히 막아','벌어진 틈을 닫아','갈라진 바닥을 피해','바닥의 금을 메워'],effect:'erasure'},
- {name:'교정 발톱',prompts:['뒤로 한 발 물러서','옆으로 몸을 피하자','발톱을 재빨리 피해','몸을 낮춰 지나가'],effect:'red-claw'},
- {name:'붉은 먹니',prompts:['방패를 들어 올려','턱이 닫히기 전에 피해','양팔로 방패를 잡아','아래쪽 틈으로 빠져'],effect:'ink-fangs'},
- {name:'종결 파동',prompts:['한 발도 물러서지 마','두 발로 버텨 내','파도가 지나갈 때까지 버텨','자세를 낮추고 버텨'],effect:'last-wave'},
- {name:'활자 광선',prompts:['빛을 가려 줘','빛줄기 옆으로 비켜','눈앞의 빛을 막아','번쩍이는 선을 피해'],effect:'line-beam'}
-];
-const guardDecks=new Map();
-const lastGuardPrompts=new Map();
-function drawGuardPrompt({effect,prompts}){
- let deck=guardDecks.get(effect);
- if(!deck?.length){
-  deck=[...prompts];
-  guardDecks.set(effect,deck);
+function newRound(level,index){
+ return {level,index,health:level.health,hits:0,elapsed:0,spawnAt:300,lastLane:-1,blocks:[],deck:[],phase:'playing'};
+}
+function advance(game,dt,random=Math.random){
+ if(game.phase!=='playing')return {missed:[]};
+ game.elapsed+=dt;
+ const missed=game.blocks.filter(block=>block.ends<=game.elapsed);
+ if(missed.length){
+  game.blocks=game.blocks.filter(block=>block.ends>game.elapsed);
+  game.health=Math.max(0,game.health-missed.length);
+  if(!game.health){game.phase='lost';return {missed}}
  }
- const previous=lastGuardPrompts.get(effect);
- const choices=deck.length>1?deck.filter(prompt=>prompt!==previous):deck;
- const prompt=choices[Math.floor(Math.random()*choices.length)];
- deck.splice(deck.indexOf(prompt),1);
- lastGuardPrompts.set(effect,prompt);
- return prompt;
-}
-const get=id=>document.getElementById(id);
-const arena=get('arena'),entry=get('entry'),guide=get('guide'),message=get('message');
-const units=text=>Array.from(text.normalize('NFC'));
-let state='idle',difficulty='normal',level=levels.normal,phrases=attackPhrases.slice(0,3);
-let health=levels.normal.maxHealth,phraseIndex=0,blocked=0,attackIndex=0;
-let expires=0,nextAttack=0,guardEnds=0,frame=0,effectTimer=0;
-const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
-const rounds=[
- {name:'공백의 사서',sprite:'boss-archivist.webp',attacks:[0,1],cadenceOffset:0},
- {name:'붉은 교정자',sprite:'boss-proofreader.webp',attacks:[2,3],cadenceOffset:1},
- {name:'마지막 행',sprite:'boss-last-line.webp',attacks:[4,5],cadenceOffset:2}
-];
-const bossSprites=rounds.map(({sprite})=>{
- const image=new Image();
- image.src='./images/'+sprite;
- return image;
-});
-let roundIndex=0;
-function displayRound(index){
- roundIndex=index;
- arena.dataset.round=index+1;
- get('roundLabel').textContent=(index+1)+' / '+rounds.length+' 라운드';
- get('bossTitle').textContent=rounds[index].name;
- const sprite=get('bossSprite');
- sprite.alt=rounds[index].name;
- sprite.src=bossSprites[index].src;
-}
-let savedInput='',savedSelection=[0,0],composing=false,attack=null,remaining=0;
-let guardSpace=false,guardSpaceHeld=false;
-
-function showPanel(panel){
- for(const id of ['brief','combat','result'])get(id).hidden=id!==panel;
-}
-function setState(next){
- state=next;
- arena.dataset.state=next;
-}
-function showMessage(text,warning=false){
- if(message.textContent!==text)message.textContent=text;
- message.classList.toggle('warning',warning);
-}
-function showEffect(effect){
- window.clearTimeout(effectTimer);
- if(arena.dataset.effect===effect){
-  delete arena.dataset.effect;
-  void arena.offsetWidth;
- }
- arena.dataset.effect=effect;
- const duration={hit:550,block:650,hurt:760}[effect];
- effectTimer=window.setTimeout(()=>delete arena.dataset.effect,duration);
-}
-const particleStyles={
- block:{count:25,colors:['#75ffdb','#b9ffff','#ffffff'],range:120},
- hurt:{count:22,colors:['#ff776a','#ff9c79','#ffe0b3'],range:130},
- hit:{count:20,colors:['#c1ffff','#dbb6ff','#ffffff'],range:100},
- phase:{count:30,colors:['#ffad75','#fc776e','#ffe2a6'],range:154},
- victory:{count:74,colors:['#ffefb9','#f4aeff','#89ffe9','#ffd16d','#ffffff'],range:300}
-};
-function emitParticles(effect){
- if(reduceMotion.matches)return;
- const layer=get('sceneFx');
- const {count,colors,range}=particleStyles[effect]??{count:29,colors:[getComputedStyle(arena).getPropertyValue('--attack-ink').trim(),'#fff1db'],range:155};
- const rect=layer.getBoundingClientRect();
- const spread=Math.min(range,rect.width*.39,rect.height*.48);
- const finale=effect==='victory';
- const sweep=effect==='paper-storm'||effect==='line-beam';
- const ring=effect==='last-wave'||effect==='block';
- const fragment=document.createDocumentFragment();
- const pieces=[];
- for(let i=0;i<count;i++){
-  const particle=document.createElement('i');
-  const angle=i*2.39996;
-  const distance=spread*(ring?1:.35+Math.random()*.65);
-  const size=3+Math.floor(Math.random()*(finale?8:5));
-  particle.style.width=size+'px';
-  particle.style.height=size+'px';
-  particle.style.background=colors[i%colors.length];
-  fragment.append(particle);
-  pieces.push({particle,x:Math.round(Math.cos(angle)*distance*(sweep?1.6:1)),y:Math.round(Math.sin(angle)*distance*(sweep ? .36 : 1)),delay:finale?i%3*75:0});
- }
- layer.append(fragment);
- for(const {particle,x,y,delay} of pieces){
-  const animation=particle.animate([
-   {transform:'translate(0,0) rotate(0deg)',opacity:0},
-   {opacity:1,offset:.1},
-   {transform:'translate('+x+'px,'+y+'px) rotate(90deg)',opacity:0}
-  ],{duration:(finale?780:320)+Math.random()*(finale?540:290),delay,easing:'cubic-bezier(.12,.64,.4,1)'});
-  animation.onfinish=()=>particle.remove();
- }
-}
-function showDamage(damage){
- if(reduceMotion.matches)return;
- const sprite=get('bossSprite'),impact=get('impact');
- impact.textContent='−'+damage;
- sprite.getAnimations().forEach(animation=>animation.cancel());
- impact.getAnimations().forEach(animation=>animation.cancel());
- sprite.animate([
-  {transform:'translateX(0)',filter:'brightness(1)'},
-  {transform:'translateX(-4px)',filter:'brightness(1.45)'},
-  {transform:'translateX(0)',filter:'brightness(1)'}
- ],{duration:155,easing:'steps(4,end)'});
- impact.animate([
-  {opacity:0,transform:'translateY(4px)'},
-  {opacity:1,transform:'translateY(-3px)',offset:.18},
-  {opacity:0,transform:'translateY(-28px)'}
- ],{duration:390,easing:'steps(7,end)'});
-}
-function target(){
- return state==='guard'?attack.prompt:phrases[phraseIndex];
-}
-function paintGuide(){
- const typed=units(entry.value),expected=units(target());
- const fragment=document.createDocumentFragment();
- let prefix=0;
- while(prefix<typed.length&&typed[prefix]===expected[prefix])prefix++;
- expected.forEach((char,index)=>{
-  const span=document.createElement('span');
-  span.textContent=char;
-  if(index<typed.length)span.className=typed[index]===char?'hit':'wrong';
-  fragment.append(span);
- });
- guide.replaceChildren(fragment);
- return prefix===expected.length&&typed.length===expected.length;
-}
-function bossHealthPercent(){
- return Math.round(100*(phrases.length-phraseIndex)/phrases.length);
-}
-function renderHealth(){
- const percent=bossHealthPercent();
- get('health').textContent=percent+'%';
- get('healthBar').style.width=percent+'%';
- get('player').textContent=health+' / '+level.maxHealth;
- const phase=percent<=35?'final':'normal';
- if(phase==='final'&&arena.dataset.phase!=='final'&&percent>0&&state==='fight'){
-  nextAttack=Math.min(nextAttack,performance.now()+(level.cadence-2)*1000);
-  emitParticles('phase');
- }
- arena.dataset.phase=phase;
-}
-function finish(won,reason){
- setState(won?'won':'lost');
- cancelAnimationFrame(frame);
- if(won)emitParticles('victory');
- showPanel('result');
- const canAdvance=won&&roundIndex<rounds.length-1;
- get('nextRound').hidden=!canAdvance;
- get('retry').hidden=canAdvance;
- get('resultTitle').textContent=won?(canAdvance?(roundIndex+1)+'라운드 클리어!':'3라운드 전부 클리어!'):reason;
- const spent=Math.min(level.duration,Math.max(0,Math.ceil((performance.now()-expires+level.duration*1000)/1000)));
- get('resultLine').textContent='소요 시간 '+spent+'초 · 공격 방어 '+blocked+'회 · 완성한 문장 '+phraseIndex+' / '+phrases.length;
- get('resultTitle').focus();
-}
-function resolveGuard(success,now){
- const wasComposing=composing;
- if(wasComposing){
-  setState('recover');
-  entry.blur();
-  composing=false;
- }
- if(success){
-  blocked++;
-  showMessage('공격을 막았어요! 이어서 입력하세요.');
-  showEffect('block');
-  emitParticles('block');
- }else{
-  health--;
-  renderHealth();
-  showEffect('hurt');
-  emitParticles(attack.effect);
-  emitParticles('hurt');
-  if(!health){finish(false,'체력 소진');return}
-  showMessage('피격! 이어서 입력하세요.');
- }
- setState('fight');
- entry.value=savedInput;
- entry.setSelectionRange(...savedSelection);
- guardSpace=success;
- attack=null;
- const cadence=level.cadence-(arena.dataset.phase==='final'?2:0);
- nextAttack=now+cadence*1000;
- paintGuide();
- if(wasComposing)entry.focus();
-}
-function beginGuard(now){
- const order=rounds[roundIndex].attacks;
- const pattern=attacks[order[attackIndex++%order.length]];
- attack={...pattern,prompt:drawGuardPrompt(pattern)};
- arena.dataset.attack=attack.effect;
- savedInput=entry.value;
- savedSelection=[entry.selectionStart,entry.selectionEnd,entry.selectionDirection];
- guardSpace=guardSpaceHeld=false;
- entry.value='';
- guardEnds=now+level.guardTime*1000;
- arena.style.setProperty('--guard-charge','0');
- get('guardBar').style.transform='scaleX(1)';
- setState('guard');
- emitParticles(attack.effect);
- showMessage(attack.name+' 예고! '+level.guardTime+'초 안에 방어 문장을 입력하세요.',true);
- paintGuide();
-}
-function tick(now){
- if(state!=='fight'&&state!=='guard')return;
- remaining=Math.max(0,Math.ceil((expires-now)/1000));
- if(get('clock').textContent!==remaining+'초')get('clock').textContent=remaining+'초';
- if(now>=expires){finish(false,'시간 종료');return}
- if(state==='fight'&&now>=nextAttack&&!composing)beginGuard(now);
- else if(state==='guard'&&now>=guardEnds){
-  resolveGuard(false,now);
- }else if(state==='guard'){
-  const fraction=(guardEnds-now)/(level.guardTime*1000);
-  arena.style.setProperty('--guard-charge',1-fraction);
-  get('guardBar').style.transform='scaleX('+fraction+')';
-  showMessage(attack.name+' 예고! '+Math.ceil((guardEnds-now)/1000)+'초 안에 방어 문장을 입력하세요.',true);
- }
- if(state==='fight'||state==='guard')frame=requestAnimationFrame(tick);
-}
-function start(selected,index=0){
- cancelAnimationFrame(frame);
- window.clearTimeout(effectTimer);
- delete arena.dataset.effect;
- difficulty=selected;
- displayRound(index);
- level={...levels[selected],cadence:levels[selected].cadence-rounds[index].cadenceOffset};
- phrases=nextPhrases(selected);
- get('sceneFx').replaceChildren();
- health=level.maxHealth;
- phraseIndex=blocked=attackIndex=0;
- composing=false;
- guardSpace=guardSpaceHeld=false;
- attack=null;
- entry.value='';
- const now=performance.now();
- expires=now+level.duration*1000;
- nextAttack=now+level.cadence*1000;
- setState('fight');
- showPanel('combat');
- showMessage('문장을 입력해 보스 체력을 줄이세요.');
- renderHealth();
- paintGuide();
- entry.focus();
- tick(now);
-}
-function handleInput(){
- if(state!=='fight'&&state!=='guard')return;
- if(state==='fight'&&entry.value!==savedInput)guardSpace=false;
- const result=paintGuide();
- if(composing)return;
- const now=performance.now();
- if(now>=expires){remaining=0;get('clock').textContent='0초';finish(false,'시간 종료');return}
- if(state==='guard'){
-  if(now>=guardEnds)resolveGuard(false,now);
-  else if(result)resolveGuard(true,now);
-  return;
- }
- if(!result)return;
- const previousHealth=bossHealthPercent();
- phraseIndex++;
- renderHealth();
- showDamage(previousHealth-bossHealthPercent());
- showEffect('hit');
- if(phraseIndex<phrases.length)emitParticles('hit');
- if(phraseIndex===phrases.length){finish(true);return}
- entry.value='';
- if(attackIndex<rounds[roundIndex].attacks.length){beginGuard(now);return}
- showMessage('명중! 다음 문장을 입력하세요.');
- paintGuide();
-}
-document.querySelectorAll('[data-difficulty]').forEach(button=>button.addEventListener('click',()=>start(button.dataset.difficulty)));
-get('retry').addEventListener('click',()=>start(difficulty,state==='won'?0:roundIndex));
-get('nextRound').addEventListener('click',()=>start(difficulty,roundIndex+1));
-get('choose').addEventListener('click',()=>{
- setState('idle');
- displayRound(0);
- window.clearTimeout(effectTimer);
- delete arena.dataset.effect;
- get('sceneFx').replaceChildren();
- showPanel('brief');
- get('clock').textContent='—';
- level=levels.normal;
- health=level.maxHealth;
- phraseIndex=0;
- renderHealth();
- document.querySelector('[data-difficulty]').focus();
-});
-entry.addEventListener('compositionstart',()=>{composing=true});
-entry.addEventListener('compositionend',()=>{composing=false;handleInput()});
-entry.addEventListener('input',handleInput);
-entry.addEventListener('paste',event=>event.preventDefault());
-entry.addEventListener('beforeinput',event=>{
- if(state==='fight'&&guardSpace&&!composing&&!event.isComposing&&event.data===' '&&event.cancelable){
-  guardSpace=false;
-  event.preventDefault();
- }
-});
-entry.addEventListener('keydown',event=>{
- if(event.key===' '&&!composing&&!event.isComposing){
-  if(state==='fight'&&(guardSpace||(event.repeat&&guardSpaceHeld))){
-   guardSpace=false;
-   guardSpaceHeld=true;
-   event.preventDefault();
-  }else if(state==='guard'&&paintGuide()){
-   event.preventDefault();
-   handleInput();
-   guardSpace=false;
-   guardSpaceHeld=true;
+ if(game.elapsed>=game.spawnAt&&game.blocks.length<5){
+  const words=bosses[game.index].words;
+  if(!game.deck.length)game.deck=shuffled(words,random);
+  const pick=game.deck.findIndex(word=>!game.blocks.some(block=>block.word===word));
+  const occupied=new Set(game.blocks.filter(block=>game.elapsed-block.starts<1100).map(block=>block.lane));
+  let lanes=[0,1,2,3].filter(lane=>!occupied.has(lane)&&lane!==game.lastLane);
+  if(!lanes.length)lanes=[0,1,2,3].filter(lane=>!occupied.has(lane));
+  if(pick>=0&&lanes.length){
+   const lane=lanes[Math.floor(random()*lanes.length)];
+   const starts=game.elapsed;
+   game.blocks.push({word:game.deck.splice(pick,1)[0],lane,starts,ends:starts+game.level.fall-game.index*450});
+   game.lastLane=lane;
+   game.spawnAt=starts+game.level.interval-game.index*110;
   }
  }
- if(event.key==='Enter'&&!composing&&!event.isComposing)event.preventDefault();
+ return {missed};
+}
+function intercept(game,text){
+ if(game.phase!=='playing')return null;
+ const index=game.blocks.findIndex(block=>block.word===text.normalize('NFC').trim());
+ if(index<0)return null;
+ const [block]=game.blocks.splice(index,1);
+ if(++game.hits===game.level.targets)game.phase='won';
+ return block;
+}
+// Browser view
+const el=id=>document.getElementById(id);
+const stage=el('stage'),objects=el('objects'),entry=el('entry');
+const nodes=new Map();
+let game=null,selected='easy',frame=0,lastTime=0,composing=false,queuedFrame=0,missTimer=0;
+function refreshHud(){
+ el('round').textContent=(game.index+1)+' / '+bosses.length;
+ el('health').textContent=game.health+' / '+game.level.health;
+ el('score').textContent=game.hits;
+ el('enemy').textContent=Math.ceil(100*(game.level.targets-game.hits)/game.level.targets)+'%';
+ el('meter').max=game.level.targets;
+ el('meter').value=game.level.targets-game.hits;
+}
+function start(index){
+ cancelAnimationFrame(frame);
+ cancelAnimationFrame(queuedFrame);
+ clearTimeout(missTimer);
+ stage.classList.remove('miss');
+ nodes.clear();objects.replaceChildren();
+ game=newRound(levels[selected],index);
+ const boss=bosses[index];
+ stage.dataset.round=index+1;
+ el('bossImage').src='./images/'+boss.image;
+ el('bossName').textContent=boss.name;
+ el('overlay').hidden=true;
+ el('feedback').textContent=game.level.label+' · 보스 체력을 모두 깎으면 다음 라운드로 넘어가요.';
+ composing=false;entry.disabled=false;entry.value='';entry.focus();
+ refreshHud();lastTime=performance.now();frame=requestAnimationFrame(tick);
+}
+function position(block,node){
+ const progress=Math.max(0,Math.min(1,(game.elapsed-block.starts)/(block.ends-block.starts)));
+ const top=stage.clientHeight>370?108:95;
+ node.style.left=(12.5+block.lane*25)+'%';
+ node.style.top=(top+progress*Math.max(0,stage.clientHeight-33-node.offsetHeight-top))+'px';
+ node.classList.toggle('danger',progress>.76);
+}
+function draw(){
+ const typed=entry.value.normalize('NFC').trim();
+ for(const [block,node] of nodes){
+  if(!game.blocks.includes(block)){node.remove();nodes.delete(block)}
+ }
+ for(const block of game.blocks){
+  let node=nodes.get(block);
+  if(!node){node=document.createElement('div');node.className='block';nodes.set(block,node);objects.append(node)}
+  const matched=typed&&block.word.startsWith(typed)?typed.length:0;
+  if(node.dataset.matched!==String(matched)){
+   const prefix=document.createElement('b');
+   prefix.textContent=block.word.slice(0,matched);
+   node.replaceChildren(prefix,block.word.slice(matched));
+   node.dataset.matched=matched;
+   node.classList.toggle('match',Boolean(matched));
+  }
+  position(block,node);
+ }
+}
+function fire(block){
+ const node=nodes.get(block);
+ if(!node||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const owner=game;
+ const x=node.offsetLeft,y=node.offsetTop+node.offsetHeight/2;
+ const sx=stage.clientWidth/2,sy=stage.clientHeight-20;
+ const shot=document.createElement('i');shot.className='fx bolt';objects.append(shot);
+ shot.style.left=sx+'px';shot.style.top=sy+'px';
+ const angle=Math.atan2(x-sx,sy-y)*180/Math.PI;
+ shot.animate([{transform:'rotate('+angle+'deg)'},{transform:'translate('+(x-sx)+'px,'+(y-sy)+'px) rotate('+angle+'deg)'}],{duration:170,easing:'ease-in',fill:'forwards'}).finished.then(()=>{
+  shot.remove();if(!objects.isConnected||game!==owner)return;
+  for(let i=0;i<8;i++){
+   const spark=document.createElement('i');spark.className='fx spark';spark.style.left=x+'px';spark.style.top=y+'px';objects.append(spark);
+   const a=i*Math.PI/4;
+   spark.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.round(Math.cos(a)*28)+'px,'+Math.round(Math.sin(a)*28)+'px)',opacity:0}],{duration:250,easing:'steps(6,end)'}).finished.then(()=>spark.remove(),()=>spark.remove());
+  }
+ },()=>shot.remove());
+}
+function finish(){
+ cancelAnimationFrame(frame);
+ entry.disabled=true;
+ const won=game.phase==='won',final=game.index===bosses.length-1;
+ el('title').textContent=won?(final?'모든 보스 요격 완료':bosses[game.index].name+' 격파'):'방어선 돌파';
+ el('description').textContent=won&&final?'세 라운드를 모두 클리어했어요.':'이번 라운드 요격 '+game.hits+'개 · '+game.level.label;
+ el('continue').textContent=won?'다음 라운드':'다시 도전';
+ el('continue').hidden=won&&final;
+ el('select').hidden=true;el('result').hidden=false;el('overlay').hidden=false;el('title').focus();
+}
+function tick(time){
+ if(!game||game.phase!=='playing')return;
+ const dt=document.hidden?0:Math.min(70,time-lastTime);
+ lastTime=time;
+ const {missed}=advance(game,dt);
+ if(missed.length){
+  refreshHud();el('feedback').textContent='방어선을 통과한 블록 때문에 체력을 잃었어요.';
+  stage.classList.add('miss');clearTimeout(missTimer);missTimer=setTimeout(()=>stage.classList.remove('miss'),200);
+ }
+ draw();
+ if(game.phase==='lost')finish();
+ else frame=requestAnimationFrame(tick);
+}
+function submit(auto=true){
+ if(!game||game.phase!=='playing'||composing)return false;
+ const value=entry.value.normalize('NFC').trim();
+ if(auto&&game.blocks.some(block=>block.word!==value&&block.word.startsWith(value))){draw();return false}
+ const block=intercept(game,value);
+ if(!block){draw();return false}
+ fire(block);entry.value='';refreshHud();draw();
+ el('feedback').textContent=block.word+' 요격 성공';
+ if(game.phase==='won'){
+  const owner=game;
+  setTimeout(()=>{if(game===owner)finish()},290);
+ }
+ return true;
+}
+function scheduleSubmit(){
+ cancelAnimationFrame(queuedFrame);
+ queuedFrame=requestAnimationFrame(()=>submit());
+}
+entry.addEventListener('compositionstart',()=>{composing=true;cancelAnimationFrame(queuedFrame)});
+entry.addEventListener('compositionend',()=>{composing=false;scheduleSubmit()});
+entry.addEventListener('input',e=>{draw();if(!e.isComposing&&!composing)scheduleSubmit()});
+entry.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.isComposing&&!composing&&e.keyCode!==229){
+  e.preventDefault();cancelAnimationFrame(queuedFrame);
+  if(!submit(false))el('feedback').textContent='화면에 보이는 단어를 입력하세요.';
+ }
 });
-entry.addEventListener('keyup',event=>{if(event.key===' ')guardSpaceHeld=false});
+document.querySelectorAll('[data-level]').forEach(button=>button.addEventListener('click',()=>{selected=button.dataset.level;start(0)}));
+el('continue').addEventListener('click',()=>start(game.index+(game.phase==='won'?1:0)));
+el('menu').addEventListener('click',()=>location.reload());
 </script>
 </body>
 </html>
