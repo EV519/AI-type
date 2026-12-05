@@ -20,16 +20,16 @@ header a{color:var(--ink);text-decoration:none;font-weight:800}header a:first-ch
 .boss-meter{width:min(36%,200px)}progress{display:block;width:100%;height:6px;margin-top:5px;accent-color:#c6a1ff}
 .stage{--boss:#be9dff;position:relative;overflow:hidden;isolation:isolate;height:clamp(315px,57vh,530px);background:radial-gradient(ellipse at top,color-mix(in srgb,var(--boss) 19%,#111627),#0e1424 68%);border-inline:1px solid var(--line)}
 .stage[data-round="2"]{--boss:#ff8298}.stage[data-round="3"]{--boss:#85e9ff}
-.lanes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);background:repeating-linear-gradient(0deg,transparent 0 29px,#b2c6ff12 30px 31px)}
+.lanes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);background:repeating-linear-gradient(0deg,transparent 0 29px,#b2c6ff12 30px 31px)}
 .lanes i{border-right:1px solid #aab6ff19}.lanes i:last-child{border:0}
 .boss{position:absolute;top:9px;width:100%;display:grid;justify-items:center;gap:3px;pointer-events:none}
-.boss img{width:92px;height:84px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 12px var(--boss));animation:float 2.8s steps(8,end) infinite}
+.boss img{width:clamp(112px,18vw,164px);height:clamp(94px,16vh,132px);object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 12px var(--boss));animation:float 2.8s steps(8,end) infinite}
 .boss strong{font-size:12px;color:var(--boss);background:#101521;padding:3px 8px;border-radius:4px}
 @keyframes float{50%{transform:translateY(5px)}}
 .floor{position:absolute;bottom:33px;width:100%;border-top:2px dashed #ff779980;pointer-events:none}
-.ship{position:absolute;bottom:8px;left:50%;width:36px;height:19px;transform:translateX(-50%);background:var(--cyan);clip-path:polygon(40% 0,60% 0,60% 27%,72% 27%,72% 56%,100% 56%,100% 100%,0 100%,0 56%,28% 56%,28% 27%,40% 27%);pointer-events:none}
+.ship{position:absolute;bottom:8px;left:50%;width:46px;height:23px;transition:left .11s ease-out;transform:translateX(-50%);background:var(--cyan);clip-path:polygon(40% 0,60% 0,60% 27%,72% 27%,72% 56%,100% 56%,100% 100%,0 100%,0 56%,28% 56%,28% 27%,40% 27%);pointer-events:none}
 .objects{position:absolute;inset:0;pointer-events:none}
-.block{position:absolute;top:0;left:0;transform:translate(-50%,0);width:min(89%,144px);max-width:calc(25% - 8px);min-height:34px;display:block;text-align:center;padding:6px 3px;background:#242344;border:2px solid var(--boss);box-shadow:inset 0 -4px #111528,0 3px #080b1466;color:#fff;font-size:clamp(13px,2.2vw,20px);font-weight:850;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;line-height:1.22}
+.block{position:absolute;top:0;left:0;transform:translate(-50%,0);width:min(89%,144px);max-width:calc(33.333% - 10px);min-height:34px;display:block;text-align:center;padding:6px 3px;background:#242344;border:2px solid var(--boss);box-shadow:inset 0 -4px #111528,0 3px #080b1466;color:#fff;font-size:clamp(13px,2.2vw,20px);font-weight:850;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;line-height:1.22}
 .block.match{background:#215054;border-color:var(--cyan)}.block.match b{color:var(--cyan)}
 .block.danger{border-color:#ff8298;background:#442237}
 .fx{position:absolute;pointer-events:none;z-index:3}
@@ -45,6 +45,16 @@ h1,h2,p{margin:0}h1,h2{font-size:clamp(22px,4vw,34px)}.card p{color:var(--muted)
 .input-row input{width:100%;min-width:0;background:#0d1221;border:1px solid #5a6289;border-radius:8px;padding:10px 12px;color:var(--ink);font:inherit;font-size:17px;outline:none}.input-row input:focus{border-color:var(--cyan)}.input-row input:disabled{opacity:.55}
 .console p{color:var(--muted);font-size:12px;margin-top:7px;min-height:16px}
 @media(prefers-reduced-motion:reduce){.boss img{animation:none}.fx{display:none}}
+.hazard{position:absolute;top:0;bottom:33px;width:calc(100% / 3);z-index:0;pointer-events:none;overflow:hidden;color:#ff748f;--spike-progress:0}
+.hazard[data-kind=spikes]{color:#ffb86c}
+.hazard[data-phase=warning]{background:repeating-linear-gradient(135deg,transparent 0 12px,#ff768b27 12px 15px);border-inline:2px dashed currentColor;border-bottom:4px solid currentColor}
+.hazard[data-phase=warning]::after{content:'위험';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);background:#211020;color:#fff3f6;padding:3px 9px;font-weight:900;font-size:12px}
+.hazard[data-kind=laser][data-phase=impact]{background:linear-gradient(90deg,#ff375620 5%,#ff3e71 39%,#fff5ff 48% 52%,#ff3e71 61%,#ff375620 95%);box-shadow:0 0 28px #ff376980}
+.hazard[data-kind=spikes]:is([data-phase=travel],[data-phase=impact])::before{content:'';position:absolute;top:calc(var(--spike-progress) * (100% - 67px));left:16%;width:68%;height:66px;background:linear-gradient(#fe895f55,#ffd38b 85%,#fff5cf);clip-path:polygon(0 0,21% 0,16% 100%,28% 67%,31% 0,57% 0,50% 100%,65% 58%,71% 0,100% 0,83% 100%,100% 66%,100% 0)}
+.objects{z-index:1}.ship{z-index:2;filter:drop-shadow(0 0 9px #8af6db)}
+.fx.shock{width:52px;height:52px;border:4px solid #caffef;border-radius:25%;box-shadow:0 0 16px #4effb9,inset 0 0 14px #4effb9}
+.fx.bolt{width:9px;height:32px;background:linear-gradient(#fff,#75ffe5 52%,#8096ff00)}
+@media(prefers-reduced-motion:reduce){.ship{transition:none}}
 </style>
 </head>
 <body>
@@ -57,14 +67,15 @@ h1,h2,p{margin:0}h1,h2{font-size:clamp(22px,4vw,34px)}.card p{color:var(--muted)
  <div class="boss-meter"><small>보스 체력</small><strong id="enemy">—</strong><progress id="meter" value="1" max="1" aria-label="보스 체력"></progress></div>
 </section>
 <section class="stage" id="stage" aria-label="단어 블록 전장">
- <div class="lanes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <div class="lanes" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div class="hazard" id="hazard" hidden aria-hidden="true"></div>
  <div class="boss"><img id="bossImage" src="./images/boss-archivist.webp" alt=""><strong id="bossName">공백의 사서</strong></div>
- <div class="floor" aria-hidden="true"></div><div class="ship" aria-hidden="true"></div>
+ <div class="floor" aria-hidden="true"></div><div class="ship" id="ship" aria-hidden="true"></div>
  <div class="objects" id="objects"></div>
  <div class="overlay" id="overlay">
   <div class="card">
    <h1 id="title" tabindex="-1">타자 요격전</h1>
-   <p id="description">떨어지는 블록의 단어나 짧은 대사를 입력해 요격하세요. 한글 입력이 조합 중이면 Enter로 확정하세요. 블록이 방어선에 닿으면 체력을 잃어요.</p>
+   <p id="description">떨어지는 블록의 단어나 짧은 대사를 입력해 요격하세요. 한글 입력이 조합 중이면 Enter로 확정하세요. ← / → 키로 보스 공격을 피하세요. 블록을 놓치면 체력을 잃어요.</p>
    <div class="actions" id="select">
     <button data-level="easy">쉬움</button><button data-level="hard">어려움</button><button data-level="creator">제작자 난이도</button>
    </div>
@@ -82,9 +93,9 @@ h1,h2,p{margin:0}h1,h2{font-size:clamp(22px,4vw,34px)}.card p{color:var(--muted)
 <script>
 const featuredWords=['야르','야르렁','티원'];
 const bosses=[
- {name:'공백의 사서',image:'boss-archivist.webp',words:["묻고 더블로 가","살아있네","어이가 없네","밥은 먹고 다니냐","계획이 다 있구나","럭키비키","완전 럭키비키","킹받네","폼 미쳤다","레전드","인정","찐이다","가보자고","오히려 좋아","야르릉","거제야호","순간이동","분위기 좋다","좋았어"]},
- {name:'붉은 교정자',image:'boss-proofreader.webp',words:["돌아오겠다","더 큰 배가 필요해","계속 헤엄쳐","집만 한 곳은 없어","왜 그렇게 심각해","티원 파이팅","페이커","점멸","한타","역전각","캐리","대박","이게 되네","놀랍다","실화냐","폼 돌아왔다","다시 간다","럭키","챌린지"]},
- {name:'마지막 행',image:'boss-last-line.webp',words:["포스가 함께하길","무한한 공간 저 너머로","이건 나는 게 아니야","휴스턴 문제가 생겼다","나는 세상의 왕이다","야르","야르렁","티원","야호","완전 인정","한 판 더","다시 가보자","굿게임","명장면","클러치","피지컬","끝까지 간다","누가 이기냐","타이밍 좋다"]}
+ {name:'공백의 사서',image:'boss-archivist.webp',words:["더블로 가","살아있네","어이가 없네","밥 먹었냐","계획 있구나","럭키비키","완전 럭키비키","킹받네","폼 미쳤다","레전드","인정","찐이다","가보자고","오히려 좋아","야르릉","거제야호","순간이동","분위기 좋다","좋았어"]},
+ {name:'붉은 교정자',image:'boss-proofreader.webp',words:["돌아오겠다","큰 배","계속 헤엄쳐","우리 집","왜 심각해","티원 파이팅","페이커","점멸","한타","역전각","캐리","대박","이게 되네","놀랍다","실화냐","폼 돌아왔다","다시 간다","럭키","챌린지"]},
+ {name:'마지막 행',image:'boss-last-line.webp',words:["포스와 함께","저 너머로","멋진 추락","문제 발생","세상의 왕","야르","야르렁","티원","야호","완전 인정","한판 더","다시 가보자","굿게임","명장면","클러치","피지컬","끝까지 간다","누가 이기냐","타이밍 좋다"]}
 ];
 const levels={
  easy:{label:'쉬움',health:3,targets:7,interval:2200,fall:7500},
@@ -100,7 +111,33 @@ function shuffled(items,random=Math.random){
  return copy;
 }
 function newRound(level,index){
- return {level,index,health:level.health,hits:0,elapsed:0,spawnAt:300,lastLane:-1,blocks:[],deck:index===0?shuffled(featuredWords).concat(shuffled(bosses[0].words)):[],phase:'playing'};
+ return {level,index,health:level.health,hits:0,elapsed:0,spawnAt:300,nextHazardAt:2300,hazard:null,pattern:index%2,playerLane:1,lastLane:-1,blocks:[],deck:index===0?shuffled(featuredWords).concat(shuffled(bosses[0].words)):[],phase:'playing'};
+}
+const laneCenter=lane=>(lane+.5)*100/3;
+function moveShip(game,direction){
+ game.playerLane=Math.max(0,Math.min(2,game.playerLane+direction));
+}
+function advanceHazard(game,random){
+ if(!game.hazard&&game.elapsed>=game.nextHazardAt){
+  const kind=game.pattern++%2===0?'laser':'spikes';
+  const warning=game.level.health===3?1500:game.level.health===2?1200:980;
+  game.hazard={kind,lane:random()<.72?game.playerLane:Math.floor(random()*3),launch:game.elapsed+warning};
+ }
+ const hazard=game.hazard;
+ if(!hazard)return false;
+ const travel=hazard.kind==='spikes'?540:0;
+ const impact=hazard.launch+travel;
+ let hit=false;
+ if(!hazard.resolved&&game.elapsed>=impact){
+  hazard.resolved=true;
+  hit=game.playerLane===hazard.lane;
+  if(hit&&--game.health===0)game.phase='lost';
+ }
+ if(game.elapsed>=impact+260){
+  game.hazard=null;
+  game.nextHazardAt=game.elapsed+5150-game.index*530-(3-game.level.health)*520;
+ }
+ return hit;
 }
 function advance(game,dt,random=Math.random){
  if(game.phase!=='playing')return {missed:[]};
@@ -111,13 +148,15 @@ function advance(game,dt,random=Math.random){
   game.health=Math.max(0,game.health-missed.length);
   if(!game.health){game.phase='lost';return {missed}}
  }
+ const hazardHit=advanceHazard(game,random);
+ if(game.phase==='lost')return {missed,hazardHit};
  if(game.elapsed>=game.spawnAt&&game.blocks.length<5){
   const words=bosses[game.index].words;
   if(!game.deck.length)game.deck=shuffled(words,random);
   const pick=game.deck.findIndex(word=>!game.blocks.some(block=>block.word.startsWith(word)||word.startsWith(block.word)));
   const occupied=new Set(game.blocks.filter(block=>game.elapsed-block.starts<1100).map(block=>block.lane));
-  let lanes=[0,1,2,3].filter(lane=>!occupied.has(lane)&&lane!==game.lastLane);
-  if(!lanes.length)lanes=[0,1,2,3].filter(lane=>!occupied.has(lane));
+  let lanes=[0,1,2].filter(lane=>!occupied.has(lane)&&lane!==game.lastLane);
+  if(!lanes.length)lanes=[0,1,2].filter(lane=>!occupied.has(lane));
   if(pick>=0&&lanes.length){
    const lane=lanes[Math.floor(random()*lanes.length)];
    const starts=game.elapsed;
@@ -126,7 +165,7 @@ function advance(game,dt,random=Math.random){
    game.spawnAt=starts+game.level.interval-game.index*110;
   }
  }
- return {missed};
+ return {missed,hazardHit};
 }
 function intercept(game,text){
  if(game.phase!=='playing')return null;
@@ -154,6 +193,8 @@ function start(index){
  cancelAnimationFrame(queuedFrame);
  clearTimeout(missTimer);
  stage.classList.remove('miss');
+ el('hazard').hidden=true;
+ el('ship').style.left=laneCenter(1)+'%';
  nodes.clear();objects.replaceChildren();
  game=newRound(levels[selected],index);
  const boss=bosses[index];
@@ -167,8 +208,8 @@ function start(index){
 }
 function position(block,node){
  const progress=Math.max(0,Math.min(1,(game.elapsed-block.starts)/(block.ends-block.starts)));
- const top=stage.clientHeight>370?108:95;
- node.style.left=(12.5+block.lane*25)+'%';
+ const top=stage.querySelector('.boss').offsetHeight+19;
+ node.style.left=laneCenter(block.lane)+'%';
  node.style.top=(top+progress*Math.max(0,stage.clientHeight-33-node.offsetHeight-top))+'px';
  node.classList.toggle('danger',progress>.76);
 }
@@ -191,27 +232,44 @@ function draw(){
   position(block,node);
  }
 }
+function drawHazard(){
+ const layer=el('hazard'),hazard=game.hazard;
+ layer.hidden=!hazard;
+ if(!hazard)return;
+ layer.style.left=(hazard.lane*100/3)+'%';
+ layer.dataset.kind=hazard.kind;
+ layer.dataset.phase=game.elapsed<hazard.launch?'warning':hazard.resolved?'impact':'travel';
+ layer.style.setProperty('--spike-progress',Math.max(0,Math.min(1,(game.elapsed-hazard.launch)/540)));
+}
+function burst(x,y){
+ const pulse=document.createElement('i');
+ pulse.className='fx shock';
+ pulse.style.left=x+'px';pulse.style.top=y+'px';objects.append(pulse);
+ pulse.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate(-50%,-50%) scale(2.4)',opacity:0}],{duration:300,easing:'steps(9,end)'}).finished.then(()=>pulse.remove(),()=>pulse.remove());
+}
 function fire(block){
  const node=nodes.get(block);
  if(!node||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const owner=game;
  const x=node.offsetLeft,y=node.offsetTop+node.offsetHeight/2;
- const sx=stage.clientWidth/2,sy=stage.clientHeight-20;
+ const sx=stage.clientWidth*laneCenter(game.playerLane)/100,sy=stage.clientHeight-29;
  const shot=document.createElement('i');shot.className='fx bolt';objects.append(shot);
  shot.style.left=sx+'px';shot.style.top=sy+'px';
  const angle=Math.atan2(x-sx,sy-y)*180/Math.PI;
  shot.animate([{transform:'rotate('+angle+'deg)'},{transform:'translate('+(x-sx)+'px,'+(y-sy)+'px) rotate('+angle+'deg)'}],{duration:170,easing:'ease-in',fill:'forwards'}).finished.then(()=>{
   shot.remove();if(!objects.isConnected||game!==owner)return;
-  for(let i=0;i<8;i++){
+  burst(x,y);
+  for(let i=0;i<12;i++){
    const spark=document.createElement('i');spark.className='fx spark';spark.style.left=x+'px';spark.style.top=y+'px';objects.append(spark);
-   const a=i*Math.PI/4;
-   spark.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.round(Math.cos(a)*28)+'px,'+Math.round(Math.sin(a)*28)+'px)',opacity:0}],{duration:250,easing:'steps(6,end)'}).finished.then(()=>spark.remove(),()=>spark.remove());
+   const a=i*Math.PI/6;
+   spark.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.round(Math.cos(a)*(i%2?42:65))+'px,'+Math.round(Math.sin(a)*(i%2?42:65))+'px)',opacity:0}],{duration:330,easing:'steps(6,end)'}).finished.then(()=>spark.remove(),()=>spark.remove());
   }
  },()=>shot.remove());
 }
 function finish(){
  cancelAnimationFrame(frame);
  entry.disabled=true;
+ el('hazard').hidden=true;
  const won=game.phase==='won',final=game.index===bosses.length-1;
  el('title').textContent=won?(final?'모든 보스 요격 완료':bosses[game.index].name+' 격파'):'방어선 돌파';
  el('description').textContent=won&&final?'세 라운드를 모두 클리어했어요.':'이번 라운드 요격 '+game.hits+'개 · '+game.level.label;
@@ -223,9 +281,10 @@ function tick(time){
  if(!game||game.phase!=='playing')return;
  const dt=document.hidden?0:Math.min(70,time-lastTime);
  lastTime=time;
- const {missed}=advance(game,dt);
- if(missed.length){
-  refreshHud();el('feedback').textContent='방어선을 통과한 블록 때문에 체력을 잃었어요.';
+ const {missed,hazardHit}=advance(game,dt);
+ drawHazard();
+ if(missed.length||hazardHit){
+  refreshHud();el('feedback').textContent=hazardHit?'보스 공격에 맞았어요.':'방어선을 통과한 블록 때문에 체력을 잃었어요.';
   stage.classList.add('miss');clearTimeout(missTimer);missTimer=setTimeout(()=>stage.classList.remove('miss'),200);
  }
  draw();
@@ -242,7 +301,7 @@ function submit(auto=true){
  el('feedback').textContent=block.word+' 요격 성공';
  if(game.phase==='won'){
   const owner=game;
-  setTimeout(()=>{if(game===owner)finish()},290);
+  setTimeout(()=>{if(game===owner)finish()},420);
  }
  return true;
 }
@@ -254,6 +313,14 @@ entry.addEventListener('compositionstart',()=>{composing=true;cancelAnimationFra
 entry.addEventListener('compositionend',()=>{composing=false;scheduleSubmit()});
 entry.addEventListener('input',e=>{draw();if(!e.isComposing&&!composing)scheduleSubmit()});
 entry.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();
+  if(game?.phase==='playing'&&!e.repeat){
+   moveShip(game,e.key==='ArrowLeft'?-1:1);
+   el('ship').style.left=laneCenter(game.playerLane)+'%';
+  }
+  return;
+ }
  if(e.key==='Enter'&&!e.isComposing&&!composing&&e.keyCode!==229){
   e.preventDefault();cancelAnimationFrame(queuedFrame);
   if(!submit(false))el('feedback').textContent='화면에 보이는 문구를 입력하세요.';
