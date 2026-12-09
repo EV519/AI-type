@@ -383,7 +383,7 @@ body[data-length=words] .typing-guide,body[data-length=words] .typing-input{text
 .word-neighbors div:last-child{text-align:right}
 .word-neighbors strong{display:block;margin-top:3px;color:var(--ink);font-size:16px;overflow-wrap:anywhere}
 @media(min-width:901px){
- body[data-mode=movie][data-length=short] .work-grid{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+ body:is([data-length=short],[data-length=long]) .work-grid{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
 }
 body.dark[data-background]{background:radial-gradient(ellipse at 12% 0%,var(--dark-glow,#344c3a),transparent 62%),var(--dark-bg,#101711)}
 body.dark .bg-choice[data-bg=cream] i{--swatch:#484137!important}
