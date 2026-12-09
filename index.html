@@ -418,7 +418,7 @@ body.dark .bg-choice[data-bg=sky] i{--swatch:#2f485e!important}
   <div class="work-grid">
    <div class="art-panel">
     <div id="heroArt" class="hero-art" role="img" aria-label="현재 영화 문장에 어울리는 AI 장면"></div>
-    <div class="scene-caption" aria-hidden="true"><span class="scene-caption-title" id="sceneCaption">영화 대사</span><span class="current-count" id="sentenceCount">01 / 20</span></div>
+    <div class="scene-caption" aria-hidden="true"><span class="scene-caption-title" id="sceneCaption">영화 대사</span></div>
    </div>
    <div class="practice-panel">
     <div class="panel-head">
@@ -950,7 +950,7 @@ function updateMeta(){
  el('sceneCaption').textContent=mode==='movie'?(lengthMode==='long'?'명대사 모음':'영화 대사'):'뉴스';
  updatePressed('.mode-btn','mode',mode);
  updatePressed('[data-lang]','lang',lang);
- updatePressed('.seg','length',lengthMode);el('sentenceCount').textContent=String(current+1).padStart(2,'0')+' / '+String(list().length).padStart(2,'0');}
+ updatePressed('.seg','length',lengthMode);}
 function resetMetrics(){
  el('typeArea').classList.remove('completed');
  startedAt=null;finishedAt=null;clearInterval(interval);interval=null;
