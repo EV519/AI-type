@@ -683,7 +683,11 @@ const movieQuotes=[
  ['거절할 수 없는 제안을 하지.','I’m gonna make him an offer he can’t refuse.','제안','an offer'],
  ['우리에게는 언제나 파리가 있잖아.','We’ll always have Paris.','언제나','always']
 ];
+function hdScene(category,index){
+ return {atlas:'./images/hd-'+category+'-'+(1+Math.floor(index/4))+'.webp',tile:index%4,rows:2,columns:2};
+}
 function wideScene(category,index){
+ if(category==='news'&&index<4)return hdScene('news',index);
  return {atlas:'./images/wide-'+category+'-'+(1+Math.floor(index/16))+'.webp',tile:index%16,rows:4};
 }
 const extraMovieShorts=[
@@ -734,7 +738,7 @@ for(const [language,offset] of [['ko',0],['en',1]]){
  movieQuotes.forEach((entry,tile)=>{
   const words=entry[offset+2];
   practice.words.push(words);
-  const scene=tile<8?{file:'./images/typing-movie-quote-'+(tile+1)+'.webp'}:wideScene('short',tile-8);
+  const scene=tile<8?{file:'./images/typing-movie-quote-'+(tile+1)+'.webp'}:tile<16?hdScene('movie',tile-8):wideScene('short',tile-8);
   addShort(tile,scene);
   addedArtwork.movie.set(words,scene);
  });
@@ -876,7 +880,9 @@ function warmArtwork(category){
  const files=category==='movie'
   ?Array.from({length:3},(_,i)=>wideScene('short',i*16).atlas)
   :['a','b'].map(sheet=>'./images/typing-'+category+'-'+sheet+'.webp');
- files.push(...Array.from({length:category==='movie'?5:3},(_,i)=>wideScene(category,i*16).atlas));
+ files.push(...Array.from({length:category==='movie'?5:3},(_,i)=>'./images/wide-'+category+'-'+(i+1)+'.webp'));
+ files.push(hdScene(category,0).atlas);
+ if(category==='movie')files.push(hdScene(category,4).atlas);
  for(const file of files)prepareArtwork(file).catch(()=>{});
 }
 async function updateImage(){
@@ -911,7 +917,7 @@ async function updateImage(){
   const tileArt=document.createElement('span');
   tileArt.className='quote-art-tile';
   tileArt.style.backgroundImage='url("'+src+'")';
-  const atlasColumns=4;
+  const atlasColumns=scene.columns??4;
   const atlasRows=scene.rows;
   const ratio=(image.naturalWidth/atlasColumns)/(image.naturalHeight/atlasRows);
   tileArt.style.aspectRatio=String(ratio);
