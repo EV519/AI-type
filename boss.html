@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e101a">
-<title>타자 요격전 · type.ai</title>
+<title>타자 보스전 · type.ai</title>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
 :root{color-scheme:dark;font-family:Pretendard,system-ui,sans-serif;background:#0e101a;color:#edf2ff;--ink:#edf2ff;--muted:#a3abc8;--cyan:#8af6db;--line:#353a54}
@@ -17,7 +17,18 @@ header a{color:var(--ink);text-decoration:none;font-weight:800}header a:first-ch
 .hud{justify-content:space-between;padding:13px 16px;background:#141829;border:1px solid var(--line);border-radius:12px 12px 0 0}
 .hud small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
 .hud strong{font-size:15px;font-variant-numeric:tabular-nums}
-.boss-meter{width:min(36%,200px)}progress{display:block;width:100%;height:6px;margin-top:5px;accent-color:#c6a1ff}
+.hud{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(9px,3vw,28px);padding-block:14px}
+.hearts{display:flex;align-items:center;gap:4px;min-width:clamp(54px,17vw,90px);min-height:25px}
+.heart{width:clamp(15px,4vw,26px);aspect-ratio:1;display:block;clip-path:polygon(0 18%,12% 18%,12% 6%,38% 6%,38% 18%,50% 30%,62% 18%,62% 6%,88% 6%,88% 18%,100% 18%,100% 54%,88% 54%,88% 67%,75% 67%,75% 80%,62% 80%,62% 93%,38% 93%,38% 80%,25% 80%,25% 67%,12% 67%,12% 54%,0 54%);background:#4c3b54}
+.heart.filled{background:linear-gradient(#ffd4df 0 19%,#ff88aa 19% 40%,#f64779 40% 75%,#b32757 75%)}
+.boss-meter{min-width:0}
+.boss-meter header{margin:0 0 5px;align-items:baseline}
+.boss-meter small{margin:0}
+.boss-meter #enemy{font-size:clamp(17px,3.8vw,27px);color:#ecdbff;line-height:1}
+.boss-meter progress{display:block;width:100%;height:15px;appearance:none;border:1px solid #756196;border-radius:4px;background:#242139;overflow:hidden;accent-color:#c6a1ff}
+.boss-meter progress::-webkit-progress-bar{background:#242139}
+.boss-meter progress::-webkit-progress-value{background:linear-gradient(#e9cbff 0 23%,#b989fa 23% 70%,#8d56d5 70%)}
+.boss-meter progress::-moz-progress-bar{background:linear-gradient(#e9cbff 0 23%,#b989fa 23% 70%,#8d56d5 70%)}
 .stage{--boss:#be9dff;position:relative;overflow:hidden;isolation:isolate;height:clamp(315px,57vh,530px);background:radial-gradient(ellipse at top,color-mix(in srgb,var(--boss) 19%,#111627),#0e1424 68%);border-inline:1px solid var(--line)}
 .stage[data-round="2"]{--boss:#ff8298}.stage[data-round="3"]{--boss:#85e9ff}
 .lanes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);background:repeating-linear-gradient(0deg,transparent 0 29px,#b2c6ff12 30px 31px)}
@@ -27,7 +38,13 @@ header a{color:var(--ink);text-decoration:none;font-weight:800}header a:first-ch
 .boss strong{font-size:12px;color:var(--boss);background:#101521;padding:3px 8px;border-radius:4px}
 @keyframes float{50%{transform:translateY(5px)}}
 .floor{position:absolute;bottom:33px;width:100%;border-top:2px dashed #ff779980;pointer-events:none}
-.ship{position:absolute;bottom:8px;left:50%;width:46px;height:23px;transition:left .11s ease-out;transform:translateX(-50%);background:var(--cyan);clip-path:polygon(40% 0,60% 0,60% 27%,72% 27%,72% 56%,100% 56%,100% 100%,0 100%,0 56%,28% 56%,28% 27%,40% 27%);pointer-events:none}
+.ship{position:absolute;bottom:3px;left:50%;width:64px;height:29px;transition:left .11s ease-out;transform:translateX(-50%);pointer-events:none}
+.ship-body{position:absolute;inset:0 0 4px;background:linear-gradient(#f2fbff 0 25%,#9bc9f1 25% 48%,#557eb9 48% 74%,#283f74 74%);clip-path:polygon(44% 0,56% 0,56% 16%,63% 16%,63% 36%,72% 36%,72% 54%,85% 54%,85% 38%,94% 38%,94% 62%,100% 62%,100% 91%,70% 91%,70% 78%,61% 78%,61% 100%,39% 100%,39% 78%,30% 78%,30% 91%,0 91%,0 62%,6% 62%,6% 38%,15% 38%,15% 54%,28% 54%,28% 36%,37% 36%,37% 16%,44% 16%)}
+.ship-body::before{content:'';position:absolute;inset:2px 25px 5px;background:linear-gradient(#e4fff9 0 24%,#49efdc 24% 53%,#11768e 53% 76%,#183865 76%);clip-path:polygon(35% 0,65% 0,65% 17%,85% 17%,85% 35%,100% 35%,100% 82%,72% 82%,72% 100%,28% 100%,28% 82%,0 82%,0 35%,15% 35%,15% 17%,35% 17%)}
+.ship-body::after{content:'';position:absolute;bottom:5px;left:5px;width:7px;height:3px;background:#8affea;box-shadow:47px 0 #8affea}
+.ship-engine{position:absolute;bottom:0;left:24px;width:5px;height:9px;background:linear-gradient(#f0fffe,#64fce3 62%,#2585ef);animation:thrust .18s steps(2,end) infinite alternate}
+.ship-engine + .ship-engine{left:auto;right:24px;animation-delay:-.09s}
+@keyframes thrust{to{height:5px;opacity:.65}}
 .objects{position:absolute;inset:0;pointer-events:none}
 .block{position:absolute;top:0;left:0;transform:translate(-50%,0);width:min(89%,144px);max-width:calc(33.333% - 10px);min-height:34px;display:block;text-align:center;padding:6px 3px;background:#242344;border:2px solid var(--boss);box-shadow:inset 0 -4px #111528,0 3px #080b1466;color:#fff;font-size:clamp(13px,2.2vw,20px);font-weight:850;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;line-height:1.22}
 .block.match{background:#215054;border-color:var(--cyan)}.block.match b{color:var(--cyan)}
@@ -51,10 +68,10 @@ h1,h2,p{margin:0}h1,h2{font-size:clamp(22px,4vw,34px)}.card p{color:var(--muted)
 .hazard[data-phase=warning]::after{content:'위험';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);background:#211020;color:#fff3f6;padding:3px 9px;font-weight:900;font-size:12px}
 .hazard[data-kind=laser][data-phase=impact]{background:linear-gradient(90deg,#ff375620 5%,#ff3e71 39%,#fff5ff 48% 52%,#ff3e71 61%,#ff375620 95%);box-shadow:0 0 28px #ff376980}
 .hazard[data-kind=spikes]:is([data-phase=travel],[data-phase=impact])::before{content:'';position:absolute;top:calc(var(--spike-progress) * (100% - 67px));left:16%;width:68%;height:66px;background:linear-gradient(#fe895f55,#ffd38b 85%,#fff5cf);clip-path:polygon(0 0,21% 0,16% 100%,28% 67%,31% 0,57% 0,50% 100%,65% 58%,71% 0,100% 0,83% 100%,100% 66%,100% 0)}
-.objects{z-index:1}.ship{z-index:2;filter:drop-shadow(0 0 9px #8af6db)}
+.objects{z-index:1}.ship{z-index:2;filter:drop-shadow(0 0 5px #66cde8a6)}
 .fx.shock{width:52px;height:52px;border:4px solid #caffef;border-radius:25%;box-shadow:0 0 16px #4effb9,inset 0 0 14px #4effb9}
 .fx.bolt{width:9px;height:32px;background:linear-gradient(#fff,#75ffe5 52%,#8096ff00)}
-@media(prefers-reduced-motion:reduce){.ship{transition:none}}
+@media(prefers-reduced-motion:reduce){.ship{transition:none}.ship-engine{animation:none}}
 </style>
 </head>
 <body>
@@ -62,20 +79,19 @@ h1,h2,p{margin:0}h1,h2{font-size:clamp(22px,4vw,34px)}.card p{color:var(--muted)
 <header><a href="./index.html">type<span>.ai</span></a><a href="./index.html">타자 연습으로</a></header>
 <section class="hud" aria-label="전투 기록">
  <div><small>라운드</small><strong id="round">1 / 3</strong></div>
- <div><small>내 체력</small><strong id="health">—</strong></div>
- <div><small>요격</small><strong id="score">0</strong></div>
- <div class="boss-meter"><small>보스 체력</small><strong id="enemy">—</strong><progress id="meter" value="1" max="1" aria-label="보스 체력"></progress></div>
+ <div><small>내 체력</small><div id="health" class="hearts" role="img" aria-label="내 체력 3개 중 3개"><i class="heart filled"></i><i class="heart filled"></i><i class="heart filled"></i></div></div>
+ <div class="boss-meter"><header><small>보스 체력</small><strong id="enemy">100%</strong></header><progress id="meter" value="1" max="1" aria-label="보스 체력"></progress></div>
 </section>
 <section class="stage" id="stage" aria-label="단어 블록 전장">
  <div class="lanes" aria-hidden="true"><i></i><i></i><i></i></div>
  <div class="hazard" id="hazard" hidden aria-hidden="true"></div>
  <div class="boss"><img id="bossImage" src="./images/boss-archivist.webp" alt=""><strong id="bossName">공백의 사서</strong></div>
- <div class="floor" aria-hidden="true"></div><div class="ship" id="ship" aria-hidden="true"></div>
+ <div class="floor" aria-hidden="true"></div><div class="ship" id="ship" aria-hidden="true"><i class="ship-engine"></i><i class="ship-engine"></i><i class="ship-body"></i></div>
  <div class="objects" id="objects"></div>
  <div class="overlay" id="overlay">
   <div class="card">
-   <h1 id="title" tabindex="-1">타자 요격전</h1>
-   <p id="description">떨어지는 블록의 단어나 짧은 대사를 입력해 요격하세요. 한글 입력이 조합 중이면 Enter로 확정하세요. ← / → 키로 보스 공격을 피하세요. 블록을 놓치면 체력을 잃어요.</p>
+   <h1 id="title" tabindex="-1">타자 보스전</h1>
+   <p id="description">떨어지는 블록의 단어나 짧은 대사를 입력해 보스를 공격하세요. 한글 입력이 조합 중이면 Enter로 확정하세요. ← / → 키로 보스 공격을 피하세요. 블록을 놓치면 체력을 잃어요.</p>
    <div class="actions" id="select">
     <button data-level="easy">쉬움</button><button data-level="hard">어려움</button><button data-level="creator">제작자 난이도</button>
    </div>
@@ -86,7 +102,7 @@ h1,h2,p{margin:0}h1,h2{font-size:clamp(22px,4vw,34px)}.card p{color:var(--muted)
  </div>
 </section>
 <div class="console">
- <div class="input-row"><input id="entry" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="요격할 단어 입력" placeholder="떨어지는 단어 입력" disabled></div>
+ <div class="input-row"><input id="entry" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="떨어지는 단어 입력" placeholder="떨어지는 단어 입력" disabled></div>
  <p id="feedback" aria-live="polite">난이도를 선택해 시작하세요.</p>
 </div>
 </main>
@@ -182,8 +198,13 @@ const nodes=new Map();
 let game=null,selected='easy',frame=0,lastTime=0,composing=false,queuedFrame=0,missTimer=0;
 function refreshHud(){
  el('round').textContent=(game.index+1)+' / '+bosses.length;
- el('health').textContent=game.health+' / '+game.level.health;
- el('score').textContent=game.hits;
+ const health=el('health');
+ health.setAttribute('aria-label','내 체력 '+game.level.health+'개 중 '+game.health+'개');
+ health.replaceChildren(...Array.from({length:game.level.health},(_,index)=>{
+  const heart=document.createElement('i');
+  heart.className=index<game.health?'heart filled':'heart';
+  return heart;
+ }));
  el('enemy').textContent=Math.ceil(100*(game.level.targets-game.hits)/game.level.targets)+'%';
  el('meter').max=game.level.targets;
  el('meter').value=game.level.targets-game.hits;
@@ -271,8 +292,8 @@ function finish(){
  entry.disabled=true;
  el('hazard').hidden=true;
  const won=game.phase==='won',final=game.index===bosses.length-1;
- el('title').textContent=won?(final?'모든 보스 요격 완료':bosses[game.index].name+' 격파'):'방어선 돌파';
- el('description').textContent=won&&final?'세 라운드를 모두 클리어했어요.':'이번 라운드 요격 '+game.hits+'개 · '+game.level.label;
+ el('title').textContent=won?(final?'모든 보스 격파':bosses[game.index].name+' 격파'):'방어선 돌파';
+ el('description').textContent=won&&final?'세 라운드를 모두 클리어했어요.':game.level.label+' · '+(game.index+1)+'라운드';
  el('continue').textContent=won?'다음 라운드':'다시 도전';
  el('continue').hidden=won&&final;
  el('select').hidden=true;el('result').hidden=false;el('overlay').hidden=false;el('title').focus();
@@ -298,7 +319,7 @@ function submit(auto=true){
  const block=intercept(game,value);
  if(!block){draw();return false}
  fire(block);entry.value='';refreshHud();draw();
- el('feedback').textContent=block.word+' 요격 성공';
+ el('feedback').textContent=block.word+' · 보스 타격';
  if(game.phase==='won'){
   const owner=game;
   setTimeout(()=>{if(game===owner)finish()},420);
