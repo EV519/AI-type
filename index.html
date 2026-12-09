@@ -759,6 +759,16 @@ for(const [language,offset] of [['ko',0],['en',1]]){
   }
  }
 }
+// Map the replacement shots by practice slot so both languages use the same scene.
+const refreshedArtwork={
+ movie:{short:new Map([[16,0],[17,1],[18,2],[19,3],[20,4],[21,5],[22,6],[23,7],[24,8],[25,9],[26,10],[27,11],[28,12],[29,13]]),long:new Map([[0,14],[1,15],[2,16],[3,17],[4,18],[5,19],[6,20],[7,21],[8,22],[9,23],[10,24],[11,25]]) },
+ news:{short:new Map([[4,26],[5,27],[6,28],[7,29],[8,30],[9,31],[10,32],[11,33],[12,34],[13,35],[14,36],[15,37]]),long:new Map([[0,38],[1,39],[2,40],[3,41],[4,42],[5,43],[6,44],[7,45],[8,46],[9,47],[10,48],[11,49]]) }
+};
+function refreshedScene(category,length,index){
+ const shot=refreshedArtwork[category]?.[length]?.get(index);
+ if(shot===undefined)return null;
+ return {atlas:'./images/refreshed-scenes-'+(1+Math.floor(shot/4))+'.webp',tile:shot%4,rows:2,columns:2};
+}
 let mode='movie', lang='ko', lengthMode='short', current=-1, startedAt=null, finishedAt=null, interval=null, ignoreCase=false, ignorePunctuation=false, fontSize=23, composing=false;
 const el=id=>document.getElementById(id);
 function list(){return bank[lang][mode][lengthMode]}
@@ -896,7 +906,7 @@ async function updateImage(){
  status.className='art-status';
  status.textContent='이미지 불러오는 중';
  art.replaceChildren(status);
- const scene=addedArtwork[category].get(list()[current]);
+ const scene=refreshedScene(category,lengthMode,current)??addedArtwork[category].get(list()[current]);
  if(!scene){status.textContent='이 문장에 연결된 이미지가 없어요';return}
  let src=scene.atlas??scene.file;
  let image;
