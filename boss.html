@@ -9,25 +9,73 @@
 <style>
 :root{color-scheme:dark;font-family:Pretendard,system-ui,sans-serif;--bg:#0b0e18;--panel:#141927;--line:#30364b;--muted:#9ca7bf;--ink:#f0f4ff;--cyan:#93fce0;--rose:#ff9cb6;--boss:#be9dff}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#302646 0%,#121626 35%,var(--bg) 75%)}button,input{font:inherit}button{cursor:pointer;color:inherit}[hidden]{display:none!important}button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button:disabled{opacity:.45;cursor:default}
-.app{width:min(100% - 32px,1140px);margin:auto;padding:21px 0 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.brand{font-size:25px;font-weight:850;color:#f5f2ff;letter-spacing:-1.4px;text-decoration:none}.brand span{color:var(--cyan)}.top-left,.top-right{display:flex;align-items:center;gap:12px}.mode{font-size:14px;font-weight:700;color:#c4c6dc}.top-sep{height:22px;width:1px;background:var(--line)}.back{color:var(--muted);text-decoration:none;font-size:12px;white-space:nowrap}.back:hover{color:var(--ink)}.tool{display:flex;align-items:center;gap:7px;border:1px solid #3a4057;background:#1c2233;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:650;white-space:nowrap}.tool:hover{border-color:#8299ac}.tool svg{height:16px;width:16px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}.tool.muted{color:#8c94ac}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:12px;align-items:start}.game{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 16px 45px #04050a35}.hud{display:grid;grid-template-columns:136px 1fr;gap:15px;padding:13px 16px;border-bottom:1px solid var(--line);background:#191e30}.label{display:block;color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.2px}.hp-head{display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:7px}.hearts{line-height:1;display:flex;align-items:center;gap:5px}.heart{width:22px;height:22px;display:block;background:#4e3d54;clip-path:polygon(0 18%,12% 18%,12% 6%,38% 6%,38% 18%,50% 30%,62% 18%,62% 6%,88% 6%,88% 18%,100% 18%,100% 54%,88% 54%,88% 67%,75% 67%,75% 80%,62% 80%,62% 93%,38% 93%,38% 80%,25% 80%,25% 67%,12% 67%,12% 54%,0 54%)}.heart.full{background:linear-gradient(#ffe2ec 0 19%,#ff9bb6 19% 40%,#f75482 40% 75%,#b32757 75%);filter:drop-shadow(0 0 5px #ff719e)}.boss-hp-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;gap:8px}.boss-hp-head strong{font-size:23px;line-height:1;color:var(--boss);font-variant-numeric:tabular-nums;letter-spacing:-.7px}.hp-track{height:13px;background:#2d2b42;border:1px solid #5d5876;border-radius:4px;overflow:hidden;position:relative}.hp-track i{display:block;position:absolute;inset:0 auto 0 0;width:100%;height:100%;border-radius:3px}.hp-track .lag{background:#fff0c6;opacity:.65;transition:width .65s .12s ease}.hp-track .actual{background:linear-gradient(90deg,color-mix(in srgb,var(--boss) 55%,#4d3980),var(--boss));transition:width .16s ease-out;box-shadow:0 0 13px var(--boss)}.boss-hp-head .phase{font-size:10px;color:var(--muted);margin-left:7px}
+.app{width:min(100% - 32px,1060px);margin:auto;padding:21px 0 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.brand{font-size:25px;font-weight:850;color:#f5f2ff;letter-spacing:-1.4px;text-decoration:none}.brand span{color:var(--cyan)}.top-left,.top-right{display:flex;align-items:center;gap:12px}.mode{font-size:14px;font-weight:700;color:#c4c6dc}.top-sep{height:22px;width:1px;background:var(--line)}.back{color:var(--muted);text-decoration:none;font-size:12px;white-space:nowrap}.back:hover{color:var(--ink)}.tool{display:flex;align-items:center;gap:7px;border:1px solid #3a4057;background:#1c2233;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:650;white-space:nowrap}.tool:hover{border-color:#8299ac}.tool svg{height:16px;width:16px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}.tool.muted{color:#8c94ac}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:12px;align-items:start}.game{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 16px 45px #04050a35}.hud{display:grid;grid-template-columns:136px 1fr;gap:15px;padding:13px 16px;border-bottom:1px solid var(--line);background:#191e30}.label{display:block;color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.2px}.hp-head{display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:7px}.hearts{line-height:1;display:flex;align-items:center;gap:5px}.heart{width:22px;height:22px;display:block;background:#4e3d54;clip-path:polygon(0 18%,12% 18%,12% 6%,38% 6%,38% 18%,50% 30%,62% 18%,62% 6%,88% 6%,88% 18%,100% 18%,100% 54%,88% 54%,88% 67%,75% 67%,75% 80%,62% 80%,62% 93%,38% 93%,38% 80%,25% 80%,25% 67%,12% 67%,12% 54%,0 54%)}.heart.full{background:linear-gradient(#ffe2ec 0 19%,#ff9bb6 19% 40%,#f75482 40% 75%,#b32757 75%);filter:drop-shadow(0 0 5px #ff719e)}.boss-hp-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;gap:8px}.boss-hp-head strong{font-size:23px;line-height:1;color:var(--boss);font-variant-numeric:tabular-nums;letter-spacing:-.7px}.hp-track{height:13px;background:#2d2b42;border:1px solid #5d5876;border-radius:4px;overflow:hidden;position:relative}.hp-track i{display:block;position:absolute;inset:0 auto 0 0;width:100%;height:100%;border-radius:3px}.hp-track .lag{background:#fff0c6;opacity:.65;transition:width .65s .12s ease}.hp-track .actual{background:linear-gradient(90deg,color-mix(in srgb,var(--boss) 55%,#4d3980),var(--boss));transition:width .16s ease-out;box-shadow:0 0 13px var(--boss)}.boss-hp-head .phase{font-size:10px;color:var(--muted);margin-left:7px}
 .stage{height:clamp(330px,54vh,525px);position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 12%,color-mix(in srgb,var(--boss) 16%,#141a2c),#101624 55%,#101a29 100%)}
 .stage:before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 21% 18%,#d1d8ee66 0 1px,transparent 1.5px),radial-gradient(circle at 82% 65%,#d1d8ee44 0 1px,transparent 1.5px),radial-gradient(circle at 60% 80%,#b5c1da33 0 1px,transparent 1.5px);background-size:151px 137px,226px 211px,209px 181px;opacity:.55;pointer-events:none}
 .stage:after{content:'';position:absolute;inset:0 0 34px;background:linear-gradient(transparent 48%,#b7c8ef06 49%,transparent 50%);background-size:100% 44px;mask-image:linear-gradient(transparent 8%,#000 75%);pointer-events:none;z-index:0}
-.lanes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);pointer-events:none}.lane{border-right:1px solid #7488ab28;position:relative;background:linear-gradient(0deg,#75bfd007,transparent 65%)}.lane:last-child{border:0}.lane.active{background:linear-gradient(0deg,#4bd6da24,#4bd6da00 56%)}.lane:after{content:'';position:absolute;bottom:8px;left:calc(50% - 17px);width:34px;height:3px;background:#7485a24d;border-radius:3px}.lane.active:after{background:#96ffe4;box-shadow:0 0 10px #75ffe5}.lane.danger{background:linear-gradient(0deg,#db557325,transparent 74%)}
+.lanes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));pointer-events:none}.lane{border-right:1px solid #7488ab28;position:relative;background:linear-gradient(0deg,#75bfd007,transparent 65%)}.lane:last-child{border:0}.lane.active{background:linear-gradient(0deg,#4bd6da24,#4bd6da00 56%)}.lane:after{content:'';position:absolute;bottom:8px;left:calc(50% - 17px);width:34px;height:3px;background:#7485a24d;border-radius:3px}.lane.active:after{background:#96ffe4;box-shadow:0 0 10px #75ffe5}.lane.danger{background:linear-gradient(0deg,#db557325,transparent 74%)}
 .floor{position:absolute;bottom:34px;inset-inline:0;border-top:1px solid #b0daef56;box-shadow:0 0 15px #89e7fa22;pointer-events:none}.boss{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:210px;display:grid;justify-items:center;gap:2px;z-index:1;pointer-events:none}.boss-orbit{width:139px;height:139px;border:1px solid color-mix(in srgb,var(--boss) 38%,transparent);border-radius:50%;position:absolute;top:0;box-shadow:0 0 34px color-mix(in srgb,var(--boss) 13%,transparent),inset 0 0 30px color-mix(in srgb,var(--boss) 11%,transparent)}.boss-orbit:before{content:'';position:absolute;inset:8px;border:1px dashed color-mix(in srgb,var(--boss) 30%,transparent);border-radius:50%;animation:rotate 26s linear infinite}.boss-orbit:after{content:'';position:absolute;inset:-8px;border-block:1px solid var(--boss);border-radius:50%;opacity:.25;transform:rotate(35deg)}@keyframes rotate{to{transform:rotate(360deg)}}
 .boss img{position:relative;width:145px;height:134px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 13px var(--boss));animation:float 3s steps(12,end) infinite}.boss strong{font-size:12px;color:var(--boss);background:#111726de;padding:3px 10px;border:1px solid #42435b;border-radius:4px;letter-spacing:.3px}.boss.defeated img{opacity:.36;filter:brightness(1.6) grayscale(.75);animation:none}@keyframes float{50%{transform:translateY(5px)}}.boss.alert .boss-orbit{border-color:#ff8faa;box-shadow:0 0 27px #ff78994c}
-.ship{position:absolute;bottom:4px;left:50%;width:70px;height:29px;transform:translateX(-50%);transition:left .10s ease-out;z-index:5;pointer-events:none;filter:drop-shadow(0 0 7px #67dffd)}.ship-body{position:absolute;inset:0 0 4px;background:linear-gradient(#f7ffff 0 24%,#a9d6fa 24% 45%,#5279bb 45% 73%,#293a68 73%);clip-path:polygon(44% 0,56% 0,56% 16%,64% 16%,64% 36%,73% 36%,73% 54%,85% 54%,85% 38%,94% 38%,94% 62%,100% 62%,100% 91%,70% 91%,70% 78%,61% 78%,61% 100%,39% 100%,39% 78%,30% 78%,30% 91%,0 91%,0 62%,6% 62%,6% 38%,15% 38%,15% 54%,27% 54%,27% 36%,36% 36%,36% 16%,44% 16%)}.ship-body:before{content:'';position:absolute;inset:2px 26px 5px;background:linear-gradient(#e8fff9 0 28%,#4df5e8 28% 56%,#187e98 56% 80%,#1a345d 80%);clip-path:polygon(35% 0,65% 0,65% 17%,85% 17%,85% 35%,100% 35%,100% 82%,72% 82%,72% 100%,28% 100%,28% 82%,0 82%,0 35%,15% 35%,15% 17%,35% 17%)}.ship-engine{position:absolute;bottom:0;left:26px;width:5px;height:10px;background:linear-gradient(#faffff,#74ffe3 60%,#348bff);animation:thrust .18s steps(3,end) infinite alternate}.ship-engine+.ship-engine{left:auto;right:26px;animation-delay:-.09s}.ship-shield{position:absolute;inset:-10px -5px -4px;border:1px solid transparent;border-radius:46%;opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s}.ship.shielded .ship-shield{border-color:#95ffe3;box-shadow:0 0 15px #7af0df7c,inset 0 0 18px #7af0df2b;background:#82ffdb12;opacity:1;transform:scale(1)}.ship.invulnerable{opacity:.48}@keyframes thrust{to{height:5px;opacity:.6}}
+.ship{position:absolute;bottom:4px;left:50%;width:70px;height:29px;transform:translateX(-50%);transition:left .10s ease-out;z-index:5;pointer-events:none;filter:drop-shadow(0 0 7px #67dffd)}.ship-body{position:absolute;inset:0 0 4px;background:linear-gradient(#f7ffff 0 24%,#a9d6fa 24% 45%,#5279bb 45% 73%,#293a68 73%);clip-path:polygon(44% 0,56% 0,56% 16%,64% 16%,64% 36%,73% 36%,73% 54%,85% 54%,85% 38%,94% 38%,94% 62%,100% 62%,100% 91%,70% 91%,70% 78%,61% 78%,61% 100%,39% 100%,39% 78%,30% 78%,30% 91%,0 91%,0 62%,6% 62%,6% 38%,15% 38%,15% 54%,27% 54%,27% 36%,36% 36%,36% 16%,44% 16%)}.ship-body:before{content:'';position:absolute;inset:2px 26px 5px;background:linear-gradient(#e8fff9 0 28%,#4df5e8 28% 56%,#187e98 56% 80%,#1a345d 80%);clip-path:polygon(35% 0,65% 0,65% 17%,85% 17%,85% 35%,100% 35%,100% 82%,72% 82%,72% 100%,28% 100%,28% 82%,0 82%,0 35%,15% 35%,15% 17%,35% 17%)}.ship-engine{position:absolute;bottom:0;left:26px;width:5px;height:10px;background:linear-gradient(#faffff,#74ffe3 60%,#348bff);animation:thrust .18s steps(3,end) infinite alternate}.ship-engine+.ship-engine{left:auto;right:26px;animation-delay:-.09s}.ship.invulnerable{opacity:.48}@keyframes thrust{to{height:5px;opacity:.6}}
 .objects,.hazards,.fx-layer{position:absolute;inset:0;pointer-events:none}.objects{z-index:3}.hazards{z-index:2;bottom:34px}.fx-layer{z-index:6;overflow:hidden}.block{position:absolute;top:0;left:0;width:min(84%,190px);max-width:calc(33.33% - 12px);min-height:40px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:center;padding:7px 8px 8px;background:linear-gradient(#4e3449,#30263c);border:1px solid #ef9bb0;border-bottom:3px solid #d5698b;border-radius:6px;box-shadow:0 5px 10px #080b1855,inset 0 0 15px #fda6bd0c;font-size:clamp(13px,1.7vw,18px);font-weight:800;line-height:1.3;overflow-wrap:anywhere;word-break:keep-all;will-change:transform}.block.matched{background:linear-gradient(#61394d,#3f2e47);border-color:#ffc4d3;box-shadow:0 0 14px #ff9cb54a}.block .prefix{color:#ffc0cf}.block .timer{position:absolute;bottom:0;left:0;height:2px;background:#ffb9c9;width:100%;border-radius:0 2px 2px 0}.block.urgent{border-color:#ff638c;background:linear-gradient(#5a293e,#382033);box-shadow:0 0 13px #ff6e8d60}.block.urgent .timer{background:#ff5b85}
 .hazard{position:absolute;top:0;bottom:0;width:33.333%;overflow:hidden;color:#ff789a;border-inline:1px solid transparent}.hazard[data-kind="spikes"]{color:#ffb379}.hazard[data-kind="pulse"]{color:#a9a3ff}.hazard[data-state="warning"]{border-inline:1px dashed currentColor;background:repeating-linear-gradient(135deg,transparent 0 20px,color-mix(in srgb,currentColor 11%,transparent) 20px 22px)}.hazard .warning-label{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);padding:4px 8px;background:#251628dd;color:#ffd8e2;border:1px solid currentColor;border-radius:4px;white-space:nowrap;font-size:11px;font-weight:800}.hazard .warning-timer{position:absolute;bottom:0;height:3px;left:0;width:100%;background:currentColor;transform-origin:left}.hazard[data-state="impact"]{background:linear-gradient(90deg,transparent 10%,color-mix(in srgb,currentColor 60%,transparent) 38%,#fff8ff 48%,#fff8ff 52%,color-mix(in srgb,currentColor 60%,transparent) 62%,transparent 90%);box-shadow:0 0 23px color-mix(in srgb,currentColor 38%,transparent);border-inline:0}.hazard[data-state="impact"] .warning-label,.hazard[data-state="travel"] .warning-label,.hazard:not([data-state="warning"]) .warning-timer{display:none}.hazard[data-kind="spikes"]:is([data-state="travel"],[data-state="impact"]){background:none;box-shadow:none}.hazard[data-kind="spikes"]:is([data-state="travel"],[data-state="impact"]):before{content:'';position:absolute;top:calc(var(--travel,0) * (100% - 65px));left:15%;width:70%;height:68px;background:linear-gradient(#fa976b27,#ffc282 80%,#fff1ca);filter:drop-shadow(0 0 9px #ffae7b);clip-path:polygon(0 0,24% 0,16% 100%,31% 57%,36% 0,57% 0,52% 100%,68% 54%,72% 0,100% 0,83% 100%,100% 58%,100% 0)}
-.stage.hit{box-shadow:inset 0 0 45px #ff63894d}.stage.shield-impact{box-shadow:inset 0 0 35px #8cfde059}.stage.victory{box-shadow:inset 0 0 50px #c9adff35}
+.stage.hit{box-shadow:inset 0 0 45px #ff63894d}.stage.victory{box-shadow:inset 0 0 50px #c9adff35}
 .fx{position:absolute;pointer-events:none}.fx.projectile{width:12px;height:36px;background:linear-gradient(#fff 0%,#a0ffef 40%,#7cd6ff00 100%);border-radius:4px;filter:drop-shadow(0 0 9px #82ffed);transform-origin:center}.fx.def-projectile{background:linear-gradient(#fff,#ffc1ce 50%,#ffabc000);filter:drop-shadow(0 0 8px #ffb0c8);width:8px;height:26px}.fx.ring{border:2px solid var(--fx,#8cffee);border-radius:50%;width:64px;height:64px;box-shadow:0 0 11px var(--fx,#8cffee)}.fx.particle{width:5px;height:5px;background:var(--fx,#8cffee);box-shadow:0 0 8px var(--fx,#8cffee);border-radius:1px}.fx.damage{color:#afffec;font-size:25px;font-weight:900;text-shadow:0 2px 4px #0b1424,0 0 15px #8cffee;white-space:nowrap}.fx.beam{width:26px;background:linear-gradient(90deg,transparent,#8dfceb 20%,#eafffb 46%,white 54%,#8dfceb 80%,transparent);filter:drop-shadow(0 0 10px #a0f9fa);transform-origin:50% 0}.battle-toast{position:absolute;left:50%;top:40%;z-index:7;transform:translate(-50%,-50%);font-size:clamp(20px,3.5vw,36px);font-weight:950;white-space:nowrap;letter-spacing:.7px;text-shadow:0 3px 11px #0b1020;color:var(--cyan);pointer-events:none;opacity:0}.battle-toast.red{color:#ff9cb7}.battle-toast.gold{color:#ffdda0}
 .console{padding:12px 15px 13px;border-top:1px solid var(--line);background:#171d2c}.attack-panel{display:flex;gap:12px;align-items:center;min-height:63px;border:1px solid #518580;background:linear-gradient(110deg,#214043,#1b2b3b);border-radius:9px;padding:11px 13px;margin-bottom:9px;position:relative;overflow:hidden}.attack-panel.match{border-color:#a6ffe8;box-shadow:inset 0 0 14px #97fce01a}.attack-panel.flash:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent,#a5ffe829,transparent);animation:sweep .34s ease-out forwards;pointer-events:none}@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}.attack-badge{font-size:12px;color:var(--cyan);font-weight:850;white-space:nowrap;display:flex;align-items:center;gap:6px}.attack-badge svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.attack-copy{flex:1;min-width:0;display:grid;gap:3px}.attack-copy small{font-size:10px;color:#9cbfbe}.attack-word{font-size:clamp(17px,2.6vw,24px);line-height:1.3;color:#f1fff9;font-weight:850;letter-spacing:-.4px;overflow-wrap:anywhere;word-break:keep-all}.attack-word .prefix{color:var(--cyan);text-shadow:0 0 9px #91ffe44d}.attack-count{font-size:11px;color:#a6cdca;white-space:nowrap;font-variant-numeric:tabular-nums}.input-hints{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-bottom:6px}.input-hints b.def{color:#ffafc4}.input-hints b.off{color:var(--cyan)}.input-row{display:flex;gap:7px;align-items:center}.entry{width:100%;min-width:0;background:#0e1421;border:1px solid #515d76;color:var(--ink);font-size:18px;padding:11px 13px;border-radius:8px;outline:none;caret-color:var(--cyan);font-weight:650}.entry:focus{border-color:#9bf4df;box-shadow:0 0 0 2px #8affdf10}.entry.bad{border-color:#f780a1}.entry:disabled{opacity:.5}.enter-button{flex:none;background:#223949;border:1px solid #496e75;border-radius:8px;padding:11px 13px;color:#b2ffeb;font-size:13px;font-weight:750}.status{font-size:12px;color:var(--muted);margin:8px 0 0;min-height:17px;line-height:1.45}.status.danger{color:#ffb5c9}.status.success{color:#a4f8de}
-.side{display:grid;gap:10px}.panel{background:#161b29;border:1px solid var(--line);border-radius:11px;padding:13px 14px}.boss-info{background:radial-gradient(ellipse at top,color-mix(in srgb,var(--boss) 15%,#171c2b),#161b29 70%)}.rounds{display:flex;gap:6px;margin-bottom:13px}.rounds i{height:5px;background:#333950;flex:1;border-radius:4px}.rounds i.active{background:var(--boss);box-shadow:0 0 10px color-mix(in srgb,var(--boss) 55%,transparent)}.rounds i.done{background:var(--cyan)}.round-head{display:flex;align-items:center;justify-content:space-between}.round-title{font-size:12px;color:var(--boss);font-weight:750}.round-info{margin:8px 0 0;font-size:19px;font-weight:850;letter-spacing:-.4px}.pattern{font-size:12px;margin:5px 0 0;color:#9fb0cc}.score-head{display:flex;justify-content:space-between;align-items:baseline}.score-number{display:block;font-size:28px;font-weight:850;line-height:1.1;margin-top:6px;letter-spacing:-.8px;font-variant-numeric:tabular-nums}.best-line{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-top:9px}.best-line strong{color:#d4dbea;max-width:60%;font-variant-numeric:tabular-nums}.combo-line{display:flex;justify-content:space-between;align-items:center}.combo-value{color:var(--cyan);font-size:26px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1}.combo-value.pulse{animation:combo-pop .18s ease-out}@keyframes combo-pop{50%{transform:scale(1.18)}}.combo-bonus{color:#c6bacf;font-size:11px;margin-top:8px}.shield-label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:9px;color:var(--muted);font-size:11px}.shield-label strong{color:var(--cyan);font-size:12px}.shield-gauge{display:flex;gap:4px}.shield-gauge i{height:6px;background:#303a50;border-radius:3px;flex:1}.shield-gauge i.full{background:linear-gradient(90deg,#65bfea,#9bffe4);box-shadow:0 0 7px #82f3e84a}.shield-panel.active{background:#20343b;border-color:#5cbaad}.detail{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:12px;color:var(--muted)}.detail:first-child{padding-top:1px}.detail:last-child{padding-bottom:0}.detail strong{font-size:14px;font-variant-numeric:tabular-nums;color:#f0f4ff;font-weight:750}.detail b{font-weight:650}.detail .off{color:var(--cyan)}.detail .def{color:#ffafc4}.detail .warning{color:#f5cc8f}.subline{display:flex;justify-content:space-between;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid #343b50;color:var(--muted);font-size:11px}.subline strong{font-size:12px;color:#e4e6f8;font-variant-numeric:tabular-nums}
+.side{display:grid;gap:10px}.panel{background:#161b29;border:1px solid var(--line);border-radius:11px;padding:13px 14px}.boss-info{background:radial-gradient(ellipse at top,color-mix(in srgb,var(--boss) 15%,#171c2b),#161b29 70%)}.rounds{display:flex;gap:6px;margin-bottom:13px}.rounds i{height:5px;background:#333950;flex:1;border-radius:4px}.rounds i.active{background:var(--boss);box-shadow:0 0 10px color-mix(in srgb,var(--boss) 55%,transparent)}.rounds i.done{background:var(--cyan)}.round-head{display:flex;align-items:center;justify-content:space-between}.round-title{font-size:12px;color:var(--boss);font-weight:750}.round-info{margin:8px 0 0;font-size:19px;font-weight:850;letter-spacing:-.4px}.pattern{font-size:12px;margin:5px 0 0;color:#9fb0cc}.score-head{display:flex;justify-content:space-between;align-items:baseline}.score-number{display:block;font-size:28px;font-weight:850;line-height:1.1;margin-top:6px;letter-spacing:-.8px;font-variant-numeric:tabular-nums}.best-line{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-top:9px}.best-line strong{color:#d4dbea;max-width:60%;font-variant-numeric:tabular-nums}.combo-line{display:flex;justify-content:space-between;align-items:center}.combo-value{color:var(--cyan);font-size:26px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1}.combo-value.pulse{animation:combo-pop .18s ease-out}@keyframes combo-pop{50%{transform:scale(1.18)}}.combo-bonus{color:#c6bacf;font-size:11px;margin-top:8px}.detail{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:12px;color:var(--muted)}.detail:first-child{padding-top:1px}.detail:last-child{padding-bottom:0}.detail strong{font-size:14px;font-variant-numeric:tabular-nums;color:#f0f4ff;font-weight:750}.detail b{font-weight:650}.detail .off{color:var(--cyan)}.detail .def{color:#ffafc4}.detail .warning{color:#f5cc8f}.subline{display:flex;justify-content:space-between;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid #343b50;color:var(--muted);font-size:11px}.subline strong{font-size:12px;color:#e4e6f8;font-variant-numeric:tabular-nums}
 .overlay{position:absolute;inset:0;display:grid;place-items:center;padding:13px;background:#0b101ed9;backdrop-filter:blur(6px);z-index:10;overflow:auto}.dialog{width:min(100%,445px);max-height:100%;overflow:auto;background:#1a2032;border:1px solid #4b5068;border-radius:13px;padding:21px;box-shadow:0 17px 55px #0007}.dialog h1,.dialog h2{margin:0 0 8px;line-height:1.15;font-size:27px;letter-spacing:-.8px}.dialog p{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 13px}.difficulties{display:grid;gap:7px;margin:13px 0}.level{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border:1px solid #3a435c;background:#22293d;border-radius:8px;padding:9px 12px}.level strong{font-size:14px}.level span{font-size:11px;color:#aab3c9}.level span b{color:#d9d7ef}.level[aria-pressed=true]{border-color:#96fce2;background:#263d43}.level[aria-pressed=true] strong,.level[aria-pressed=true] span b{color:var(--cyan)}.primary,.secondary{width:100%;border-radius:8px;font-size:14px;font-weight:800;padding:11px}.primary{border:0;color:#13362f;background:var(--cyan)}.primary:hover{filter:brightness(1.06)}.secondary{border:1px solid #4b5269;background:#283149;color:var(--ink);margin-top:7px;font-size:13px}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}.result-cell{background:#222b40;border:1px solid #3d465e;padding:8px;border-radius:6px;min-width:0}.result-cell small{display:block;font-size:10px;color:var(--muted)}.result-cell strong{display:block;margin-top:4px;font-size:19px;letter-spacing:-.4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.rank{color:var(--cyan)}.result-rank{display:flex;align-items:baseline;gap:12px}.result-rank .rank{font-size:33px;font-weight:950}.new-record{color:var(--cyan);font-size:12px;font-weight:750;margin-bottom:7px}
 @media(max-width:820px){.app{width:calc(100% - 18px);padding:13px 0}.layout{grid-template-columns:minmax(0,1fr) 192px;gap:8px}.panel{padding:11px 12px}.hud{grid-template-columns:111px 1fr;gap:10px;padding:11px}.heart{width:19px;height:19px}.boss{width:180px}.boss img{width:122px;height:114px}.boss-orbit{width:117px;height:117px}.stage{height:clamp(330px,53vh,485px)}.attack-word{font-size:19px}.attack-panel{padding:10px;gap:8px}}
 @media(max-width:620px){.app{width:calc(100% - 12px);padding:9px 0 15px}.top{margin-bottom:10px}.brand{font-size:22px}.top-left,.top-right{gap:6px}.mode,.tool,.back{font-size:10px}.top-sep{height:16px}.tool{padding:6px}.tool svg{width:13px;height:13px}.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr;gap:6px}.boss-info{grid-row:span 1}.panel{padding:9px 11px}.round-info{font-size:16px}.score-number{font-size:23px}.stage{height:clamp(310px,46vh,440px)}.hud{padding:10px}.boss img{height:90px;width:105px}.boss-orbit{width:94px;height:94px}.boss strong{font-size:10px}.console{padding:9px}.attack-panel{min-height:52px;margin-bottom:7px;padding:8px;gap:6px}.attack-word{font-size:16px}.attack-copy small,.attack-count{font-size:9px}.entry{font-size:16px;padding:9px 10px}.enter-button{padding:9px}.block{font-size:12px;padding:5px 4px;min-height:34px}.dialog{padding:14px}.dialog h1,.dialog h2{font-size:22px}.dialog p{font-size:11px}.level{padding:7px 9px}.level strong{font-size:13px}.level span{font-size:10px}.result-cell strong{font-size:16px}.result-grid{gap:4px}.input-hints{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.boss img,.boss-orbit:before,.ship-engine,.combo-value.pulse,.attack-panel.flash:after{animation:none}.ship,.hp-track i,.ship-shield{transition:none}.fx-layer{display:none}}
+@media(prefers-reduced-motion:reduce){.boss img,.boss-orbit:before,.ship-engine,.combo-value.pulse,.attack-panel.flash:after{animation:none}.ship,.hp-track i{transition:none}.fx-layer{display:none}}
+/* Five narrower lanes and direct-select movement. */
+.stage{height:clamp(320px,51vh,504px)}
+.floor{bottom:46px}.hazards{bottom:46px}
+.lane:after{bottom:8px;width:25px;left:calc(50% - 12.5px)}.lane.safe{background:linear-gradient(0deg,#74f5d925,transparent 65%)}
+.lane.safe:after{background:#91ffe2;box-shadow:0 0 12px #78fce7}.lane.danger{background:linear-gradient(0deg,#ed597a32,transparent 65%)}
+.lane-key{display:flex;align-items:center;justify-content:center;gap:5px;min-height:34px;background:#171d2e;color:#8f9eb8;border:0;border-top:1px solid #30394d;border-right:1px solid #30394d;transition:background .12s,color .12s;font-size:10px;font-weight:800;padding:3px 2px;position:relative}
+.lane-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#141a29}
+.lane-key:last-child{border-right:0}.lane-key kbd{font:inherit;font-size:12px;font-weight:850;background:#242d43;border:1px solid #3e4b64;border-radius:4px;padding:3px 7px;color:#cad7ea}
+.lane-key.active{background:#23414b;color:#a7ffe8}.lane-key.active kbd{background:#a2fce2;color:#15413b;border-color:#a2fce2;box-shadow:0 0 10px #82f8d93d}
+.lane-key.danger{background:#432638;color:#ffc1d0}.lane-key.danger kbd{border-color:#ff94ab;color:#ffb7ca;background:#4c2a3c}.lane-key.safe{background:#203c3b;color:#a0ffe6}.lane-key.safe kbd{border-color:#8af6db;color:#b8fff0;background:#294e4b}
+.lane-key.active.safe kbd{background:#a0ffe4;color:#133d34}
+.lane-key:disabled{opacity:.65}
+.block{width:calc(20% - 12px);max-width:166px;min-height:39px;padding:7px 4px;font-size:clamp(11px,1.45vw,16px)}
+.hazard{width:20%}.hazard[data-state="warning"]{background:repeating-linear-gradient(135deg,transparent 0 15px,color-mix(in srgb,currentColor 14%,transparent) 15px 18px)}
+.hazard[data-state="impact"]{background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,currentColor 46%,transparent) 25%,color-mix(in srgb,currentColor 82%,white) 42%,#fff9ff 49% 51%,color-mix(in srgb,currentColor 82%,white) 58%,color-mix(in srgb,currentColor 46%,transparent) 75%,transparent 100%);box-shadow:0 0 20px color-mix(in srgb,currentColor 28%,transparent)}
+.hazard[data-state="impact"]:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 15px,#ffffff39 15px 17px);opacity:.4}
+.hazard[data-kind="spikes"]:is([data-state="travel"],[data-state="impact"]){background:none;box-shadow:none}
+.hazard[data-kind="spikes"]:is([data-state="travel"],[data-state="impact"]):after{display:none}
+.boss{width:184px;top:8px}.boss img{width:148px;height:137px}.boss-orbit{width:140px;height:140px}
+.boss-sigil{position:absolute;top:1px;width:150px;height:150px;border:1px solid color-mix(in srgb,var(--boss) 50%,transparent);transform:rotate(45deg) scale(.68);opacity:.40;box-shadow:0 0 16px color-mix(in srgb,var(--boss) 18%,transparent)}
+.boss-sigil:before,.boss-sigil:after{content:'';position:absolute;inset:8px;border:1px dashed color-mix(in srgb,var(--boss) 70%,transparent)}.boss-sigil:after{inset:19px;border:1px solid color-mix(in srgb,var(--boss) 25%,transparent);transform:rotate(45deg)}
+.boss-charge{position:absolute;top:14px;width:120px;height:120px;border:2px solid #ff97b1;border-radius:50%;opacity:0;transform:scale(1.5);box-shadow:0 0 22px #ff789a66,inset 0 0 15px #ff789a3b}
+.boss.alert .boss-charge{opacity:.8;animation:charge-orbit .8s ease-in-out infinite alternate}.boss.alert .boss-sigil{border-color:#ff9bb4;opacity:.72}
+@keyframes charge-orbit{to{transform:scale(.94);opacity:.45}}
+.boss.defeated .boss-sigil,.boss.defeated .boss-charge,.boss.defeated .boss-orbit{opacity:.2;animation:none}
+.ship{width:76px;height:42px;bottom:3px;transition:left .15s cubic-bezier(.17,.86,.26,1);filter:drop-shadow(0 0 8px #68ddf2a0)}
+.ship-shadow{position:absolute;inset:13px 5px -2px;background:#0612219c;filter:blur(4px);border-radius:50%;transform:scaleX(1.05)}
+.ship-body{inset:0 0 6px;background:linear-gradient(180deg,#dffbff 0 10%,#87bce0 10% 23%,#344f73 23% 35%,#c4e4f0 35% 41%,#45648d 41% 57%,#192b4b 57% 84%,#08182d 84%);clip-path:polygon(45% 0,55% 0,59% 11%,62% 27%,68% 41%,81% 46%,91% 56%,100% 78%,96% 90%,80% 82%,66% 68%,63% 96%,55% 100%,50% 87%,45% 100%,37% 96%,34% 68%,20% 82%,4% 90%,0 78%,9% 56%,19% 46%,32% 41%,38% 27%,41% 11%);box-shadow:none}
+.ship-body:before{inset:5px 23px 5px;background:linear-gradient(#d8ffff 0 14%,#65f8ec 14% 29%,#127e96 29% 59%,#294d6b 59% 72%,#a3e3f7 72% 80%,#134269 80%);clip-path:polygon(50% 0,75% 30%,82% 52%,68% 74%,66% 100%,34% 100%,32% 74%,18% 52%,25% 30%)}
+.ship-wing{position:absolute;top:20px;width:23px;height:12px;background:linear-gradient(180deg,#d8f2ff 0 15%,#8babc9 15% 30%,#2d4a6d 30% 60%,#84ffed 60% 73%,#233d5a 73%);clip-path:polygon(11% 39%,64% 0,100% 28%,70% 80%,0 100%)}
+.ship-wing.left{left:3px}.ship-wing.right{right:3px;transform:scaleX(-1)}
+.ship-core{position:absolute;left:calc(50% - 4px);top:23px;width:8px;height:7px;background:#d5fff9;box-shadow:0 0 7px #75ffe1,0 0 13px #46c5ff;border-radius:1px;clip-path:polygon(50% 0,100% 32%,100% 75%,50% 100%,0 75%,0 32%)}
+.ship-engine{bottom:0;height:13px;width:9px;left:24px;background:linear-gradient(#fff,#b6ffef 18%,#42dcf9 65%,#4269fc00);clip-path:polygon(0 0,100% 0,74% 75%,50% 100%,26% 75%);filter:drop-shadow(0 0 4px #66eaff)}
+.ship-engine+.ship-engine{left:auto;right:24px}
+.ship.moving{filter:drop-shadow(0 0 13px #66f5ed)}
+.stage.discharge{box-shadow:inset 0 0 34px #a2ffed42}
+.fx.attack-beam{width:37px;background:linear-gradient(90deg,transparent 0%,#61dbe429 17%,#8cfdf2 36%,#e7fffa 46%,#fff 49% 51%,#e7fffa 54%,#83fff1 64%,#67dcff25 83%,transparent 100%);filter:drop-shadow(0 0 13px #6ceeff);transform-origin:50% 0;overflow:hidden}
+.fx.attack-beam:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 19px,#d6fff98c 19px 22px);opacity:.62}
+.fx.beam-halo{width:68px;background:linear-gradient(90deg,transparent,#83fff735,transparent);transform-origin:50% 0;filter:blur(4px)}
+.fx.comet{width:17px;height:47px;transform-origin:center;background:linear-gradient(#fff,#b5fff3 25%,#69e7ff 70%,#53bffc00);border-radius:50% 50% 3px 3px;box-shadow:0 0 12px #76e5ff;clip-path:polygon(50% 0,90% 25%,100% 45%,70% 82%,50% 100%,30% 82%,0 45%,10% 25%)}
+.fx.ray{height:2px;width:55px;background:linear-gradient(90deg,#efffff,var(--fx,#8cffee),transparent);transform-origin:left center;border-radius:2px;box-shadow:0 0 7px var(--fx,#8cffee)}
+.fx.boss-ring{width:92px;height:92px;border:2px solid var(--fx,#8cffee);border-radius:50%;box-shadow:0 0 10px var(--fx,#8cffee),inset 0 0 10px var(--fx,#8cffee)}
+.fx.boss-burst{width:100px;height:100px;background:radial-gradient(circle,#f1fffae0 0%,#a3ffee91 12%,#9affed44 28%,transparent 64%);border-radius:50%;mix-blend-mode:screen}
+.fx.hazard-core{width:28px;height:28px;border:2px solid var(--fx,#ff9ab6);border-radius:50%;background:radial-gradient(circle,#fff8faff,var(--fx,#ff9ab6),transparent 70%);box-shadow:0 0 16px var(--fx,#ff9ab6)}
+.fx.dash{width:65px;height:11px;background:linear-gradient(90deg,transparent,#8efce0 65%,#eaffff);border-radius:2px;filter:drop-shadow(0 0 6px #81ffe0)}
+@media(max-width:820px){.stage{height:clamp(315px,50vh,465px)}.boss img{width:118px;height:108px}.boss-orbit{width:110px;height:110px}.boss-sigil{width:120px;height:120px}.boss-charge{width:90px;height:90px}.block{font-size:13px}}
+@media(max-width:620px){.stage{height:clamp(290px,43vh,420px)}.lane-key{min-height:31px}.lane-key kbd{padding:2px 6px}.lane-key span{font-size:9px}.boss img{width:94px;height:86px}.boss-orbit{width:87px;height:87px}.boss-sigil{width:100px;height:100px}.boss-charge{width:76px;height:76px}.ship{width:58px;height:34px}.ship-body:before{inset:3px 17px 5px}.ship-wing{width:17px;top:16px;height:10px}.ship-core{top:18px}.ship-engine{left:18px;width:7px;height:10px}.ship-engine+.ship-engine{right:18px}.floor{bottom:39px}.hazards{bottom:39px}.block{max-width:calc(20% - 5px);width:calc(20% - 5px);font-size:10px;padding:4px 2px;min-height:32px}.hazard .warning-label{font-size:9px;padding:2px 3px}}
+@media(prefers-reduced-motion:reduce){.boss.alert .boss-charge,.ship-engine{animation:none}.ship{transition:none}}
 </style>
 </head>
 <body>
@@ -35,41 +83,48 @@
 <header class="top"><div class="top-left"><a class="brand" href="./index.html">type<span>.ai</span></a><i class="top-sep" aria-hidden="true"></i><span class="mode">타자 보스전</span></div><div class="top-right"><button id="sound" class="tool" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>효과음 켜짐</span></button><button id="pause" class="tool" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>일시정지</button><a class="back" href="./index.html">타자 연습 ↗</a></div></header>
 <div class="layout"><section class="game">
 <div class="hud"><div><div class="hp-head"><span class="label">내 체력</span><span class="label" id="hpText">4 / 4</span></div><div class="hearts" id="health" role="img" aria-label="체력 4개"></div></div><div><div class="boss-hp-head"><span class="label">보스 체력 <span class="phase" id="bossPhase">공백의 사서</span></span><strong id="enemy">100%</strong></div><div class="hp-track" id="hpTrack" role="progressbar" aria-label="보스 체력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i class="lag" id="lag"></i><i class="actual" id="actual"></i></div></div></div>
-<section class="stage" id="stage" aria-label="탄막 전장"><div class="lanes" aria-hidden="true"><i class="lane"></i><i class="lane active"></i><i class="lane"></i></div><div class="floor"></div><div class="boss" id="boss"><div class="boss-orbit"></div><img src="./images/boss-archivist.webp" alt="" id="bossImage"><strong id="bossName">공백의 사서</strong></div><div class="hazards" id="hazards"></div><div class="objects" id="objects"></div><div class="ship" id="ship" aria-hidden="true"><i class="ship-engine"></i><i class="ship-engine"></i><i class="ship-body"></i><i class="ship-shield"></i></div><div class="fx-layer" id="fx"></div><div class="battle-toast" id="toast"></div>
-<div class="overlay" id="overlay"><div class="dialog" id="menu"><h1>타자 보스전</h1><p><b style="color:#ffafc4">붉은 단어</b>는 입력해 막고, <b style="color:#93fce0">민트색 문구</b>로 보스를 공격하세요. 방향키로 위험한 라인을 피하세요.</p><div class="difficulties"><button class="level" type="button" data-level="easy" aria-pressed="true"><strong>쉬움</strong><span><b>200~300타</b> · 짧은 단어</span></button><button class="level" type="button" data-level="hard" aria-pressed="false"><strong>보통</strong><span><b>300~400타</b> · 짧은 문장</span></button><button class="level" type="button" data-level="creator" aria-pressed="false"><strong>어려움</strong><span><b>500타 이상</b> · 긴 문장</span></button></div><button class="primary" id="start" type="button">전투 시작</button></div>
+<section class="stage" id="stage" aria-label="5레인 탄막 전장"><div class="lanes" aria-hidden="true"><i class="lane"></i><i class="lane"></i><i class="lane active"></i><i class="lane"></i><i class="lane"></i></div><div class="floor"></div><div class="boss" id="boss"><div class="boss-orbit"></div><div class="boss-sigil" aria-hidden="true"></div><div class="boss-charge" aria-hidden="true"></div><img src="./images/boss-archivist.webp" alt="" id="bossImage"><strong id="bossName">공백의 사서</strong></div><div class="hazards" id="hazards"></div><div class="objects" id="objects"></div><div class="ship" id="ship" aria-hidden="true"><i class="ship-engine left"></i><i class="ship-engine right"></i><i class="ship-shadow"></i><i class="ship-body"></i><i class="ship-wing left"></i><i class="ship-wing right"></i><i class="ship-core"></i></div><div class="fx-layer" id="fx"></div><div class="battle-toast" id="toast"></div>
+<div class="overlay" id="overlay"><div class="dialog" id="menu"><h1>타자 보스전</h1><p><b style="color:#ffafc4">붉은 단어</b>는 입력해 막고, <b style="color:#93fce0">민트색 문구</b>로 보스를 공격하세요. 숫자키 1~5로 원하는 레인에 즉시 이동하세요.</p><div class="difficulties"><button class="level" type="button" data-level="easy" aria-pressed="true"><strong>쉬움</strong><span><b>200~300타</b> · 짧은 단어</span></button><button class="level" type="button" data-level="hard" aria-pressed="false"><strong>보통</strong><span><b>300~400타</b> · 짧은 문장</span></button><button class="level" type="button" data-level="creator" aria-pressed="false"><strong>어려움</strong><span><b>500타 이상</b> · 긴 문장</span></button></div><button class="primary" id="start" type="button">전투 시작</button></div>
 <div class="dialog" id="pauseDialog" hidden><h2>일시정지</h2><p>전투가 멈췄어요. 준비되면 이어서 진행하세요.</p><button class="primary" id="resume" type="button">계속하기</button><button class="secondary" id="quit" type="button">난이도 선택</button></div>
 <div class="dialog" id="result" hidden><div class="result-rank"><h2 id="resultTitle" tabindex="-1"></h2><strong class="rank" id="resultRank"></strong></div><p id="resultDesc"></p><div class="new-record" id="newRecord" hidden>최고 기록 갱신!</div><div class="result-grid"><div class="result-cell"><small>점수</small><strong id="resultScore">0</strong></div><div class="result-cell"><small>정확도</small><strong id="resultAcc">0%</strong></div><div class="result-cell"><small>최고 콤보</small><strong id="resultCombo">0</strong></div><div class="result-cell"><small>전투 타수</small><strong id="resultCpm">0</strong></div><div class="result-cell"><small>공격 성공</small><strong id="resultAttack">0</strong></div><div class="result-cell"><small>방어 성공</small><strong id="resultDefend">0</strong></div></div><button class="primary" id="next" type="button">다음 라운드</button><button class="secondary" id="return" type="button">난이도 선택</button></div></div></section>
-<div class="console"><div class="attack-panel" id="attackPanel"><span class="attack-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/></svg>공격</span><div class="attack-copy"><small>문구 입력 시 보스에게 직접 피해</small><strong class="attack-word" id="attackWord">난이도를 선택하세요</strong></div><span class="attack-count" id="attackCount">—</span></div><div class="input-hints"><span><b class="def">방어</b> 붉은 블록 · <b class="off">공격</b> 민트색 문구</span><span>← → 이동 · Esc 입력 지우기</span></div><div class="input-row"><input id="entry" class="entry" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="방어 단어 또는 공격 문구 입력" aria-label="방어 단어 또는 공격 문구 입력" disabled><button class="enter-button" id="submit" type="button" disabled>Enter ↵</button></div><p class="status" id="status" aria-live="polite">전투 시작 후 입력하세요. 한글 조합은 Enter로 확정할 수 있어요.</p></div></section>
+<div class="lane-controls" id="laneControls" aria-label="레인 이동">
+<button class="lane-key" data-lane="0" type="button" aria-label="1번 레인 이동" disabled><kbd>1</kbd><span></span></button>
+<button class="lane-key" data-lane="1" type="button" aria-label="2번 레인 이동" disabled><kbd>2</kbd><span></span></button>
+<button class="lane-key active" data-lane="2" type="button" aria-label="3번 레인 이동" disabled><kbd>3</kbd><span></span></button>
+<button class="lane-key" data-lane="3" type="button" aria-label="4번 레인 이동" disabled><kbd>4</kbd><span></span></button>
+<button class="lane-key" data-lane="4" type="button" aria-label="5번 레인 이동" disabled><kbd>5</kbd><span></span></button>
+</div>
+<div class="console"><div class="attack-panel" id="attackPanel"><span class="attack-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/></svg>공격</span><div class="attack-copy"><small>문구 입력 시 보스에게 직접 피해</small><strong class="attack-word" id="attackWord">난이도를 선택하세요</strong></div><span class="attack-count" id="attackCount">—</span></div><div class="input-hints"><span><b class="def">방어</b> 붉은 블록 · <b class="off">공격</b> 민트색 문구</span><span>1~5 레인 이동 · Esc 입력 지우기</span></div><div class="input-row"><input id="entry" class="entry" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="방어 단어 또는 공격 문구 입력" aria-label="방어 단어 또는 공격 문구 입력" disabled><button class="enter-button" id="submit" type="button" disabled>Enter ↵</button></div><p class="status" id="status" aria-live="polite">전투 시작 후 입력하세요. 한글 조합은 Enter로 확정할 수 있어요.</p></div></section>
 <aside class="side"><section class="panel boss-info"><div class="rounds" aria-hidden="true"><i class="active"></i><i></i><i></i></div><div class="round-head"><span class="round-title" id="round">ROUND 1 / 3</span><span class="label" id="difficulty">쉬움</span></div><h2 class="round-info" id="bossSub">공허의 서고</h2><p class="pattern" id="pattern">단일 레이저</p></section>
 <section class="panel"><div class="score-head"><span class="label">점수</span></div><strong class="score-number" id="score">0</strong><div class="best-line"><span>최고 기록</span><strong id="best">0</strong></div></section>
 <section class="panel"><div class="combo-line"><span class="label">콤보</span><strong class="combo-value" id="combo">0</strong></div><div class="combo-bonus" id="comboBonus">성공할 때마다 점수 보너스</div></section>
-<section class="panel shield-panel" id="shieldPanel"><div class="shield-label"><strong>보호막</strong><span id="shieldText">0 / 4</span></div><div class="shield-gauge" id="shieldGauge" role="progressbar" aria-label="보호막 충전" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"></div></section>
 <section class="panel"><div class="detail"><b class="off">공격 성공</b><strong id="attackStat">0</strong></div><div class="detail"><b class="def">방어 성공</b><strong id="defendStat">0</strong></div><div class="detail"><b class="warning">회피 성공</b><strong id="dodgeStat">0</strong></div><div class="detail"><span>정확도</span><strong id="accuracy">100%</strong></div><div class="subline"><span>전투 타수 (추정)</span><strong id="cpm">0</strong></div></section></aside></div>
 </main>
 <script>
 'use strict';
 const BOSSES=[
- {name:'공백의 사서',sub:'공허의 서고',image:'boss-archivist.webp',color:'#be9dff',pattern:'단일 레이저'},
- {name:'붉은 교정자',sub:'붉은 심판',image:'boss-proofreader.webp',color:'#ff8298',pattern:'쌍방향 가시'},
- {name:'마지막 행',sub:'최후의 문장',image:'boss-last-line.webp',color:'#85e9ff',pattern:'연속 광속 파동'}
+ {name:'공백의 사서',sub:'공허의 서고',image:'boss-archivist.webp',color:'#be9dff',pattern:'2레인 교차 레이저'},
+ {name:'붉은 교정자',sub:'붉은 심판',image:'boss-proofreader.webp',color:'#ff8298',pattern:'3레인 가시 폭격'},
+ {name:'마지막 행',sub:'최후의 문장',image:'boss-last-line.webp',color:'#85e9ff',pattern:'연속 포위 파동'}
 ];
 const LEVELS={
- easy:{name:'쉬움',range:'200~300타',cpm:220,hp:4,targets:8,share:.44,warning:1750,margin:4000,shieldEvery:4,firstHazard:6500,hazardGap:6800,
+ easy:{name:'쉬움',range:'200~300타',cpm:220,hp:4,targets:8,share:.44,warning:1750,margin:4000,firstHazard:6500,hazardGap:6800,
  defense:['별','달','구름','바람','파도','하늘','노을','바다','소리','기억','바위','나무','모래','새벽','비밀','안개','여우','미로','노래','햇살','연기','불꽃','빛','얼음','눈','숲','흔적','달빛','고요','우주','오로라'],
  offense:['반격','섬광','유성','공명','파동','폭발','돌파','가속','광선','용기','해방','기세','질풍','궤도','전류','신호','일격','진동','집중','돌진','충격','번개','돌격','힘']},
- hard:{name:'보통',range:'300~400타',cpm:350,hp:3,targets:9,share:.45,warning:1450,margin:4050,shieldEvery:5,firstHazard:5500,hazardGap:6100,
+ hard:{name:'보통',range:'300~400타',cpm:350,hp:3,targets:9,share:.45,warning:1450,margin:4050,firstHazard:5500,hazardGap:6100,
  defense:['빛나는 별','고요한 밤','푸른 하늘','바람결','하얀 구름','안개 속','새로운 꿈','바닷가','아침 햇살','작은 나무','은하수','겨울밤','순간 이동','낙엽 소리','검은 그림자','달빛 정원','푸른 파도','별의 노래','나침반','아지랑이','노을빛','비밀의 문','구름 사이','시간의 숲','작은 기적','별똥별','차가운 이슬','고요한 바다'],
  offense:['공명의 파동','별을 향해서','경계를 돌파해','에너지 방출','빛의 일격','한계를 넘어','광선을 발사해','의지를 불태워','별빛을 모아','번개처럼 돌진','시간을 초월해','어둠을 밝혀','하늘을 가르며','잠든 힘을 깨워','강렬한 반격','새로운 도약','거대한 파동','한줄기의 빛','정면으로 맞서','힘을 집중해','멈추지 않아','마지막 반격']},
- creator:{name:'어려움',range:'500타 이상',cpm:500,hp:2,targets:10,share:.43,warning:1250,margin:4700,shieldEvery:5,firstHazard:4700,hazardGap:5250,
+ creator:{name:'어려움',range:'500타 이상',cpm:500,hp:2,targets:10,share:.43,warning:1250,margin:4700,firstHazard:4700,hazardGap:5250,
  defense:['나뭇잎 사이의 빛','나선형 은하','찬란한 새벽','어둠 속의 별','깊은 바다의 노래','잊혀진 기억','구름 너머 하늘','고요한 겨울밤','미지의 행성','새로운 물결','바람의 흔적','푸른 별의 정원','빛의 잔상','유리 같은 파도','겨울의 달빛','새벽의 나침반','시간의 조각','밤하늘의 무지개','밤의 끝자락','별빛이 내리는 날','멀리 보이는 섬','꿈속의 풍경','은하의 중심','해가 지는 방향','차가운 안개','푸른빛 소용돌이','연꽃이 핀 호수','모래 위의 발자국'],
  offense:['빛나는 별들이 길을 비춘다','한계를 넘어 새로운 길로 간다','어둠 속에서 빛을 찾아','멈추지 않고 앞으로 나아가자','은하수 끝에서 빛을 발견했다','흐르는 시간을 따라 끝까지','모든 에너지를 한곳에 집중해','고요한 순간을 깨우는 광선','폭풍을 넘어 새벽을 마주한다','쏟아지는 별빛을 가르며 달려','새로운 세계를 향해 나아간다','끝없는 가능성을 향해 돌진해','아득한 빛을 따라 길을 찾아','마지막 순간까지 포기하지 않아','두려움을 넘어 기회를 잡아','반짝이는 순간을 기억하고 달려','밝게 빛나는 미래를 향하여','별이 지는 밤을 지나 다시','우리의 힘을 하나로 모아','끝없는 우주에 빛을 남긴다']}
 };
+const LANE_COUNT=5, ALL_LANES=Array.from({length:LANE_COUNT},(_,i)=>i);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), normalize=s=>s.normalize('NFC').trim().replace(/\s+/g,' '), overlap=(a,b)=>Boolean(a&&b&&(a.startsWith(b)||b.startsWith(a)));
 function shuffle(a,random=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function strokes(text){let total=0;for(const c of text.normalize('NFC')){const n=c.charCodeAt(0)-0xac00;if(n>=0&&n<11172){const vowel=Math.floor(n%588/28),tail=n%28;total+=2+([9,10,11,14,15,16,19].includes(vowel)?1:0)+(tail?([3,5,6,9,10,11,12,13,14,15,18].includes(tail)?2:1):0)}else total++}return total}
 function makeRun(key){return{key,score:0,combo:0,maxCombo:0,correct:0,wrong:0,miss:0,attacks:0,defends:0,dodges:0,typed:0,elapsed:0,completed:0}}
 function newRound(key,index,run=makeRun(key),random=Math.random){
- const level=LEVELS[key],g={key,index,level,run,hp:level.hp,maxHP:level.hp,shield:0,shieldProgress:0,damage:0,targets:level.targets+index,elapsed:0,spawnAt:850,nextHazardAt:level.firstHazard,hazards:[],pattern:0,playerLane:1,lastLane:-1,blocks:[],deck:shuffle(level.defense,random),attackDeck:shuffle(level.offense,random),attackWord:null,phase:'playing',invulnerableUntil:0,nextId:0,events:[]};
+ const level=LEVELS[key],g={key,index,level,run,hp:level.hp,maxHP:level.hp,damage:0,targets:level.targets+index,elapsed:0,spawnAt:850,nextHazardAt:level.firstHazard,hazards:[],pattern:0,playerLane:2,lastLane:-1,blocks:[],deck:shuffle(level.defense,random),attackDeck:shuffle(level.offense,random),attackWord:null,phase:'playing',invulnerableUntil:0,nextId:0,events:[]};
  g.attackWord=pickAttack(g,random);return g;
 }
 function pickAttack(g,random=Math.random){
@@ -85,22 +140,30 @@ function hitPlayer(g,reason){
  if(reason==='block'){r.miss++;r.combo=0;}
  if(g.elapsed<g.invulnerableUntil)return;
  r.combo=0;
- if(g.shield){g.shield=0;g.invulnerableUntil=g.elapsed+500;g.events.push({kind:'shield',reason});return}
  g.hp=Math.max(0,g.hp-1);g.invulnerableUntil=g.elapsed+750;g.events.push({kind:'hit',reason});
  if(!g.hp)g.phase='lost';
 }
-function move(g,dir){if(g.phase!=='playing')return false;const prev=g.playerLane;g.playerLane=clamp(g.playerLane+dir,0,2);return prev!==g.playerLane}
+function moveTo(g,lane){if(g.phase!=='playing'||!Number.isInteger(lane)||lane<0||lane>=LANE_COUNT)return false;const prev=g.playerLane;g.playerLane=lane;return prev!==g.playerLane}
+function move(g,dir){return moveTo(g,clamp(g.playerLane+dir,0,LANE_COUNT-1))}
 function launchHazards(g,random){
- const warning=g.level.warning-g.index*70,pattern=g.pattern++,target=random()<.70?g.playerLane:Math.floor(random()*3);
+ const warning=g.level.warning-g.index*60,pattern=g.pattern++,target=random()<.78?g.playerLane:Math.floor(random()*LANE_COUNT);
+ // A dangerous wave always leaves at least one genuinely safe lane.
+ const ordered=(center,count)=>{
+  const pool=shuffle(ALL_LANES.filter(i=>i!==center),random);
+  return [center,...pool.slice(0,count-1)].sort((a,b)=>a-b);
+ };
  let groups;
- if(g.index===0)groups=[{lanes:[target],kind:pattern%2===0?'laser':'spikes',offset:0}];
- else if(g.index===1){const safe=(target+1+Math.floor(random()*2))%3;groups=[{lanes:[0,1,2].filter(i=>i!==safe),kind:pattern%2===0?'spikes':'laser',offset:0}]}
- else{
-  const order=pattern%2===0?[target,(target+1)%3,(target+2)%3]:[target,(target+2)%3,(target+1)%3];
-  groups=[{lanes:[order[0]],kind:'laser',offset:0},{lanes:[order[1]],kind:'pulse',offset:warning*.75},{lanes:[order[2]],kind:'laser',offset:warning*1.5}];
+ if(g.index===0){
+  groups=[{lanes:ordered(target,2),kind:pattern%2===0?'laser':'spikes',offset:0}];
+ }else if(g.index===1){
+  groups=[{lanes:ordered(target,3),kind:pattern%2===0?'spikes':'laser',offset:0}];
+ }else{
+  const first=ordered(target,3),safe1=ALL_LANES.filter(i=>!first.includes(i)),secondCenter=safe1[Math.floor(random()*safe1.length)],
+  second=ordered(secondCenter,pattern%2===0?4:3),safe2=ALL_LANES.filter(i=>!second.includes(i)),thirdCenter=safe2[Math.floor(random()*safe2.length)];
+  groups=[{lanes:first,kind:'laser',offset:0},{lanes:second,kind:'pulse',offset:warning+480},{lanes:ordered(thirdCenter,3),kind:'laser',offset:2*(warning+480)}];
  }
  for(const group of groups){const start=g.elapsed+group.offset,impact=start+warning+(group.kind==='spikes'?420:0);g.hazards.push({id:++g.nextId,...group,start,launch:start+warning,impact,end:impact+300,resolved:false,warned:false})}
- g.nextHazardAt=Math.max(...g.hazards.map(h=>h.end))+g.level.hazardGap*.68-g.index*340;
+ g.nextHazardAt=Math.max(...g.hazards.map(h=>h.end))+g.level.hazardGap*.65-g.index*340;
 }
 function spawn(g,random){
  if(g.blocks.length>=5||g.elapsed<g.spawnAt)return;
@@ -108,7 +171,7 @@ function spawn(g,random){
  const safe=w=>!overlap(w,g.attackWord)&&!g.blocks.some(b=>overlap(w,b.word));
  let pick=g.deck.findIndex(safe);if(pick<0&&!g.blocks.length){g.deck=shuffle(g.level.defense,random);pick=g.deck.findIndex(safe)}if(pick<0)return;
  const occupied=new Set(g.blocks.filter(b=>g.elapsed-b.start<1000).map(b=>b.lane));
- let lanes=[0,1,2].filter(i=>i!==g.lastLane&&!occupied.has(i));if(!lanes.length)lanes=[0,1,2].filter(i=>!occupied.has(i));if(!lanes.length)return;
+ let lanes=ALL_LANES.filter(i=>i!==g.lastLane&&!occupied.has(i));if(!lanes.length)lanes=ALL_LANES.filter(i=>!occupied.has(i));if(!lanes.length)return;
  const word=g.deck.splice(pick,1)[0],lane=lanes[Math.floor(random()*lanes.length)],work=strokes(word)*60000/g.level.cpm;
  const fall=clamp(work+g.level.margin-g.index*190,3600,10000);
  g.blocks.push({id:++g.nextId,word,lane,start:g.elapsed,end:g.elapsed+fall});
@@ -140,17 +203,16 @@ function submitWord(g,text,random=Math.random){
  }
  const i=g.blocks.findIndex(b=>b.word===value);if(i<0)return null;
  const block=g.blocks.splice(i,1)[0];g.run.correct++;g.run.defends++;g.run.typed+=strokes(block.word);addPoints(g,160+strokes(block.word)*5);
- let shieldEarned=false;if(!g.shield){if(++g.shieldProgress>=g.level.shieldEvery){g.shield=1;g.shieldProgress=0;shieldEarned=true}}
  if(!g.attackWord)g.attackWord=pickAttack(g,random);
- return {kind:'defend',block,shieldEarned}
+ return {kind:'defend',block}
 }
 function wrongInput(g){if(g.phase==='playing'){g.run.wrong++;g.run.combo=0}}
 const accuracy=r=>r.correct+r.wrong+r.miss?100*r.correct/(r.correct+r.wrong+r.miss):100;
 const combatCpm=r=>r.elapsed>0?Math.round(r.typed*60000/r.elapsed):0;
 const $=id=>document.getElementById(id),stage=$('stage'),entry=$('entry'),objects=$('objects'),hazardLayer=$('hazards'),fx=$('fx'),ship=$('ship');
-const lanes=[...document.querySelectorAll('.lane')],roundMarks=[...document.querySelectorAll('.rounds i')],buttons=[...document.querySelectorAll('[data-level]')];
+const lanes=[...document.querySelectorAll('.lane')],laneKeys=[...document.querySelectorAll('.lane-key')],roundMarks=[...document.querySelectorAll('.rounds i')],buttons=[...document.querySelectorAll('[data-level]')];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let selected='easy',game=null,run=null,frame=0,last=0,queued=0,composing=false,notes=new Map(),hazardNodes=new Map(),toastAnim=null,flashTimer=0,finishTimer=0,statusTimer=0,lastHudAt=0,records={},muted=false;
+let selected='easy',game=null,run=null,frame=0,last=0,queued=0,composing=false,notes=new Map(),hazardNodes=new Map(),toastAnim=null,flashTimer=0,finishTimer=0,statusTimer=0,lastHudAt=0,records={},muted=false,moveTimer=0,dischargeTimer=0;
 try{records=JSON.parse(localStorage.getItem('typeai-bullet-records-v2')||'{}')||{};muted=localStorage.getItem('typeai-bullet-muted')==='1'}catch{}
 function setSoundButton(){$('sound').setAttribute('aria-pressed',String(!muted));$('sound').classList.toggle('muted',muted);$('sound').querySelector('span').textContent=muted?'효과음 꺼짐':'효과음 켜짐'}
 setSoundButton();
@@ -171,29 +233,28 @@ function noise(dur,vol,freq,delay=0,filterType='bandpass'){
 function sound(name){
  if(muted)return;
  switch(name){
- case 'attack':osc(620,140,.17,.17,'triangle');osc(1200,360,.12,.08,'sawtooth');noise(.15,.09,1700);osc(93,37,.28,.24,'sine',.13);noise(.18,.10,700,.13,'lowpass');osc(660,880,.15,.055,'triangle',.17);break;
+ case 'attack':osc(390,1180,.08,.14,'triangle');osc(1550,250,.23,.085,'sawtooth',.08);osc(760,140,.21,.19,'triangle',.08);noise(.16,.10,2700,.07);osc(118,34,.36,.31,'sine',.20);noise(.22,.14,630,.21,'lowpass');osc(880,1320,.20,.055,'sine',.23);break;
  case 'defend':osc(830,1250,.065,.095,'triangle');osc(530,250,.09,.04,'square',.065);noise(.07,.05,2900,.055);break;
  case 'warn':osc(420,440,.10,.10,'triangle');osc(420,540,.11,.10,'triangle',.16);break;
  case 'hazard':osc(185,42,.26,.15,'sawtooth');noise(.22,.15,1250);osc(75,34,.25,.13);break;
  case 'hit':osc(230,65,.23,.12,'triangle');osc(95,43,.23,.23,'sine');noise(.15,.13,480,0,'lowpass');break;
- case 'shield':osc(440,660,.18,.10,'triangle');osc(660,880,.25,.10,'sine',.11);osc(880,1174,.20,.075,'sine',.20);break;
- case 'shieldBreak':noise(.18,.12,3300);osc(1050,340,.21,.13,'triangle');break;
+ case 'move':osc(420,680,.06,.037,'triangle');break;
+ case 'select':osc(440,660,.14,.10,'triangle');osc(660,880,.19,.08,'sine',.08);break;
  case 'wrong':osc(160,90,.11,.12,'triangle');break;
  case 'start': [330,440,550,660].forEach((f,i)=>osc(f,f,.22,.10,'triangle',i*.085));break;
  case 'victory':[440,554,660,880].forEach((f,i)=>osc(f,f,.30,.12,'triangle',i*.10));osc(220,330,.55,.12,'sine',.23);break;
  case 'lost': [330,247,196].forEach((f,i)=>osc(f,f*.8,.30,.095,'triangle',i*.16));break;
  }
 }
-$('sound').onclick=()=>{muted=!muted;try{localStorage.setItem('typeai-bullet-muted',muted?'1':'0')}catch{}setSoundButton();if(master&&audio)master.gain.setTargetAtTime(muted?0:.26,audio.currentTime,.02);if(!muted){unlockAudio();sound('shield')}};
+$('sound').onclick=()=>{muted=!muted;try{localStorage.setItem('typeai-bullet-muted',muted?'1':'0')}catch{}setSoundButton();if(master&&audio)master.gain.setTargetAtTime(muted?0:.26,audio.currentTime,.02);if(!muted){unlockAudio();sound('select')}};
 function setMode(mode){$('overlay').hidden=!mode;$('menu').hidden=mode!=='menu';$('pauseDialog').hidden=mode!=='pause';$('result').hidden=mode!=='result'}
 function info(message,kind=''){const el=$('status');el.textContent=message;el.className='status'+(kind?' '+kind:'')}
-function select(key){selected=key;const level=LEVELS[key];buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===key)));$('difficulty').textContent=level.name;$('best').textContent=(Number(records[key])||0).toLocaleString();drawHearts(level.hp,level.hp);drawShield(0,false,level.shieldEvery)}
+function select(key){selected=key;const level=LEVELS[key];buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===key)));$('difficulty').textContent=level.name;$('best').textContent=(Number(records[key])||0).toLocaleString();drawHearts(level.hp,level.hp)}
 function drawHearts(hp,max){$('hpText').textContent=hp+' / '+max;const row=$('health');row.setAttribute('aria-label','내 체력 '+max+'개 중 '+hp+'개');if(row.dataset.key===hp+'/'+max)return;row.dataset.key=hp+'/'+max;row.replaceChildren(...Array.from({length:max},(_,i)=>{const el=document.createElement('i');el.className='heart'+(i<hp?' full':'');return el}))}
-function drawShield(progress,shield,max){const gauge=$('shieldGauge'),amount=shield?max:progress;$('shieldPanel').classList.toggle('active',Boolean(shield));$('shieldText').textContent=shield?'준비 완료':progress+' / '+max;gauge.setAttribute('aria-valuemax',max);gauge.setAttribute('aria-valuenow',amount);const key=amount+'/'+max;if(gauge.dataset.key===key)return;gauge.dataset.key=key;gauge.replaceChildren(...Array.from({length:max},(_,i)=>{const el=document.createElement('i');el.className=i<amount?'full':'';return el}))}
 function bossInfo(index,completed=0){const b=BOSSES[index];$('app').style.setProperty('--boss',b.color);$('bossName').textContent=b.name;$('bossPhase').textContent=b.name;$('bossImage').src='./images/'+b.image;$('bossSub').textContent=b.sub;$('pattern').textContent=b.pattern;$('round').textContent='ROUND '+(index+1)+' / 3';roundMarks.forEach((m,i)=>m.className=i<completed?'done':i===index?'active':'');$('boss').classList.remove('alert','defeated')}
 function hud(full=true){
  if(!game||!run)return;const g=game,r=run,pct=Math.ceil((g.targets-g.damage)/g.targets*100);
- if(full){drawHearts(g.hp,g.maxHP);$('enemy').textContent=pct+'%';$('hpTrack').setAttribute('aria-valuenow',pct);$('actual').style.width=(g.targets-g.damage)/g.targets*100+'%';$('lag').style.width=(g.targets-g.damage)/g.targets*100+'%';$('attackCount').textContent=g.damage+' / '+g.targets;drawShield(g.shieldProgress,g.shield,g.level.shieldEvery);ship.classList.toggle('shielded',Boolean(g.shield));
+ if(full){drawHearts(g.hp,g.maxHP);$('enemy').textContent=pct+'%';$('hpTrack').setAttribute('aria-valuenow',pct);$('actual').style.width=(g.targets-g.damage)/g.targets*100+'%';$('lag').style.width=(g.targets-g.damage)/g.targets*100+'%';$('attackCount').textContent=g.damage+' / '+g.targets;
   $('score').textContent=r.score.toLocaleString();$('combo').textContent=r.combo;$('comboBonus').textContent=r.combo>0?'점수 보너스 ×'+(1+Math.min(r.combo-1,20)*.035).toFixed(2):'성공할 때마다 점수 보너스';$('attackStat').textContent=r.attacks;$('defendStat').textContent=r.defends;$('dodgeStat').textContent=r.dodges;$('accuracy').textContent=accuracy(r).toFixed(1).replace(/\.0$/,'')+'%'}
  $('cpm').textContent=combatCpm(r).toLocaleString();
 }
@@ -202,10 +263,12 @@ function renderAttack(){
  if(prompt.dataset.word!==word||prompt.dataset.prefix!==String(prefix)){prompt.dataset.word=word;prompt.dataset.prefix=prefix;const span=document.createElement('span');span.className='prefix';span.textContent=word.slice(0,prefix);prompt.replaceChildren(span,word.slice(prefix))}
  $('attackPanel').classList.toggle('match',Boolean(prefix));
 }
-function updateLane(){if(!game)return;ship.style.left=(game.playerLane+.5)*100/3+'%';lanes.forEach((l,i)=>l.classList.toggle('active',i===game.playerLane))}
-function cleanField(){cancelAnimationFrame(frame);cancelAnimationFrame(queued);clearTimeout(flashTimer);clearTimeout(finishTimer);clearTimeout(statusTimer);toastAnim?.cancel();$('toast').style.opacity='0';objects.replaceChildren();hazardLayer.replaceChildren();fx.replaceChildren();notes.clear();hazardNodes.clear();stage.classList.remove('hit','shield-impact','victory');entry.classList.remove('bad');ship.classList.remove('invulnerable','shielded');$('attackPanel').classList.remove('match','flash');lanes.forEach(l=>l.classList.remove('danger'));entry.value='';composing=false}
+function updateLane(){if(!game)return;ship.style.left=(game.playerLane+.5)*100/LANE_COUNT+'%';lanes.forEach((l,i)=>l.classList.toggle('active',i===game.playerLane));laneKeys.forEach((key,i)=>{key.classList.toggle('active',i===game.playerLane);key.setAttribute('aria-pressed',String(i===game.playerLane))})}
+function enableLaneKeys(enabled){laneKeys.forEach(k=>k.disabled=!enabled)}
+function clearLaneIndicators(){lanes.forEach(l=>l.classList.remove('danger','safe'));laneKeys.forEach(k=>{k.classList.remove('danger','safe');k.querySelector('span').textContent=''})}
+function cleanField(){cancelAnimationFrame(frame);cancelAnimationFrame(queued);clearTimeout(flashTimer);clearTimeout(finishTimer);clearTimeout(statusTimer);clearTimeout(moveTimer);clearTimeout(dischargeTimer);toastAnim?.cancel();$('toast').style.opacity='0';objects.replaceChildren();hazardLayer.replaceChildren();fx.replaceChildren();notes.clear();hazardNodes.clear();stage.classList.remove('hit','discharge','victory');entry.classList.remove('bad');ship.classList.remove('invulnerable','moving');$('attackPanel').classList.remove('match','flash');clearLaneIndicators();entry.value='';composing=false}
 function startRound(index){
- cleanField();unlockAudio();sound('start');game=newRound(selected,index,run);bossInfo(index,run.completed);updateLane();hud();renderAttack();setMode(null);entry.disabled=false;$('submit').disabled=false;$('pause').disabled=false;entry.focus();info('붉은 단어를 막고 민트색 문구로 공격하세요.');last=performance.now();lastHudAt=0;frame=requestAnimationFrame(tick);
+ cleanField();unlockAudio();sound('start');game=newRound(selected,index,run);bossInfo(index,run.completed);updateLane();hud();renderAttack();setMode(null);entry.disabled=false;$('submit').disabled=false;$('pause').disabled=false;enableLaneKeys(true);entry.focus();info('붉은 단어는 방어, 민트색 문구는 공격 · 숫자키 1~5로 이동하세요.');last=performance.now();lastHudAt=0;frame=requestAnimationFrame(tick);
 }
 function freshRun(){run=makeRun(selected);startRound(0)}
 function draw(){
@@ -217,7 +280,7 @@ function draw(){
   const matched=typed&&b.word.startsWith(typed)?typed.length:0;
   if(node.dataset.matched!==String(matched)){node.dataset.matched=matched;const prefix=document.createElement('span');prefix.className='prefix';prefix.textContent=b.word.slice(0,matched);node.firstChild.replaceChildren(prefix,b.word.slice(matched))}
   const p=clamp((g.elapsed-b.start)/(b.end-b.start),0,1);
-  node.style.left=(b.lane+.5)*100/3+'%';node.style.transform='translate(-50%,'+(top+p*Math.max(0,stage.clientHeight-34-node.offsetHeight-top))+'px)';node.lastChild.style.width=(1-p)*100+'%';
+  node.style.left=(b.lane+.5)*100/LANE_COUNT+'%';node.style.transform='translate(-50%,'+(top+p*Math.max(0,stage.clientHeight-46-node.offsetHeight-top))+'px)';node.lastChild.style.width=(1-p)*100+'%';
   node.classList.toggle('matched',Boolean(matched));node.classList.toggle('urgent',p>.76);
  }
 }
@@ -225,11 +288,19 @@ function drawHazards(){
  if(!game)return;const g=game,active=new Set();let warning=false;
  for(const h of g.hazards){if(g.elapsed<h.start||g.elapsed>=h.end)continue;for(const lane of h.lanes){
   const key=h.id+'-'+lane;active.add(key);let node=hazardNodes.get(key);
-  if(!node){node=document.createElement('div');node.className='hazard';node.dataset.kind=h.kind;node.style.left=lane*100/3+'%';const label=document.createElement('span');label.className='warning-label';label.textContent=h.kind==='spikes'?'가시 경고':h.kind==='pulse'?'파동 경고':'레이저 경고';const bar=document.createElement('i');bar.className='warning-timer';node.append(label,bar);hazardLayer.append(node);hazardNodes.set(key,node)}
+  if(!node){node=document.createElement('div');node.className='hazard';node.dataset.kind=h.kind;node.style.left=lane*100/LANE_COUNT+'%';const label=document.createElement('span');label.className='warning-label';label.textContent=h.kind==='spikes'?'가시 경고':h.kind==='pulse'?'파동 경고':'레이저 경고';const bar=document.createElement('i');bar.className='warning-timer';node.append(label,bar);hazardLayer.append(node);hazardNodes.set(key,node)}
   node.dataset.state=g.elapsed<h.launch?'warning':g.elapsed<h.impact?'travel':'impact';node.lastChild.style.transform='scaleX('+clamp((h.launch-g.elapsed)/(h.launch-h.start),0,1)+')';node.style.setProperty('--travel',clamp((g.elapsed-h.launch)/Math.max(1,h.impact-h.launch),0,1));if(g.elapsed<h.impact)warning=true;
  }}
  for(const [key,node] of hazardNodes)if(!active.has(key)){node.remove();hazardNodes.delete(key)}
- $('boss').classList.toggle('alert',warning);lanes.forEach((l,i)=>l.classList.toggle('danger',g.hazards.some(h=>h.start<=g.elapsed&&h.impact>=g.elapsed&&h.lanes.includes(i))));
+ $('boss').classList.toggle('alert',warning);
+ const activeHazard=g.hazards.find(h=>h.start<=g.elapsed&&h.impact>=g.elapsed&&!h.resolved);
+ for(let i=0;i<LANE_COUNT;i++){
+  const danger=Boolean(activeHazard?.lanes.includes(i)),safe=Boolean(activeHazard&&!danger);
+  lanes[i].classList.toggle('danger',danger);lanes[i].classList.toggle('safe',safe);
+  laneKeys[i].classList.toggle('danger',danger);laneKeys[i].classList.toggle('safe',safe);
+  const label=danger?'위험':safe?'안전':'';const caption=laneKeys[i].querySelector('span');if(caption.textContent!==label)caption.textContent=label;
+ }
+
 }
 function toast(text,color=''){const el=$('toast');toastAnim?.cancel();el.textContent=text;el.className='battle-toast'+(color?' '+color:'');el.style.opacity='1';if(!reduced.matches)toastAnim=el.animate([{opacity:1,transform:'translate(-50%,-50%) scale(.9)'},{opacity:1,transform:'translate(-50%,-50%) scale(1.06)',offset:.2},{opacity:0,transform:'translate(-50%,-65%) scale(1)'}],{duration:650,fill:'forwards'});else toastAnim=el.animate([{opacity:1},{opacity:0}],{duration:550,fill:'forwards'})}
 function effect(className,x,y,color){const el=document.createElement('i');el.className='fx '+className;el.style.left=x+'px';el.style.top=y+'px';if(color)el.style.setProperty('--fx',color);fx.append(el);return el}
@@ -248,19 +319,45 @@ function projectile(target,color,attack=false){
   const d=effect('damage',target.x,target.y-25,'#afffee');d.textContent='−'+Math.round(100/game.targets)+'%';anim(d,[{transform:'translate(-50%,-10px) scale(.75)',opacity:1},{transform:'translate(-50%,-40px) scale(1)',opacity:0}],{duration:670,easing:'ease-out'});
  }},()=>shot.remove())
 }
-function bossStrike(){const target=stageXY($('bossImage'));projectile(target,'#a7ffee',true);if(!reduced.matches){
- const from=stageXY(ship),beam=effect('beam',from.x-13,from.y);beam.style.height=Math.hypot(target.x-from.x,target.y-from.y)+'px';const angle=Math.atan2(from.x-target.x,target.y-from.y)*180/Math.PI;
- anim(beam,[{transform:'rotate('+angle+'deg) scaleX(.1)',opacity:0},{transform:'rotate('+angle+'deg) scaleX(1)',opacity:.85,offset:.25},{transform:'rotate('+angle+'deg) scaleX(.08)',opacity:0}],{duration:240,easing:'ease-out'})
- }}
-function flashStage(cls){stage.classList.remove('hit','shield-impact');stage.classList.add(cls);clearTimeout(flashTimer);flashTimer=setTimeout(()=>stage.classList.remove(cls),220)}
+function bossStrike(){
+ const owner=game;if(reduced.matches)return;const from=stageXY(ship),target=stageXY($('bossImage')),length=Math.hypot(target.x-from.x,target.y-from.y),angle=Math.atan2(from.x-target.x,target.y-from.y)*180/Math.PI;
+ // Charge flare + a piercing core, a halo and traveling comet timed to the impact.
+ particleBurst(from.x,from.y,'#a5fff0',10,34);
+ stage.classList.add('discharge');clearTimeout(dischargeTimer);dischargeTimer=setTimeout(()=>stage.classList.remove('discharge'),360);
+ const launchDelay=60,duration=175;
+ const halo=effect('beam-halo',from.x-34,from.y);halo.style.height=length+'px';
+ anim(halo,[{transform:'rotate('+angle+'deg) scaleX(.1)',opacity:0},{transform:'rotate('+angle+'deg) scaleX(1)',opacity:.8,offset:.28},{transform:'rotate('+angle+'deg) scaleX(.2)',opacity:0}],{duration:330,delay:launchDelay,easing:'ease-out'});
+ const beam=effect('attack-beam',from.x-18.5,from.y);beam.style.height=length+'px';
+ anim(beam,[{transform:'rotate('+angle+'deg) scaleX(.10) scaleY(.1)',opacity:.1},{transform:'rotate('+angle+'deg) scaleX(1.05) scaleY(1)',opacity:1,offset:.34},{transform:'rotate('+angle+'deg) scaleX(.82) scaleY(1)',opacity:.92,offset:.57},{transform:'rotate('+angle+'deg) scaleX(.03) scaleY(1)',opacity:0}],{duration:300,delay:launchDelay,easing:'cubic-bezier(.1,.65,.35,1)'});
+ const comet=effect('comet',from.x,from.y);
+ const flight=comet.animate([{transform:'translate(-50%,-50%) rotate('+(angle-180)+'deg) scale(.5)',opacity:.3},{transform:'translate('+(target.x-from.x-8.5)+'px,'+(target.y-from.y-23.5)+'px) rotate('+(angle-180)+'deg) scale(1.2)',opacity:1}],{duration,delay:launchDelay,easing:'cubic-bezier(.19,.8,.4,1)'});
+ flight.finished.then(()=>{comet.remove();if(game!==owner)return;bossImpact(target,owner)},()=>comet.remove())
+}
+function bossImpact(target,owner){
+ if(reduced.matches||game!==owner)return;
+ const color=BOSSES[owner.index].color;
+ const core=effect('boss-burst',target.x,target.y);anim(core,[{transform:'translate(-50%,-50%) scale(.28)',opacity:.7},{transform:'translate(-50%,-50%) scale(1.65)',opacity:.75,offset:.23},{transform:'translate(-50%,-50%) scale(2.15)',opacity:0}],{duration:400,easing:'ease-out'});
+ for(let i=0;i<3;i++){const ring=effect('boss-ring',target.x,target.y,i===1?color:'#b8fff4');anim(ring,[{transform:'translate(-50%,-50%) scale(.15)',opacity:.85},{transform:'translate(-50%,-50%) scale('+(1.65+i*.48)+')',opacity:0}],{duration:350+i*65,delay:i*48,easing:'cubic-bezier(.12,.65,.35,1)'})}
+ particleBurst(target.x,target.y,'#a4fff0',18,98);particleBurst(target.x,target.y,color,16,78);
+ for(let i=0;i<9;i++){const ang=i*40+Math.random()*22,ray=effect('ray',target.x,target.y,i%2?color:'#c4fff1');anim(ray,[{transform:'rotate('+ang+'deg) translateX(0px) scaleX(.25)',opacity:1},{transform:'rotate('+ang+'deg) translateX(60px) scaleX(1.1)',opacity:.8,offset:.4},{transform:'rotate('+ang+'deg) translateX(120px) scaleX(.3)',opacity:0}],{duration:350,easing:'ease-out'})}
+ $('bossImage').animate([{filter:'brightness(2.2) saturate(.75) drop-shadow(0 0 19px #c3fff9)',translate:'0 4px',scale:'.94 1.05'},{translate:'-5px -4px',scale:'1.04 .94',offset:.25},{translate:'4px 1px',scale:'.98 1.01',offset:.52},{translate:'0 0',scale:'1 1'}],{duration:385,easing:'cubic-bezier(.16,.7,.35,1)'});
+ const damage=effect('damage',target.x+18,target.y-18,'#a7fff2');damage.textContent='−'+Math.round(100/owner.targets)+'%';
+ anim(damage,[{transform:'translate(-50%,0) scale(.55)',opacity:0},{transform:'translate(-50%,-16px) scale(1.2)',opacity:1,offset:.2},{transform:'translate(-50%,-52px) scale(.96)',opacity:0}],{duration:810,easing:'ease-out'});
+}
+function hazardImpact(h){
+ if(reduced.matches)return;const b=stageXY($('bossImage')),color=h.kind==='spikes'?'#ffbc81':h.kind==='pulse'?'#bdb0ff':'#ff9aad';
+ const charge=effect('hazard-core',b.x,b.y,color);anim(charge,[{transform:'translate(-50%,-50%) scale(.5)',opacity:1},{transform:'translate(-50%,-50%) scale(2.7)',opacity:0}],{duration:330,easing:'ease-out'});
+ for(const lane of h.lanes){const x=(lane+.5)*stage.clientWidth/LANE_COUNT,y=stage.clientHeight-46;particleBurst(x,y,color,6,40)}
+ $('bossImage').animate([{filter:'brightness(1.5) drop-shadow(0 0 18px '+color+')',translate:'0 -4px'},{translate:'0 2px'},{translate:'0 0'}],{duration:270,easing:'ease-out'});
+}
+function flashStage(cls){stage.classList.remove('hit');stage.classList.add(cls);clearTimeout(flashTimer);flashTimer=setTimeout(()=>stage.classList.remove(cls),220)}
 function onEvent(event){
  switch(event.kind){
- case 'warn':sound('warn');info('위험 라인을 확인하고 피하세요.','danger');break;
- case 'hazard':sound('hazard');break;
+ case 'warn':sound('warn');info('경고! 안전하다고 표시된 번호의 키를 누르세요.','danger');break;
+ case 'hazard':sound('hazard');hazardImpact(event.hazard);break;
  case 'dodge':info('회피 성공!','success');break;
  case 'miss':{const node=notes.get(event.block);if(node){const p=stageXY(node);particleBurst(p.x,p.y,'#ff9bad',7,35)}info('방어 단어를 놓쳤어요.','danger');break}
  case 'hit':sound('hit');flashStage('hit');toast('피격','red');info(event.reason==='block'?'방어 실패 · 체력 -1':'보스 공격 피격 · 체력 -1','danger');if(!reduced.matches)stage.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],{duration:220});break;
- case 'shield':sound('shieldBreak');flashStage('shield-impact');toast('보호막 방어','gold');const p=stageXY(ship);particleBurst(p.x,p.y,'#a9ffe7',20,65);info('보호막이 공격을 막았어요.','success');break;
  }
 }
 function tick(t){
@@ -268,11 +365,11 @@ function tick(t){
  if(events.length)hud();else if(game.elapsed-lastHudAt>250){lastHudAt=game.elapsed;hud(false)}
  if(game.phase==='lost'){finish(false);return}frame=requestAnimationFrame(tick);
 }
-function steer(dir){if(!game||game.phase!=='playing')return;if(move(game,dir))updateLane()}
+function goLane(lane){if(!game||game.phase!=='playing')return;const from=stageXY(ship),prev=game.playerLane;if(moveTo(game,lane)){updateLane();sound('move');ship.classList.add('moving');clearTimeout(moveTimer);moveTimer=setTimeout(()=>ship.classList.remove('moving'),170);if(!reduced.matches){const streak=effect('dash',from.x-32,from.y);anim(streak,[{transform:'scaleX(.4) scaleY(.8)',opacity:.7},{transform:'translateX('+((lane-prev)*14)+'px) scaleX(1.7) scaleY(.25)',opacity:0}],{duration:200,easing:'ease-out'})}}}
+
 function submit(auto=true){
  if(!game||game.phase!=='playing'||composing)return false;
  const value=normalize(entry.value);if(!value)return false;
- if(value==='왼쪽'||value==='오른쪽'){steer(value==='왼쪽'?-1:1);entry.value='';draw();return true}
  if(auto&&[game.attackWord,...game.blocks.map(b=>b.word)].some(w=>w&&w!==value&&w.startsWith(value))){draw();return false}
  const result=submitWord(game,value);
  if(!result){
@@ -280,29 +377,51 @@ function submit(auto=true){
  }
  entry.value='';entry.classList.remove('bad');
  if(result.kind==='attack'){sound('attack');bossStrike();const panel=$('attackPanel');panel.classList.remove('flash');void panel.offsetWidth;panel.classList.add('flash');info('공격 명중! · 보스 체력 감소','success');if(run.combo%5===0)toast(run.combo+' COMBO','gold')}
- else{sound('defend');const node=notes.get(result.block);if(node)projectile(stageXY(node),'#ffc1cf');info('방어 성공! · '+result.block.word,'success');if(result.shieldEarned){sound('shield');toast('보호막 충전','gold');const p=stageXY(ship);particleBurst(p.x,p.y,'#a0ffe8',14,60);info('보호막 준비 완료 · 다음 피해를 한 번 막아요.','success')}else if(run.combo%5===0)toast(run.combo+' COMBO','gold')}
+ else{sound('defend');const node=notes.get(result.block);if(node)projectile(stageXY(node),'#ffc1cf');info('방어 성공! · '+result.block.word,'success');if(run.combo%5===0)toast(run.combo+' COMBO','gold')}
  const comboEl=$('combo');comboEl.classList.remove('pulse');void comboEl.offsetWidth;comboEl.classList.add('pulse');hud();draw();
- if(game.phase==='won'){cancelAnimationFrame(frame);entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;const owner=game;setTimeout(()=>{if(game!==owner)return;$('boss').classList.add('defeated');stage.classList.add('victory');const p=stageXY($('bossImage'));particleBurst(p.x,p.y,BOSSES[game.index].color,34,120);sound('victory');toast('BOSS CLEAR','gold')},230);finishTimer=setTimeout(()=>{if(game===owner)finish(true)},720)}
+ if(game.phase==='won'){cancelAnimationFrame(frame);entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;enableLaneKeys(false);const owner=game;setTimeout(()=>{if(game!==owner)return;$('boss').classList.add('defeated');stage.classList.add('victory');const p=stageXY($('bossImage'));particleBurst(p.x,p.y,BOSSES[game.index].color,34,120);sound('victory');toast('BOSS CLEAR','gold')},230);finishTimer=setTimeout(()=>{if(game===owner)finish(true)},720)}
  return true
 }
 function scheduleSubmit(){cancelAnimationFrame(queued);queued=requestAnimationFrame(()=>submit(true))}
 entry.addEventListener('compositionstart',()=>{composing=true;cancelAnimationFrame(queued)});
-entry.addEventListener('compositionend',()=>{composing=false;scheduleSubmit()});
-entry.addEventListener('input',e=>{entry.classList.remove('bad');draw();if(!e.isComposing&&!composing)scheduleSubmit()});
+function removeDigits(){
+ if(!/[0-9]/.test(entry.value))return;
+ const start=entry.selectionStart??entry.value.length,end=entry.selectionEnd??start,original=entry.value;
+ entry.value=original.replace(/[0-9]/g,'');
+ entry.setSelectionRange(original.slice(0,start).replace(/[0-9]/g,'').length,original.slice(0,end).replace(/[0-9]/g,'').length);
+}
+entry.addEventListener('compositionend',()=>{composing=false;removeDigits();scheduleSubmit()});
+entry.addEventListener('input',e=>{entry.classList.remove('bad');if(!e.isComposing&&!composing){removeDigits();scheduleSubmit()}draw()});
+// Use capture so number-key movement is processed before the input's default text insertion.
+function laneFromKey(e){
+ const m=/^(?:Digit|Numpad)([1-5])$/.exec(e.code||'');
+ return m?Number(m[1])-1:/^[1-5]$/.test(e.key)?Number(e.key)-1:-1;
+}
+document.addEventListener('keydown',e=>{
+ if(game?.phase!=='playing')return;
+ const lane=laneFromKey(e);
+ const numeric=/^(?:Digit|Numpad)[0-9]$/.test(e.code||'')||/^[0-9]$/.test(e.key);
+ if(numeric&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();e.stopPropagation();if(lane>=0&&!e.repeat)goLane(lane)}
+},true);
+// Some virtual and IME keyboards deliver digits as beforeinput rather than keydown.
+entry.addEventListener('beforeinput',e=>{
+ if(game?.phase==='playing'&&e.inputType==='insertText'&&/^[0-9]$/.test(e.data||'')){e.preventDefault();if(/^[1-5]$/.test(e.data))goLane(Number(e.data)-1)}
+});
+laneKeys.forEach((button,i)=>button.addEventListener('pointerdown',e=>{if(game?.phase==='playing'){e.preventDefault();goLane(i);entry.focus()}}));
+laneKeys.forEach((button,i)=>button.addEventListener('click',()=>{if(game?.phase==='playing'){goLane(i);entry.focus()}}));
 entry.addEventListener('keydown',e=>{
- if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(!e.repeat)steer(e.key==='ArrowLeft'?-1:1);return}
  if(e.key==='Escape'&&!composing&&!e.isComposing){e.preventDefault();entry.value='';draw();return}
  if(e.key==='Enter'&&!e.isComposing&&!composing&&e.keyCode!==229){e.preventDefault();cancelAnimationFrame(queued);if(!e.repeat)submit(false)}
 });
 $('submit').onclick=()=>{cancelAnimationFrame(queued);submit(false);if(!entry.disabled)entry.focus()};
-function pauseGame(){if(game?.phase!=='playing')return;game.phase='paused';cancelAnimationFrame(frame);cancelAnimationFrame(queued);entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;setMode('pause');$('resume').focus()}
-function resumeGame(){if(game?.phase!=='paused')return;unlockAudio();game.phase='playing';setMode(null);entry.disabled=false;$('submit').disabled=false;$('pause').disabled=false;entry.focus();last=performance.now();frame=requestAnimationFrame(tick)}
+function pauseGame(){if(game?.phase!=='playing')return;game.phase='paused';cancelAnimationFrame(frame);cancelAnimationFrame(queued);entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;enableLaneKeys(false);setMode('pause');$('resume').focus()}
+function resumeGame(){if(game?.phase!=='paused')return;unlockAudio();game.phase='playing';setMode(null);entry.disabled=false;$('submit').disabled=false;$('pause').disabled=false;enableLaneKeys(true);entry.focus();last=performance.now();frame=requestAnimationFrame(tick)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
 document.addEventListener('keydown',e=>{if(e.key==='F2'&&!e.repeat){e.preventDefault();if(game?.phase==='playing')pauseGame();else if(game?.phase==='paused')resumeGame()}});
 function grade(won){const a=accuracy(run);return won&&run.completed===3&&a>=97?'S':a>=90&&won?'A':a>=75?'B':a>=60?'C':'D'}
 function saveRecord(){const best=Number(records[selected])||0;if(run.score<=best)return false;records[selected]=run.score;try{localStorage.setItem('typeai-bullet-records-v2',JSON.stringify(records))}catch{}$('best').textContent=run.score.toLocaleString();return true}
 function finish(won){
- cancelAnimationFrame(frame);cancelAnimationFrame(queued);entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;hazardLayer.replaceChildren();hazardNodes.clear();$('boss').classList.remove('alert');lanes.forEach(l=>l.classList.remove('danger'));
+ cancelAnimationFrame(frame);cancelAnimationFrame(queued);entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;enableLaneKeys(false);hazardLayer.replaceChildren();hazardNodes.clear();$('boss').classList.remove('alert');clearLaneIndicators();
  const final=won&&game.index===BOSSES.length-1;const fresh=saveRecord();
  if(!won)sound('lost');
  $('resultTitle').textContent=final?'모든 보스 격파!':won?BOSSES[game.index].name+' 격파':'전투 종료';
@@ -310,7 +429,7 @@ function finish(won){
  $('resultRank').textContent=grade(won);$('resultScore').textContent=run.score.toLocaleString();$('resultAcc').textContent=accuracy(run).toFixed(1)+'%';$('resultCombo').textContent=run.maxCombo;$('resultCpm').textContent=combatCpm(run);$('resultAttack').textContent=run.attacks;$('resultDefend').textContent=run.defends;$('newRecord').hidden=!fresh;
  $('next').textContent=final?'다시 시작':won?'다음 라운드':'다시 도전';setMode('result');$('resultTitle').focus()
 }
-function toMenu(){cleanField();game=null;run=null;bossInfo(0);ship.style.left='50%';lanes.forEach((l,i)=>l.classList.toggle('active',i===1));$('actual').style.width='100%';$('lag').style.width='100%';$('enemy').textContent='100%';$('hpTrack').setAttribute('aria-valuenow',100);$('attackWord').textContent='난이도를 선택하세요';delete $('attackWord').dataset.word;$('attackCount').textContent='—';['score','combo','attackStat','defendStat','dodgeStat','cpm'].forEach(id=>$(id).textContent='0');$('accuracy').textContent='100%';$('comboBonus').textContent='성공할 때마다 점수 보너스';entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;select(selected);setMode('menu');info('전투 시작 후 입력하세요. 한글 조합은 Enter로 확정할 수 있어요.');$('start').focus()}
+function toMenu(){cleanField();game=null;run=null;bossInfo(0);ship.style.left='50%';lanes.forEach((l,i)=>l.classList.toggle('active',i===2));laneKeys.forEach((l,i)=>{l.classList.toggle('active',i===2);l.setAttribute('aria-pressed',String(i===2))});$('actual').style.width='100%';$('lag').style.width='100%';$('enemy').textContent='100%';$('hpTrack').setAttribute('aria-valuenow',100);$('attackWord').textContent='난이도를 선택하세요';delete $('attackWord').dataset.word;$('attackCount').textContent='—';['score','combo','attackStat','defendStat','dodgeStat','cpm'].forEach(id=>$(id).textContent='0');$('accuracy').textContent='100%';$('comboBonus').textContent='성공할 때마다 점수 보너스';entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;enableLaneKeys(false);select(selected);setMode('menu');info('전투 시작 후 입력하세요. 한글 조합은 Enter로 확정할 수 있어요.');$('start').focus()}
 buttons.forEach(b=>b.onclick=()=>select(b.dataset.level));$('start').onclick=freshRun;$('next').onclick=()=>game.phase==='won'&&game.index<BOSSES.length-1?startRound(game.index+1):freshRun();$('return').onclick=toMenu;$('pause').onclick=pauseGame;$('resume').onclick=resumeGame;$('quit').onclick=toMenu;
 select(selected);
 
