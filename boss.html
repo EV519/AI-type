@@ -287,13 +287,37 @@ function osc(freq,end,dur,vol,type='sine',delay=0,attack=.008){
 function noise(dur,vol,freq,delay=0,filterType='bandpass'){
  if(muted||!audio||!master||!noiseBuffer||audio.state!=='running')return;const t=audio.currentTime+delay,src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();src.buffer=noiseBuffer;f.type=filterType;f.frequency.value=freq;f.Q.value=.8;g.gain.setValueAtTime(.0005,t);g.gain.linearRampToValueAtTime(vol,t+.009);g.gain.exponentialRampToValueAtTime(.0005,t+dur);src.connect(f);f.connect(g);g.connect(master);src.start(t);src.stop(t+dur+.01)
 }
+function bossVoice(hurt){
+ if(muted||!audio||!master||audio.state!=='running')return;
+ const start=audio.currentTime,duration=hurt?.32:.49;
+ const pitch=(hurt?112:74)*(1-(game?.index??0)*.1);
+ const source=audio.createOscillator(),envelope=audio.createGain();
+ source.type='sawtooth';
+ source.frequency.setValueAtTime(pitch*.72,start);
+ source.frequency.exponentialRampToValueAtTime(pitch,start+.075);
+ source.frequency.exponentialRampToValueAtTime(pitch*.53,start+duration);
+ envelope.gain.setValueAtTime(.001,start);
+ envelope.gain.exponentialRampToValueAtTime(hurt?.25:.22,start+.055);
+ envelope.gain.exponentialRampToValueAtTime(.075,start+duration*.63);
+ envelope.gain.exponentialRampToValueAtTime(.001,start+duration);
+ for(const [from,to] of (hurt?[[440,710],[1220,850]]:[[310,540],[890,690]])){
+  const formant=audio.createBiquadFilter();
+  formant.type='bandpass';formant.Q.value=2.8;
+  formant.frequency.setValueAtTime(from,start);
+  formant.frequency.exponentialRampToValueAtTime(to,start+duration*.65);
+  source.connect(formant);formant.connect(envelope);
+ }
+ envelope.connect(master);
+ source.start(start);source.stop(start+duration+.015);
+ noise(hurt?.09:.15,.075,hurt?1000:450,0);
+}
 function sound(name){
  if(muted)return;
  switch(name){
  case 'attack':osc(390,1180,.08,.14,'triangle');osc(1550,250,.23,.085,'sawtooth',.08);osc(760,140,.21,.19,'triangle',.08);noise(.16,.10,2700,.07);osc(118,34,.36,.31,'sine',.20);noise(.22,.14,630,.21,'lowpass');osc(880,1320,.20,.055,'sine',.23);break;
  case 'defend':osc(830,1250,.065,.095,'triangle');osc(530,250,.09,.04,'square',.065);noise(.07,.05,2900,.055);break;
  case 'warn':osc(420,440,.10,.10,'triangle');osc(420,540,.11,.10,'triangle',.16);break;
- case 'hazard':osc(185,42,.26,.15,'sawtooth');noise(.22,.15,1250);osc(75,34,.25,.13);break;
+ case 'hazard':bossVoice(false);osc(185,42,.26,.15,'sawtooth');noise(.22,.15,1250);osc(75,34,.25,.13);break;
  case 'hit':osc(230,65,.23,.12,'triangle');osc(95,43,.23,.23,'sine');noise(.15,.13,480,0,'lowpass');break;
  case 'move':osc(420,680,.06,.037,'triangle');break;
  case 'select':osc(440,660,.14,.10,'triangle');osc(660,880,.19,.08,'sine',.08);break;
@@ -385,7 +409,7 @@ function projectile(target,color,attack=false){
  }},()=>shot.remove())
 }
 function bossStrike(){
- const owner=game;if(reduced.matches)return;const from=stageXY(ship),target=stageXY($('bossImage')),length=Math.hypot(target.x-from.x,target.y-from.y),angle=Math.atan2(from.x-target.x,target.y-from.y)*180/Math.PI;
+ const owner=game;if(reduced.matches){bossVoice(true);return}const from=stageXY(ship),target=stageXY($('bossImage')),length=Math.hypot(target.x-from.x,target.y-from.y),angle=Math.atan2(from.x-target.x,target.y-from.y)*180/Math.PI;
  // Charge flare + a piercing core, a halo and traveling comet timed to the impact.
  particleBurst(from.x,from.y,'#a5fff0',10,34);
  stage.classList.add('discharge');clearTimeout(dischargeTimer);dischargeTimer=setTimeout(()=>stage.classList.remove('discharge'),360);
@@ -399,7 +423,9 @@ function bossStrike(){
  flight.finished.then(()=>{comet.remove();if(game!==owner)return;bossImpact(target,owner)},()=>comet.remove())
 }
 function bossImpact(target,owner){
- if(reduced.matches||game!==owner)return;
+ if(game!==owner)return;
+ bossVoice(true);
+ if(reduced.matches)return;
  const color=BOSSES[owner.index].color;
  const core=effect('boss-burst',target.x,target.y);anim(core,[{transform:'translate(-50%,-50%) scale(.28)',opacity:.7},{transform:'translate(-50%,-50%) scale(1.65)',opacity:.75,offset:.23},{transform:'translate(-50%,-50%) scale(2.15)',opacity:0}],{duration:400,easing:'ease-out'});
  for(let i=0;i<3;i++){const ring=effect('boss-ring',target.x,target.y,i===1?color:'#b8fff4');anim(ring,[{transform:'translate(-50%,-50%) scale(.15)',opacity:.85},{transform:'translate(-50%,-50%) scale('+(1.65+i*.48)+')',opacity:0}],{duration:350+i*65,delay:i*48,easing:'cubic-bezier(.12,.65,.35,1)'})}
