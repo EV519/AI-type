@@ -190,6 +190,13 @@
 .hazards .hazard:is([data-kind="laser"],[data-kind="sweep"],[data-kind="rift"],[data-kind="pulse"])[data-state="impact"]::after{inset:4px auto 0 50%;width:clamp(10px,2.2vw,23px);translate:-50% 0;opacity:1;background:linear-gradient(90deg,transparent,currentColor 29%,#fff 44% 56%,currentColor 71%,transparent);filter:drop-shadow(0 0 3px currentColor)}
 .hazards .hazard[data-kind="pulse"][data-state="impact"]::after{background:repeating-linear-gradient(180deg,#fff 0 10px,currentColor 11px 23px,transparent 24px 34px);border-radius:6px}
 .hazards .hazard[data-kind="rift"][data-state="impact"]::after{clip-path:polygon(20% 0,74% 0,92% 25%,60% 51%,84% 80%,62% 100%,23% 100%,44% 80%,12% 53%,45% 25%)}
+.fx.charge-ring{width:150px;height:150px;border:2px dashed var(--fx);border-radius:50%;box-shadow:0 0 18px color-mix(in srgb,var(--fx) 54%,transparent),inset 0 0 22px color-mix(in srgb,var(--fx) 30%,transparent)}
+.fx.charge-ring.inner{width:114px;height:114px;border-style:solid;border-color:transparent;border-block-color:var(--fx)}
+.fx.charge-mote{width:22px;height:5px;background:linear-gradient(90deg,transparent,var(--fx),#fff);clip-path:polygon(0 50%,77% 0,100% 50%,77% 100%)}
+.fx.floor-wave{width:min(16cqw,138px);height:24px;border:2px solid var(--fx);border-radius:50%;box-shadow:0 0 10px var(--fx),inset 0 0 11px color-mix(in srgb,var(--fx) 65%,transparent)}
+.fx.laser-glint{width:clamp(34px,7vw,82px);height:30px;background:radial-gradient(ellipse,#fff 0 8%,var(--fx) 22%,transparent 67%);clip-path:polygon(50% 0,57% 36%,100% 50%,57% 64%,50% 100%,43% 64%,0 50%,43% 36%)}
+.fx.ember{width:5px;height:13px;background:linear-gradient(#fff,var(--fx),transparent);clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%)}
+.stage{container-type:inline-size}
 </style>
 </head>
 <body>
@@ -558,14 +565,61 @@ function bossImpact(target,owner){
  const damage=effect('damage',target.x+18,target.y-18,'#a7fff2');damage.textContent='−'+Math.round(100/owner.targets)+'%';
  anim(damage,[{transform:'translate(-50%,0) scale(.55)',opacity:0},{transform:'translate(-50%,-16px) scale(1.2)',opacity:1,offset:.2},{transform:'translate(-50%,-52px) scale(.96)',opacity:0}],{duration:810,easing:'ease-out'});
 }
+function chargeAttack(hazard){
+ if(reduced.matches)return;
+ const point=stageXY($('bossImage')),color=BOSSES[game.index].color;
+ const duration=hazard.launch-hazard.start;
+ for(const [variant,turn] of [['',95],[' inner',-120]]){
+  const ring=effect('charge-ring'+variant,point.x,point.y,color);
+  anim(ring,[
+   {transform:'translate(-50%,-50%) rotate(0deg) scale(1.45)',opacity:0},
+   {transform:'translate(-50%,-50%) rotate('+turn*.8+'deg) scale(1.12)',opacity:.85,offset:.72},
+   {transform:'translate(-50%,-50%) rotate('+turn+'deg) scale(.48)',opacity:0}
+  ],{duration,easing:'ease-in'});
+ }
+ for(let index=0;index<12;index++){
+  const angle=index*30,delay=(index%4)*duration*.08;
+  const mote=effect('charge-mote',point.x,point.y,color);
+  anim(mote,[
+   {transform:'rotate('+angle+'deg) translateX(116px) scale(.3)',opacity:0},
+   {transform:'rotate('+angle+'deg) translateX(70px) scale(1)',opacity:.94,offset:.45},
+   {transform:'rotate('+angle+'deg) translateX(15px) scale(.2)',opacity:0}
+  ],{delay,duration:duration-delay,easing:'ease-in'});
+ }
+}
 function hazardImpact(h){
  if(reduced.matches)return;
  const color=BOSSES[game.index].color;
  if(isBeam(h.kind)){
+  const floorY=stage.clientHeight-35;
+  const laneWidth=stage.clientWidth/LANE_COUNT;
   for(const lane of h.lanes){
-   const x=(lane+.5)*stage.clientWidth/LANE_COUNT;
-   const spark=effect('summon-glow',x,stage.clientHeight-35,color);
-   anim(spark,[{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:'translate(-50%,-60%) scale(1)',opacity:0}],{duration:210,easing:'ease-out'});
+   const x=(lane+.5)*laneWidth;
+   const emitter=hazardNodes.get(h.id+'-'+lane);
+   const top=emitter?.offsetTop??43;
+   const glint=effect('laser-glint',x,top,color);
+   anim(glint,[
+    {transform:'translate(-50%,-50%) scale(.35)',opacity:1},
+    {transform:'translate(-50%,-50%) scale(1.25)',opacity:.9,offset:.25},
+    {transform:'translate(-50%,-50%) scale(.6)',opacity:0}
+   ],{duration:240,easing:'ease-out'});
+   for(const delay of [0,85]){
+    const ring=effect('floor-wave',x,floorY,color);
+    anim(ring,[
+     {transform:'translate(-50%,-50%) scale(.12)',opacity:1},
+     {transform:'translate(-50%,-50%) scale(.96)',opacity:0}
+    ],{duration:390,delay,easing:'ease-out'});
+   }
+   for(let index=0;index<8;index++){
+    const xOffset=((index/7)*2-1)*Math.min(56,laneWidth*.43);
+    const rise=30+index%3*19;
+    const ember=effect('ember',x,floorY,color);
+    anim(ember,[
+     {transform:'translate(-50%,-50%) scale(.6)',opacity:1},
+     {transform:'translate('+xOffset+'px,-'+rise+'px) rotate('+xOffset+'deg)',opacity:.9,offset:.38},
+     {transform:'translate('+xOffset+'px,-10px) rotate('+xOffset*2+'deg) scale(.2)',opacity:0}
+    ],{duration:360+index%3*45,easing:'ease-out'});
+   }
   }
   return;
  }
@@ -600,7 +654,7 @@ function hazardImpact(h){
 function flashStage(cls){stage.classList.remove('hit');stage.classList.add(cls);clearTimeout(flashTimer);flashTimer=setTimeout(()=>stage.classList.remove(cls),220)}
 function onEvent(event){
  switch(event.kind){
- case 'warn':summonGesture(0);sound('warn');info('숫자키 1~5로 발사기가 없는 줄로 피하세요.','danger');break;
+ case 'warn':summonGesture(0);chargeAttack(event.hazard);sound('warn');info('숫자키 1~5로 발사기가 없는 줄로 피하세요.','danger');break;
  case 'hazard':sound('hazard');hazardImpact(event.hazard);break;
  case 'dodge':info('회피 성공!','success');break;
  case 'miss':{const node=notes.get(event.block);if(node){const p=stageXY(node);particleBurst(p.x,p.y,'#ff9bad',7,35)}info('방어 단어를 놓쳤어요.','danger');break}
