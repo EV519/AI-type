@@ -190,10 +190,10 @@
 <div class="hud"><div class="hud-round"><div class="round-head"><span class="round-title" id="round">BOSS</span><span class="label" id="difficulty">쉬움</span></div><span class="pattern" id="pattern">2레인 교차 레이저</span></div><div class="player-health"><div class="hp-head"><span class="label">내 체력</span><span class="label" id="hpText">4 / 4</span><span class="shield-badge" id="shieldText" hidden>🛡 보호권 1</span></div><div class="hearts" id="health" role="img" aria-label="체력 4개"></div></div><div><div class="boss-hp-head"><span class="label">보스 체력 <span class="phase" id="bossPhase">공백의 사서</span></span><strong id="enemy">100%</strong></div><div class="hp-track" id="hpTrack" role="progressbar" aria-label="보스 체력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i class="lag" id="lag"></i><i class="actual" id="actual"></i></div></div></div>
 <section class="stage" id="stage" aria-label="5레인 탄막 전장"><div class="lanes" aria-hidden="true"><i class="lane"></i><i class="lane"></i><i class="lane active"></i><i class="lane"></i><i class="lane"></i></div><div class="floor"></div><div class="boss" id="boss"><div id="windupLeft" class="boss-warning left" hidden><i aria-hidden="true"></i><span></span></div><div id="windupRight" class="boss-warning right" hidden><i aria-hidden="true"></i><span></span></div><i class="boss-arm left" aria-hidden="true"></i><i class="boss-arm right" aria-hidden="true"></i><div class="boss-orbit"></div><div class="boss-sigil" aria-hidden="true"></div><div class="boss-charge" aria-hidden="true"></div><img src="./images/boss-archivist.webp" alt="" id="bossImage"><strong id="bossName">공백의 사서</strong></div><div class="hazards" id="hazards"></div><div class="objects" id="objects"></div><div class="ship" id="ship" aria-hidden="true"><i class="ship-engine left"></i><i class="ship-engine right"></i><i class="ship-shadow"></i><i class="ship-body"></i><i class="ship-wing left"></i><i class="ship-wing right"></i><i class="ship-core"></i></div><div class="fx-layer" id="fx"></div><div class="battle-toast" id="toast"></div>
 <div class="overlay" id="overlay"><div class="dialog" id="menu"><h1>타자 보스전</h1><ul class="game-guide">
- <li><b class="guide-attack">공격</b><span>민트색 문구를 입력해 보스 체력을 깎아요.</span></li>
- <li><b class="guide-defend">방어</b><span>떨어지는 분홍색 단어를 입력해 막아요. 놓치면 체력을 잃어요.</span></li>
- <li><b>회피</b><span>레인에 발사기가 나타나면 숫자키 1~5로 안전한 레인에 이동해요.</span></li>
- <li><b class="guide-shield">보호권</b><span>방어 성공 시 15% 확률로 획득해요. 피해를 자동으로 한 번 막고, 최대 3개까지 모을 수 있어요.</span></li>
+ <li><b class="guide-attack">공격</b><span>민트색 문구를 입력하면 보스를 공격해요.</span></li>
+ <li><b class="guide-defend">방어</b><span>떨어지는 분홍색 단어를 입력해 막아요.</span></li>
+ <li><b>회피</b><span>보스가 공격하는 줄을 보고 숫자키 1~5로 피하세요.</span></li>
+ <li><b class="guide-shield">보호권</b><span>방어에 성공하면 가끔 얻어요. 보호권 하나로 피해를 한 번 막아요.</span></li>
 </ul><div class="difficulties"><button class="level" type="button" data-level="easy" aria-pressed="true"><strong>쉬움</strong><span><b>200~300타</b> · 짧은 단어</span></button><button class="level" type="button" data-level="hard" aria-pressed="false"><strong>보통</strong><span><b>300~400타</b> · 짧은 문장</span></button><button class="level" type="button" data-level="creator" aria-pressed="false"><strong>어려움</strong><span><b>500타 이상</b> · 긴 문장</span></button></div><button class="primary" id="start" type="button">전투 시작</button></div>
 <div class="dialog" id="pauseDialog" hidden><h2>일시정지</h2><p>전투가 멈췄어요. 준비되면 이어서 진행하세요.</p><button class="primary" id="resume" type="button">계속하기</button><button class="secondary" id="quit" type="button">난이도 선택</button></div>
 <div class="dialog clear-dialog" id="result" hidden><div class="clear-mark" id="clearMark" aria-hidden="true">✓</div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultDesc"></p><button class="primary" id="next" type="button">다음 라운드</button><button class="secondary" id="return" type="button">난이도 선택</button></div></div></section>
@@ -410,7 +410,7 @@ function enableLaneKeys(enabled){laneKeys.forEach(k=>k.disabled=!enabled)}
 function clearLaneIndicators(){$('windupLeft').hidden=$('windupRight').hidden=true;lanes.forEach(l=>l.classList.remove('danger','safe'));laneKeys.forEach(k=>{k.classList.remove('danger','safe');k.querySelector('span').textContent=''})}
 function cleanField(){cancelAnimationFrame(frame);cancelAnimationFrame(queued);clearTimeout(flashTimer);clearTimeout(finishTimer);clearTimeout(statusTimer);clearTimeout(moveTimer);clearTimeout(dischargeTimer);toastAnim?.cancel();$('toast').style.opacity='0';objects.replaceChildren();hazardLayer.replaceChildren();fx.replaceChildren();notes.clear();hazardNodes.clear();stage.classList.remove('hit','discharge','victory');entry.classList.remove('bad');ship.classList.remove('invulnerable','moving');$('attackPanel').classList.remove('match','flash');clearLaneIndicators();entry.value='';composing=false}
 function startRound(index){
- cleanField();unlockAudio();sound('start');game=newRound(selected,index,run);bossInfo(index);updateLane();hud();renderAttack();setMode(null);entry.disabled=false;$('submit').disabled=false;$('pause').disabled=false;enableLaneKeys(true);entry.focus();info('붉은 블럭을 입력해 방어하고 민트색 문구로 공격하세요. 방어 성공 시 보호권 확률 15%!');last=performance.now();frame=requestAnimationFrame(tick);
+ cleanField();unlockAudio();sound('start');game=newRound(selected,index,run);bossInfo(index);updateLane();hud();renderAttack();setMode(null);entry.disabled=false;$('submit').disabled=false;$('pause').disabled=false;enableLaneKeys(true);entry.focus();info('분홍색 단어는 방어, 민트색 문구는 공격이에요.');last=performance.now();frame=requestAnimationFrame(tick);
 }
 function freshRun(){run=makeRun(selected);const bossIndex=selected==='easy'?0:selected==='hard'?1:2;startRound(bossIndex)}
 function summonGesture(direction){
@@ -565,7 +565,7 @@ function hazardImpact(h){
 function flashStage(cls){stage.classList.remove('hit');stage.classList.add(cls);clearTimeout(flashTimer);flashTimer=setTimeout(()=>stage.classList.remove(cls),220)}
 function onEvent(event){
  switch(event.kind){
- case 'warn':summonGesture(0);sound('warn');info('발사기가 없는 레인으로 이동하세요.','danger');break;
+ case 'warn':summonGesture(0);sound('warn');info('숫자키 1~5로 발사기가 없는 줄로 피하세요.','danger');break;
  case 'hazard':sound('hazard');hazardImpact(event.hazard);break;
  case 'dodge':info('회피 성공!','success');break;
  case 'miss':{const node=notes.get(event.block);if(node){const p=stageXY(node);particleBurst(p.x,p.y,'#ff9bad',7,35)}info('방어 단어를 놓쳤어요.','danger');break}
