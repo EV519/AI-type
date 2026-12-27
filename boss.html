@@ -129,24 +129,24 @@
 .game-guide li{display:grid;grid-template-columns:3.3em minmax(0,1fr);gap:8px}
 .guide-attack{color:#93fce0}.guide-defend{color:#ffafc4}.guide-shield{color:#ffe49c}
 /* Compact sprites give falling prompts more room above the ship. */
-.boss img{width:156px;height:145px}
-.boss-orbit{width:149px;height:149px}
-.boss-sigil{width:158px;height:158px}
-.boss-charge{width:131px;height:131px}
+.boss img{width:174px;height:159px}
+.boss-orbit{width:164px;height:164px}
+.boss-sigil{width:176px;height:176px}
+.boss-charge{width:146px;height:146px}
 .ship{width:80px;height:43px}
 .block{max-width:138px;min-height:40px;padding-block:7px}
 @media(max-width:820px), (max-height:760px){
- .boss img{width:120px;height:112px}
- .boss-orbit{width:113px;height:113px}
- .boss-sigil{width:122px;height:122px}
- .boss-charge{width:96px;height:96px}
+ .boss img{width:137px;height:124px}
+ .boss-orbit{width:128px;height:128px}
+ .boss-sigil{width:135px;height:135px}
+ .boss-charge{width:108px;height:108px}
  .ship{width:68px;height:38px}
 }
 @media(max-width:620px){
- .boss img{width:94px;height:86px}
- .boss-orbit{width:87px;height:87px}
- .boss-sigil{width:96px;height:96px}
- .boss-charge{width:72px;height:72px}
+ .boss img{width:106px;height:96px}
+ .boss-orbit{width:97px;height:97px}
+ .boss-sigil{width:108px;height:108px}
+ .boss-charge{width:80px;height:80px}
  .ship{width:53px;height:31px}
  .block{min-height:30px;padding-block:4px}
 }
@@ -170,7 +170,7 @@
 .fx.boss-wave{width:84px;height:84px;background:repeating-conic-gradient(from 45deg,var(--fx) 0deg 14deg,transparent 14deg 45deg);mask:radial-gradient(circle,transparent 52%,#000 54% 65%,transparent 67%);filter:drop-shadow(0 0 8px var(--fx))}
 .fx.boss-fracture{width:6px;height:24px;background:linear-gradient(white,var(--fx) 36%,transparent);clip-path:polygon(50% 0,100% 27%,58% 100%,0 36%)}
 .hazards .hazard{top:43px;overflow:visible}
-.lane-launcher{position:absolute;z-index:2;top:-30px;left:50%;translate:-50% 0;width:clamp(30px,6vw,66px);height:40px;color:var(--boss);pointer-events:none}
+.lane-launcher{position:absolute;z-index:2;top:-38px;left:50%;translate:-50% 0;width:clamp(39px,7vw,82px);height:47px;color:var(--boss);pointer-events:none}
 .launcher-orbit{position:absolute;inset:3px 0 4px;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 55%,transparent);background:conic-gradient(from 30deg,transparent 0 14%,currentColor 18%,transparent 26% 64%,currentColor 70%,transparent 76%);mask:radial-gradient(ellipse,transparent 54%,#000 57%);rotate:18deg;animation:orbit-in .36s ease-out both}
 .launcher-iris{position:absolute;inset:2px 12% 4px;border-radius:50%;border:2px solid transparent;border-inline-color:currentColor;scale:var(--launcher-power,.35);filter:drop-shadow(0 0 5px currentColor)}
 .launcher-iris::before,.launcher-iris::after{content:'';position:absolute;inset:3px -4px;border-radius:50%;border:1px solid transparent;border-block-start-color:currentColor;rotate:35deg}
@@ -183,11 +183,11 @@
 @keyframes iris-release{from{scale:1.05;rotate:0deg}to{scale:1.44 .72;rotate:33deg;opacity:.34}}
 @keyframes core-release{0%{scale:1.8;opacity:1}100%{scale:.65;opacity:.55}}
 @media(prefers-reduced-motion:reduce){.lane-launcher *{animation:none!important}}
-.boss-arm{position:absolute;z-index:-1;top:36%;left:19%;width:32%;height:18%;color:var(--boss);transform-origin:95% 40%;opacity:0;filter:drop-shadow(0 0 7px currentColor)}
-.boss-arm.right{left:auto;right:19%;scale:-1 1}
-.boss-arm::before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,#edfbff,currentColor 24%,#253046 43% 74%,currentColor 77%);clip-path:polygon(100% 16%,64% 19%,45% 0,11% 4%,0 15%,0 31%,20% 29%,0 43%,0 57%,24% 49%,5% 68%,11% 85%,37% 66%,34% 96%,51% 100%,64% 72%,100% 82%)}
 .ship-echo{pointer-events:none;transition:none!important;filter:drop-shadow(0 0 6px #79f8ff)}
 .ship-echo .ship-engine{animation:none}
+.fx.summon-glow{width:32px;height:32px;border-radius:50%;border:1px solid var(--fx);background:radial-gradient(circle,#fff,var(--fx) 20%,transparent 68%);box-shadow:0 0 14px var(--fx)}
+.hazards .hazard[data-kind="laser"][data-state="impact"]{background:none;box-shadow:none}
+.hazards .hazard[data-kind="laser"][data-state="impact"]::after{inset:0 auto 0 50%;width:clamp(9px,3vw,34px);translate:-50% 0;opacity:1;background:linear-gradient(90deg,transparent,currentColor 31%,#fff 46% 54%,currentColor 69%,transparent);filter:drop-shadow(0 0 5px currentColor)}
 </style>
 </head>
 <body>
@@ -195,7 +195,7 @@
 <header class="top"><div class="top-left"><a class="brand" href="./index.html">type<span>.ai</span></a><i class="top-sep" aria-hidden="true"></i><span class="mode">타자 보스전</span></div><div class="top-right"><button id="sound" class="tool" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>효과음 켜짐</span></button><button id="pause" class="tool" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>일시정지</button><a class="back" href="./index.html">타자 연습 ↗</a></div></header>
 <div class="layout"><section class="game">
 <div class="hud"><div class="hud-round"><div class="round-head"><span class="round-title" id="round">BOSS</span><span class="label" id="difficulty">쉬움</span></div><span class="pattern" id="pattern">2레인 교차 레이저</span></div><div class="player-health"><div class="hp-head"><span class="label">내 체력</span><span class="label" id="hpText">4 / 4</span><span class="shield-badge" id="shieldText" hidden>🛡 보호권 1</span></div><div class="hearts" id="health" role="img" aria-label="체력 4개"></div></div><div><div class="boss-hp-head"><span class="label">보스 체력 <span class="phase" id="bossPhase">공백의 사서</span></span><strong id="enemy">100%</strong></div><div class="hp-track" id="hpTrack" role="progressbar" aria-label="보스 체력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i class="lag" id="lag"></i><i class="actual" id="actual"></i></div></div></div>
-<section class="stage" id="stage" aria-label="5레인 탄막 전장"><div class="lanes" aria-hidden="true"><i class="lane"></i><i class="lane"></i><i class="lane active"></i><i class="lane"></i><i class="lane"></i></div><div class="floor"></div><div class="boss" id="boss"><div id="windupLeft" class="boss-warning left" hidden><i aria-hidden="true"></i><span></span></div><div id="windupRight" class="boss-warning right" hidden><i aria-hidden="true"></i><span></span></div><i class="boss-arm left" aria-hidden="true"></i><i class="boss-arm right" aria-hidden="true"></i><div class="boss-orbit"></div><div class="boss-sigil" aria-hidden="true"></div><div class="boss-charge" aria-hidden="true"></div><img src="./images/boss-archivist.webp" alt="" id="bossImage"><strong id="bossName">공백의 사서</strong></div><div class="hazards" id="hazards"></div><div class="objects" id="objects"></div><div class="ship" id="ship" aria-hidden="true"><i class="ship-engine left"></i><i class="ship-engine right"></i><i class="ship-shadow"></i><i class="ship-body"></i><i class="ship-wing left"></i><i class="ship-wing right"></i><i class="ship-core"></i></div><div class="fx-layer" id="fx"></div><div class="battle-toast" id="toast"></div>
+<section class="stage" id="stage" aria-label="5레인 탄막 전장"><div class="lanes" aria-hidden="true"><i class="lane"></i><i class="lane"></i><i class="lane active"></i><i class="lane"></i><i class="lane"></i></div><div class="floor"></div><div class="boss" id="boss"><div id="windupLeft" class="boss-warning left" hidden><i aria-hidden="true"></i><span></span></div><div id="windupRight" class="boss-warning right" hidden><i aria-hidden="true"></i><span></span></div><div class="boss-orbit"></div><div class="boss-sigil" aria-hidden="true"></div><div class="boss-charge" aria-hidden="true"></div><img src="./images/boss-archivist.webp" alt="" id="bossImage"><strong id="bossName">공백의 사서</strong></div><div class="hazards" id="hazards"></div><div class="objects" id="objects"></div><div class="ship" id="ship" aria-hidden="true"><i class="ship-engine left"></i><i class="ship-engine right"></i><i class="ship-shadow"></i><i class="ship-body"></i><i class="ship-wing left"></i><i class="ship-wing right"></i><i class="ship-core"></i></div><div class="fx-layer" id="fx"></div><div class="battle-toast" id="toast"></div>
 <div class="overlay" id="overlay"><div class="dialog" id="menu"><h1>타자 보스전</h1><ul class="game-guide">
  <li><b class="guide-attack">공격</b><span>민트색 문구를 입력하면 보스를 공격해요.</span></li>
  <li><b class="guide-defend">방어</b><span>떨어지는 분홍색 단어를 입력해 막아요.</span></li>
@@ -422,15 +422,22 @@ function startRound(index){
 function freshRun(){run=makeRun(selected);const bossIndex=selected==='easy'?0:selected==='hard'?1:2;startRound(bossIndex)}
 function summonGesture(direction){
  if(reduced.matches)return;
- const arms=$('boss').querySelectorAll(direction===0?'.boss-arm':direction<0?'.boss-arm.left':'.boss-arm.right');
- for(const arm of arms){
-  arm.getAnimations().forEach(animation=>animation.cancel());
-  arm.animate([
-   {transform:'translateX(1px) rotate(20deg) scale(.7)',opacity:0},
-   {transform:'translateX(-11px) rotate(-19deg) scale(1.16)',opacity:1,offset:.44},
-   {transform:'translateX(-7px) rotate(-5deg) scale(.95)',opacity:.8,offset:.7},
-   {transform:'translateX(1px) rotate(16deg) scale(.7)',opacity:0}
-  ],{duration:direction===0?640:420,easing:'ease-out'});
+ const sprite=$('bossImage'),color=BOSSES[game.index].color,point=stageXY(sprite);
+ sprite.getAnimations().filter(animation=>animation.id==='summon-gesture').forEach(animation=>animation.cancel());
+ const gesture=sprite.animate([
+  {translate:'0 0',rotate:'0deg',scale:'1'},
+  {translate:(direction*-3)+'px 3px',rotate:(direction*-2)+'deg',scale:'1.025 .975',offset:.27},
+  {translate:(direction*6)+'px -3px',rotate:(direction*3)+'deg',scale:'.99 1.025',offset:.54},
+  {translate:'0 0',rotate:'0deg',scale:'1'}
+ ],{duration:420,easing:'ease-out'});
+ gesture.id='summon-gesture';
+ for(const side of direction===0?[-1,1]:[direction]){
+  const glow=effect('summon-glow',point.x+side*sprite.offsetWidth*.35,point.y+sprite.offsetHeight*.12,color);
+  anim(glow,[
+   {transform:'translate(-50%,-50%) scale(.25)',opacity:0},
+   {transform:'translate(-50%,-55%) scale(.8)',opacity:1,offset:.38},
+   {transform:'translate('+(-50+side*50)+'%,-100%) scale(1.28)',opacity:0}
+  ],{duration:420,easing:'ease-out'});
  }
 }
 function draw(){
@@ -475,6 +482,12 @@ function drawHazards(){
      launcher.append(layer);
     }
     node.append(launcher);hazardLayer.append(node);hazardNodes.set(key,node);
+   }
+   if(h.kind==='laser'){
+    const sprite=$('bossImage');
+    const center=(lane+.5)*stage.clientWidth/LANE_COUNT;
+    const overlaps=Math.abs(center-stage.clientWidth/2)<sprite.offsetWidth/2+9;
+    node.style.top=overlaps?($('boss').offsetTop+sprite.offsetTop+sprite.offsetHeight+23)+'px':'';
    }
    node.dataset.state=game.elapsed<h.launch?'warning':game.elapsed<h.impact?'travel':'impact';
    const remaining=clamp((h.launch-game.elapsed)/(h.launch-h.start),0,1);
