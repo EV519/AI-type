@@ -170,7 +170,7 @@ function shuffle(a,random=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){co
 function strokes(text){let total=0;for(const c of text.normalize('NFC')){const n=c.charCodeAt(0)-0xac00;if(n>=0&&n<11172){const vowel=Math.floor(n%588/28),tail=n%28;total+=2+([9,10,11,14,15,16,19].includes(vowel)?1:0)+(tail?([3,5,6,9,10,11,12,13,14,15,18].includes(tail)?2:1):0)}else total++}return total}
 function makeRun(key){return{key,miss:0,attacks:0,defends:0,dodges:0,elapsed:0,completed:0}}
 function newRound(key,index,run=makeRun(key),random=Math.random){
- const level=LEVELS[key],g={key,index,level,run,hp:level.hp,maxHP:level.hp,damage:0,targets:level.targets+index,elapsed:0,spawnAt:850,nextHazardAt:level.firstHazard,hazards:[],pattern:0,playerLane:2,lastLane:-1,blocks:[],deck:shuffle(level.defense,random),attackDeck:shuffle(level.offense,random),attackWord:null,phase:'playing',invulnerableUntil:0,nextId:0,events:[]};
+ const level=LEVELS[key],g={key,index,level,run,hp:level.hp,maxHP:level.hp,damage:0,targets:level.targets,elapsed:0,spawnAt:850,nextHazardAt:level.firstHazard,hazards:[],pattern:0,playerLane:2,lastLane:-1,blocks:[],deck:shuffle(level.defense,random),attackDeck:shuffle(level.offense,random),attackWord:null,phase:'playing',invulnerableUntil:0,shieldCharges:0,nextId:0,events:[]};
  g.attackWord=pickAttack(g,random);return g;
 }
 function pickAttack(g,random=Math.random){
@@ -184,20 +184,28 @@ function hitPlayer(g,reason){
  const r=g.run;
  if(reason==='block')r.miss++;
  if(g.elapsed<g.invulnerableUntil)return;
+ if(g.shieldCharges>0){g.shieldCharges--;g.invulnerableUntil=g.elapsed+850;g.events.push({kind:'shieldBlock',reason});return}
  g.hp=Math.max(0,g.hp-1);g.invulnerableUntil=g.elapsed+750;g.events.push({kind:'hit',reason});
  if(!g.hp)g.phase='lost';
 }
 function moveTo(g,lane){if(g.phase!=='playing'||!Number.isInteger(lane)||lane<0||lane>=LANE_COUNT)return false;const prev=g.playerLane;g.playerLane=lane;return prev!==g.playerLane}
 function move(g,dir){return moveTo(g,clamp(g.playerLane+dir,0,LANE_COUNT-1))}
 function launchHazards(g,random){
- const warning=g.level.warning-g.index*60,pattern=g.pattern++,target=random()<.78?g.playerLane:Math.floor(random()*LANE_COUNT);
+ const warning=g.level.warning,pattern=g.pattern++,target=random()<.78?g.playerLane:Math.floor(random()*LANE_COUNT);
  // A dangerous wave always leaves at least one genuinely safe lane.
  const ordered=(center,count)=>{
   const pool=shuffle(ALL_LANES.filter(i=>i!==center),random);
   return [center,...pool.slice(0,count-1)].sort((a,b)=>a-b);
  };
  let groups;
- if(g.index===0){
+ if(pattern%4===3){
+  // New Rift Chain: three staggered pairs sweep through the five lanes.
+  const first=ordered(target,2),safe1=ALL_LANES.filter(i=>!first.includes(i));
+  const center2=safe1[Math.floor(random()*safe1.length)],second=ordered(center2,2);
+  const safe2=ALL_LANES.filter(i=>!second.includes(i));
+  const center3=safe2[Math.floor(random()*safe2.length)],third=ordered(center3,2);
+  groups=[{lanes:first,kind:'rift',offset:0},{lanes:second,kind:'rift',offset:warning+360},{lanes:third,kind:'rift',offset:2*(warning+360)}];
+ }else if(g.index===0){
   groups=[{lanes:ordered(target,2),kind:pattern%2===0?'laser':'spikes',offset:0}];
  }else if(g.index===1){
   groups=[{lanes:ordered(target,3),kind:pattern%2===0?'spikes':'laser',offset:0}];
@@ -206,8 +214,8 @@ function launchHazards(g,random){
   second=ordered(secondCenter,pattern%2===0?4:3),safe2=ALL_LANES.filter(i=>!second.includes(i)),thirdCenter=safe2[Math.floor(random()*safe2.length)];
   groups=[{lanes:first,kind:'laser',offset:0},{lanes:second,kind:'pulse',offset:warning+480},{lanes:ordered(thirdCenter,3),kind:'laser',offset:2*(warning+480)}];
  }
- for(const group of groups){const start=g.elapsed+group.offset,impact=start+warning+(group.kind==='spikes'?420:0);g.hazards.push({id:++g.nextId,...group,start,launch:start+warning,impact,end:impact+300,resolved:false,warned:false})}
- g.nextHazardAt=Math.max(...g.hazards.map(h=>h.end))+g.level.hazardGap*.65-g.index*340;
+ for(const group of groups){const start=g.elapsed+group.offset,impact=start+warning+(group.kind==='spikes'?420:0);g.hazards.push({id:++g.nextId,...group,start,launch:start+warning,impact,end:impact+420,resolved:false,warned:false})}
+ g.nextHazardAt=Math.max(...g.hazards.map(h=>h.end))+g.level.hazardGap*.65;
 }
 function spawn(g,random){
  if(g.blocks.length>=5||g.elapsed<g.spawnAt)return;
@@ -217,9 +225,9 @@ function spawn(g,random){
  const occupied=new Set(g.blocks.filter(b=>g.elapsed-b.start<1000).map(b=>b.lane));
  let lanes=ALL_LANES.filter(i=>i!==g.lastLane&&!occupied.has(i));if(!lanes.length)lanes=ALL_LANES.filter(i=>!occupied.has(i));if(!lanes.length)return;
  const word=g.deck.splice(pick,1)[0],lane=lanes[Math.floor(random()*lanes.length)],work=strokes(word)*60000/g.level.cpm;
- const fall=clamp(work+g.level.margin-g.index*190,3600,10000);
+ const fall=clamp(work+g.level.margin,3600,10000);
  g.blocks.push({id:++g.nextId,word,lane,start:g.elapsed,end:g.elapsed+fall});
- g.lastLane=lane;g.spawnAt=g.elapsed+clamp(work/g.level.share*(1-g.index*.055),1450,7200);
+ g.lastLane=lane;g.spawnAt=g.elapsed+clamp(work/g.level.share,1450,7200);
 }
 function advance(g,dt,random=Math.random){
  if(g.phase!=='playing')return [];
@@ -247,8 +255,15 @@ function submitWord(g,text,random=Math.random){
  }
  const i=g.blocks.findIndex(b=>b.word===value);if(i<0)return null;
  const block=g.blocks.splice(i,1)[0];g.run.defends++;
+ let reward=null;
+ if(random()<.12){
+  let type=random()<.5?'shield':'heal';
+  if(type==='heal'&&g.hp>=g.maxHP)type='shield';
+  if(type==='shield'){g.shieldCharges=Math.min(3,g.shieldCharges+1);reward={type:'shield',amount:g.shieldCharges}}
+  else{g.hp=Math.min(g.maxHP,g.hp+1);reward={type:'heal',amount:g.hp}}
+ }
  if(!g.attackWord)g.attackWord=pickAttack(g,random);
- return {kind:'defend',block}
+ return {kind:'defend',block,reward}
 }
 const $=id=>document.getElementById(id),stage=$('stage'),entry=$('entry'),objects=$('objects'),hazardLayer=$('hazards'),fx=$('fx'),ship=$('ship');
 const lanes=[...document.querySelectorAll('.lane')],laneKeys=[...document.querySelectorAll('.lane-key')],roundMarks=[...document.querySelectorAll('.rounds i')],buttons=[...document.querySelectorAll('[data-level]')];
