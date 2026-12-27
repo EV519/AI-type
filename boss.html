@@ -128,6 +128,40 @@
 .game-guide{display:grid;gap:8px;list-style:none;padding:0;margin:14px 0 18px;color:#dce7f7;font-size:13px;line-height:1.45}
 .game-guide li{display:grid;grid-template-columns:3.3em minmax(0,1fr);gap:8px}
 .guide-attack{color:#93fce0}.guide-defend{color:#ffafc4}.guide-shield{color:#ffe49c}
+/* Compact sprites give falling prompts more room above the ship. */
+.boss img{width:156px;height:145px}
+.boss-orbit{width:149px;height:149px}
+.boss-sigil{width:158px;height:158px}
+.boss-charge{width:131px;height:131px}
+.ship{width:80px;height:43px}
+.block{max-width:138px;min-height:40px;padding-block:7px}
+@media(max-width:820px), (max-height:760px){
+ .boss img{width:120px;height:112px}
+ .boss-orbit{width:113px;height:113px}
+ .boss-sigil{width:122px;height:122px}
+ .boss-charge{width:96px;height:96px}
+ .ship{width:68px;height:38px}
+}
+@media(max-width:620px){
+ .boss img{width:94px;height:86px}
+ .boss-orbit{width:87px;height:87px}
+ .boss-sigil{width:96px;height:96px}
+ .boss-charge{width:72px;height:72px}
+ .ship{width:53px;height:31px}
+ .block{min-height:30px;padding-block:4px}
+}
+.boss-warning{position:absolute;top:40%;display:grid;justify-items:center;gap:5px;width:max-content;max-width:95px;color:var(--boss);font-size:10px;font-weight:850;text-align:center;pointer-events:none;z-index:2}
+.boss-warning.left{right:84%}.boss-warning.right{left:84%}
+.boss-warning i{width:clamp(19px,4vw,43px);aspect-ratio:1;border:2px solid currentColor;border-radius:50%;background:radial-gradient(circle,#fff 5%,currentColor 16%,transparent 61%);box-shadow:0 0 10px currentColor;animation:boss-windup .58s ease-in-out infinite alternate}
+.boss-warning span{background:#111727e8;border-radius:4px;padding:2px 4px}
+@keyframes boss-windup{from{transform:scale(.62);opacity:.6}to{transform:scale(1.14);opacity:1}}
+@media(prefers-reduced-motion:reduce){.boss-warning i{animation:none}}
+.hazards .hazard[data-kind]{color:var(--boss)}
+.hazards .hazard[data-kind="rift"][data-state="impact"]{background:linear-gradient(90deg,transparent,color-mix(in srgb,currentColor 65%,transparent),#fff 49% 51%,color-mix(in srgb,currentColor 65%,transparent),transparent);box-shadow:0 0 25px currentColor}
+.hazards .hazard[data-kind="spikes"]:is([data-state="travel"],[data-state="impact"])::before{background:linear-gradient(transparent,currentColor 76%,#fff);filter:drop-shadow(0 0 9px currentColor)}
+.hazards .hazard[data-kind="meteor"]:is([data-state="travel"],[data-state="impact"]){background:none;box-shadow:none}
+.hazard[data-kind="meteor"]::before{content:'';position:absolute;left:25%;width:50%;height:54px;top:calc(var(--travel,0) * (100% - 54px));background:linear-gradient(transparent,currentColor 65%,#fff);clip-path:polygon(50% 0,92% 69%,77% 94%,23% 94%,8% 69%);filter:drop-shadow(0 0 8px currentColor)}
+.stage.rift-flash::after{background:radial-gradient(ellipse at 50% 88%,color-mix(in srgb,var(--boss) 32%,transparent),transparent 62%)}
 </style>
 </head>
 <body>
@@ -135,11 +169,11 @@
 <header class="top"><div class="top-left"><a class="brand" href="./index.html">type<span>.ai</span></a><i class="top-sep" aria-hidden="true"></i><span class="mode">타자 보스전</span></div><div class="top-right"><button id="sound" class="tool" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>효과음 켜짐</span></button><button id="pause" class="tool" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>일시정지</button><a class="back" href="./index.html">타자 연습 ↗</a></div></header>
 <div class="layout"><section class="game">
 <div class="hud"><div class="hud-round"><div class="round-head"><span class="round-title" id="round">BOSS</span><span class="label" id="difficulty">쉬움</span></div><span class="pattern" id="pattern">2레인 교차 레이저</span></div><div class="player-health"><div class="hp-head"><span class="label">내 체력</span><span class="label" id="hpText">4 / 4</span><span class="shield-badge" id="shieldText" hidden>🛡 보호권 1</span></div><div class="hearts" id="health" role="img" aria-label="체력 4개"></div></div><div><div class="boss-hp-head"><span class="label">보스 체력 <span class="phase" id="bossPhase">공백의 사서</span></span><strong id="enemy">100%</strong></div><div class="hp-track" id="hpTrack" role="progressbar" aria-label="보스 체력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i class="lag" id="lag"></i><i class="actual" id="actual"></i></div></div></div>
-<section class="stage" id="stage" aria-label="5레인 탄막 전장"><div class="lanes" aria-hidden="true"><i class="lane"></i><i class="lane"></i><i class="lane active"></i><i class="lane"></i><i class="lane"></i></div><div class="floor"></div><div class="boss" id="boss"><div class="boss-orbit"></div><div class="boss-sigil" aria-hidden="true"></div><div class="boss-charge" aria-hidden="true"></div><img src="./images/boss-archivist.webp" alt="" id="bossImage"><strong id="bossName">공백의 사서</strong></div><div class="hazards" id="hazards"></div><div class="objects" id="objects"></div><div class="ship" id="ship" aria-hidden="true"><i class="ship-engine left"></i><i class="ship-engine right"></i><i class="ship-shadow"></i><i class="ship-body"></i><i class="ship-wing left"></i><i class="ship-wing right"></i><i class="ship-core"></i></div><div class="fx-layer" id="fx"></div><div class="battle-toast" id="toast"></div>
+<section class="stage" id="stage" aria-label="5레인 탄막 전장"><div class="lanes" aria-hidden="true"><i class="lane"></i><i class="lane"></i><i class="lane active"></i><i class="lane"></i><i class="lane"></i></div><div class="floor"></div><div class="boss" id="boss"><div id="windupLeft" class="boss-warning left" hidden><i aria-hidden="true"></i><span></span></div><div id="windupRight" class="boss-warning right" hidden><i aria-hidden="true"></i><span></span></div><div class="boss-orbit"></div><div class="boss-sigil" aria-hidden="true"></div><div class="boss-charge" aria-hidden="true"></div><img src="./images/boss-archivist.webp" alt="" id="bossImage"><strong id="bossName">공백의 사서</strong></div><div class="hazards" id="hazards"></div><div class="objects" id="objects"></div><div class="ship" id="ship" aria-hidden="true"><i class="ship-engine left"></i><i class="ship-engine right"></i><i class="ship-shadow"></i><i class="ship-body"></i><i class="ship-wing left"></i><i class="ship-wing right"></i><i class="ship-core"></i></div><div class="fx-layer" id="fx"></div><div class="battle-toast" id="toast"></div>
 <div class="overlay" id="overlay"><div class="dialog" id="menu"><h1>타자 보스전</h1><ul class="game-guide">
  <li><b class="guide-attack">공격</b><span>민트색 문구를 입력해 보스 체력을 깎아요.</span></li>
  <li><b class="guide-defend">방어</b><span>떨어지는 분홍색 단어를 입력해 막아요. 놓치면 체력을 잃어요.</span></li>
- <li><b>회피</b><span>숫자키 1~5로 경고 표시가 없는 레인으로 이동해요.</span></li>
+ <li><b>회피</b><span>보스 옆에 뜨는 위험 번호를 보고 숫자키 1~5로 안전한 레인에 이동해요.</span></li>
  <li><b class="guide-shield">보호권</b><span>방어 성공 시 15% 확률로 획득해요. 피해를 자동으로 한 번 막고, 최대 3개까지 모을 수 있어요.</span></li>
 </ul><div class="difficulties"><button class="level" type="button" data-level="easy" aria-pressed="true"><strong>쉬움</strong><span><b>200~300타</b> · 짧은 단어</span></button><button class="level" type="button" data-level="hard" aria-pressed="false"><strong>보통</strong><span><b>300~400타</b> · 짧은 문장</span></button><button class="level" type="button" data-level="creator" aria-pressed="false"><strong>어려움</strong><span><b>500타 이상</b> · 긴 문장</span></button></div><button class="primary" id="start" type="button">전투 시작</button></div>
 <div class="dialog" id="pauseDialog" hidden><h2>일시정지</h2><p>전투가 멈췄어요. 준비되면 이어서 진행하세요.</p><button class="primary" id="resume" type="button">계속하기</button><button class="secondary" id="quit" type="button">난이도 선택</button></div>
@@ -206,7 +240,14 @@ function launchHazards(g,random){
   return [center,...pool.slice(0,count-1)].sort((a,b)=>a-b);
  };
  let groups;
- if(pattern%6===5){
+ if(pattern%5===1){
+  const direction=target<2?1:-1;
+  groups=Array.from({length:3},(_,i)=>({
+   lanes:[(target+i*direction+LANE_COUNT)%LANE_COUNT],kind:'sweep',offset:i*(warning+440)
+  }));
+ }else if(pattern%5===2){
+  groups=[{lanes:ordered(target,2),kind:'meteor',offset:0}];
+ }else if(pattern%5===4){
   // New Rift Chain: three staggered pairs sweep through the five lanes.
   const first=ordered(target,2),safe1=ALL_LANES.filter(i=>!first.includes(i));
   const center2=safe1[Math.floor(random()*safe1.length)],second=ordered(center2,2);
@@ -223,7 +264,7 @@ function launchHazards(g,random){
   second=ordered(secondCenter,3),safe2=ALL_LANES.filter(i=>!second.includes(i)),thirdCenter=safe2[Math.floor(random()*safe2.length)];
   groups=[{lanes:first,kind:'laser',offset:0},{lanes:second,kind:'pulse',offset:warning+480},{lanes:ordered(thirdCenter,3),kind:'laser',offset:2*(warning+480)}];
  }
- for(const group of groups){const start=g.elapsed+group.offset,impact=start+warning+(group.kind==='spikes'?420:0);g.hazards.push({id:++g.nextId,...group,start,launch:start+warning,impact,end:impact+420,resolved:false,warned:false})}
+ for(const group of groups){const start=g.elapsed+group.offset,impact=start+warning+(group.kind==='spikes'||group.kind==='meteor'?420:0);g.hazards.push({id:++g.nextId,...group,start,launch:start+warning,impact,end:impact+420,resolved:false,warned:false})}
  g.nextHazardAt=Math.max(...g.hazards.map(h=>h.end))+g.level.hazardGap*.65;
 }
 function spawn(g,random){
@@ -347,10 +388,10 @@ function renderAttack(){
 }
 function updateLane(){if(!game)return;ship.style.left=(game.playerLane+.5)*100/LANE_COUNT+'%';lanes.forEach((l,i)=>l.classList.toggle('active',i===game.playerLane));laneKeys.forEach((key,i)=>{key.classList.toggle('active',i===game.playerLane);key.setAttribute('aria-pressed',String(i===game.playerLane))})}
 function enableLaneKeys(enabled){laneKeys.forEach(k=>k.disabled=!enabled)}
-function clearLaneIndicators(){lanes.forEach(l=>l.classList.remove('danger','safe'));laneKeys.forEach(k=>{k.classList.remove('danger','safe');k.querySelector('span').textContent=''})}
+function clearLaneIndicators(){$('windupLeft').hidden=$('windupRight').hidden=true;lanes.forEach(l=>l.classList.remove('danger','safe'));laneKeys.forEach(k=>{k.classList.remove('danger','safe');k.querySelector('span').textContent=''})}
 function cleanField(){cancelAnimationFrame(frame);cancelAnimationFrame(queued);clearTimeout(flashTimer);clearTimeout(finishTimer);clearTimeout(statusTimer);clearTimeout(moveTimer);clearTimeout(dischargeTimer);toastAnim?.cancel();$('toast').style.opacity='0';objects.replaceChildren();hazardLayer.replaceChildren();fx.replaceChildren();notes.clear();hazardNodes.clear();stage.classList.remove('hit','discharge','victory');entry.classList.remove('bad');ship.classList.remove('invulnerable','moving');$('attackPanel').classList.remove('match','flash');clearLaneIndicators();entry.value='';composing=false}
 function startRound(index){
- cleanField();unlockAudio();sound('start');game=newRound(selected,index,run);bossInfo(index);updateLane();hud();renderAttack();setMode(null);entry.disabled=false;$('submit').disabled=false;$('pause').disabled=false;enableLaneKeys(true);entry.focus();info('붉은 블럭을 입력해 방어하고 민트색 문구로 공격하세요. 블럭 보상은 12% 확률!');last=performance.now();frame=requestAnimationFrame(tick);
+ cleanField();unlockAudio();sound('start');game=newRound(selected,index,run);bossInfo(index);updateLane();hud();renderAttack();setMode(null);entry.disabled=false;$('submit').disabled=false;$('pause').disabled=false;enableLaneKeys(true);entry.focus();info('붉은 블럭을 입력해 방어하고 민트색 문구로 공격하세요. 방어 성공 시 보호권 확률 15%!');last=performance.now();frame=requestAnimationFrame(tick);
 }
 function freshRun(){run=makeRun(selected);const bossIndex=selected==='easy'?0:selected==='hard'?1:2;startRound(bossIndex)}
 function draw(){
@@ -366,24 +407,38 @@ function draw(){
   node.classList.toggle('matched',Boolean(matched));node.classList.toggle('urgent',p>.76);
  }
 }
+const HAZARD_NAMES={laser:'레이저',spikes:'가시',pulse:'파동',rift:'균열 연쇄',sweep:'레인 스윕',meteor:'운석'};
 function drawHazards(){
- if(!game)return;const g=game,active=new Set();let warning=false;
- for(const h of g.hazards){if(g.elapsed<h.start||g.elapsed>=h.end)continue;for(const lane of h.lanes){
-  const key=h.id+'-'+lane;active.add(key);let node=hazardNodes.get(key);
-  if(!node){node=document.createElement('div');node.className='hazard';node.dataset.kind=h.kind;node.style.left=lane*100/LANE_COUNT+'%';const label=document.createElement('span');label.className='warning-label';label.textContent=h.kind==='rift'?'균열 연쇄 경고':h.kind==='spikes'?'가시 경고':h.kind==='pulse'?'파동 경고':'레이저 경고';const bar=document.createElement('i');bar.className='warning-timer';node.append(label,bar);hazardLayer.append(node);hazardNodes.set(key,node)}
-  node.dataset.state=g.elapsed<h.launch?'warning':g.elapsed<h.impact?'travel':'impact';node.lastChild.style.transform='scaleX('+clamp((h.launch-g.elapsed)/(h.launch-h.start),0,1)+')';node.style.setProperty('--travel',clamp((g.elapsed-h.launch)/Math.max(1,h.impact-h.launch),0,1));if(g.elapsed<h.impact)warning=true;
- }}
- for(const [key,node] of hazardNodes)if(!active.has(key)){node.remove();hazardNodes.delete(key)}
- $('boss').classList.toggle('alert',warning);
- const activeHazard=g.hazards.find(h=>h.start<=g.elapsed&&h.impact>=g.elapsed&&!h.resolved);
- for(let i=0;i<LANE_COUNT;i++){
-  const danger=Boolean(activeHazard?.lanes.includes(i)),safe=Boolean(activeHazard&&!danger);
-  lanes[i].classList.toggle('danger',danger);lanes[i].classList.toggle('safe',safe);
-  laneKeys[i].classList.toggle('danger',danger);laneKeys[i].classList.toggle('safe',safe);
-  const label=danger?'위험':safe?'안전':'';const caption=laneKeys[i].querySelector('span');if(caption.textContent!==label)caption.textContent=label;
+ if(!game)return;
+ const active=new Set();
+ const warning=game.hazards.find(h=>h.start<=game.elapsed&&game.elapsed<h.impact);
+ const left=$('windupLeft'),right=$('windupRight');
+ left.hidden=right.hidden=!warning;
+ $('boss').classList.toggle('alert',Boolean(warning));
+ if(warning){
+  left.lastElementChild.textContent=HAZARD_NAMES[warning.kind]+' 준비';
+  right.lastElementChild.textContent='위험 '+warning.lanes.map(lane=>lane+1).join(' · ');
  }
-
+ for(const h of game.hazards){
+  if(game.elapsed<h.launch||game.elapsed>=h.end)continue;
+  for(const lane of h.lanes){
+   const key=h.id+'-'+lane;
+   active.add(key);
+   let node=hazardNodes.get(key);
+   if(!node){
+    node=document.createElement('div');node.className='hazard';node.dataset.kind=h.kind;
+    node.style.left=lane*100/LANE_COUNT+'%';
+    hazardLayer.append(node);hazardNodes.set(key,node);
+   }
+   node.dataset.state=game.elapsed<h.impact?'travel':'impact';
+   node.style.setProperty('--travel',clamp((game.elapsed-h.launch)/Math.max(1,h.impact-h.launch),0,1));
+  }
+ }
+ for(const [key,node] of hazardNodes){
+  if(!active.has(key)){node.remove();hazardNodes.delete(key)}
+ }
 }
+
 function toast(text,color=''){const el=$('toast');toastAnim?.cancel();el.textContent=text;el.className='battle-toast'+(color?' '+color:'');el.style.opacity='1';if(!reduced.matches)toastAnim=el.animate([{opacity:1,transform:'translate(-50%,-50%) scale(.9)'},{opacity:1,transform:'translate(-50%,-50%) scale(1.06)',offset:.2},{opacity:0,transform:'translate(-50%,-65%) scale(1)'}],{duration:650,fill:'forwards'});else toastAnim=el.animate([{opacity:1},{opacity:0}],{duration:550,fill:'forwards'})}
 function effect(className,x,y,color){const el=document.createElement('i');el.className='fx '+className;el.style.left=x+'px';el.style.top=y+'px';if(color)el.style.setProperty('--fx',color);fx.append(el);return el}
 function anim(el,frames,opts){if(reduced.matches){el.remove();return}const a=el.animate(frames,opts);a.finished.then(()=>el.remove(),()=>el.remove())}
@@ -440,7 +495,7 @@ function bossImpact(target,owner){
 }
 function hazardImpact(h){
  if(reduced.matches)return;
- const color=h.kind==='rift'?'#ffcf79':h.kind==='spikes'?'#ffb379':h.kind==='pulse'?'#aaa0ff':'#ff8298';
+ const color=BOSSES[game.index].color;
  const floorY=stage.clientHeight-ship.offsetHeight-10;
  stage.classList.add('rift-flash');clearTimeout(flashTimer);flashTimer=setTimeout(()=>stage.classList.remove('rift-flash'),460);
  const bossPoint=stageXY($('bossImage'));
@@ -454,7 +509,7 @@ function hazardImpact(h){
   anim(ring,[{transform:'translate(-50%,-50%) scale(.2)',opacity:1},{transform:'translate(-50%,-50%) scale(2.5)',opacity:0}],{duration:480,easing:'ease-out'});
   particleBurst(x,floorY,color,h.kind==='rift'?18:12,h.kind==='rift'?96:70);
   for(let n=0;n<4;n++){
-   const ray=effect('ray',x,floorY,n%2?'#fff0c8':color),angle=n*90+Math.random()*25;
+   const ray=effect('ray',x,floorY,n%2?'#fff':color),angle=n*90+Math.random()*25;
    anim(ray,[{transform:'rotate('+angle+'deg) translateX(0) scaleX(.2)',opacity:1},{transform:'rotate('+angle+'deg) translateX(54px) scaleX(1.2)',opacity:.85,offset:.45},{transform:'rotate('+angle+'deg) translateX(92px) scaleX(.1)',opacity:0}],{duration:360,easing:'ease-out'});
   }
  }
@@ -503,6 +558,14 @@ function removeDigits(){
 }
 entry.addEventListener('compositionend',()=>{composing=false;removeDigits();scheduleSubmit()});
 entry.addEventListener('input',e=>{entry.classList.remove('bad');if(!e.isComposing&&!composing){removeDigits();scheduleSubmit()}draw()});
+// Restore the real text input after a click so the next keystroke still uses the IME.
+document.addEventListener('click',e=>{
+ if(game?.phase==='playing'&&!entry.disabled&&e.target!==entry)entry.focus({preventScroll:true});
+});
+document.addEventListener('keydown',e=>{
+ if(game?.phase!=='playing'||entry.disabled||document.activeElement===entry||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key.length===1||e.key==='Process'||e.keyCode===229)entry.focus({preventScroll:true});
+},true);
 // Use capture so number-key movement is processed before the input's default text insertion.
 function laneFromKey(e){
  const m=/^(?:Digit|Numpad)([1-5])$/.exec(e.code||'');
