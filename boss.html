@@ -125,6 +125,9 @@
 .console{padding:8px 13px}.attack-panel{min-height:53px;margin-bottom:6px}.attack-word{font-size:22px}
 .hud{padding:9px 16px}.lane-key{min-height:31px}
 }
+.game-guide{display:grid;gap:8px;list-style:none;padding:0;margin:14px 0 18px;color:#dce7f7;font-size:13px;line-height:1.45}
+.game-guide li{display:grid;grid-template-columns:3.3em minmax(0,1fr);gap:8px}
+.guide-attack{color:#93fce0}.guide-defend{color:#ffafc4}.guide-shield{color:#ffe49c}
 </style>
 </head>
 <body>
@@ -133,7 +136,12 @@
 <div class="layout"><section class="game">
 <div class="hud"><div class="hud-round"><div class="round-head"><span class="round-title" id="round">BOSS</span><span class="label" id="difficulty">쉬움</span></div><span class="pattern" id="pattern">2레인 교차 레이저</span></div><div class="player-health"><div class="hp-head"><span class="label">내 체력</span><span class="label" id="hpText">4 / 4</span><span class="shield-badge" id="shieldText" hidden>🛡 보호권 1</span></div><div class="hearts" id="health" role="img" aria-label="체력 4개"></div></div><div><div class="boss-hp-head"><span class="label">보스 체력 <span class="phase" id="bossPhase">공백의 사서</span></span><strong id="enemy">100%</strong></div><div class="hp-track" id="hpTrack" role="progressbar" aria-label="보스 체력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i class="lag" id="lag"></i><i class="actual" id="actual"></i></div></div></div>
 <section class="stage" id="stage" aria-label="5레인 탄막 전장"><div class="lanes" aria-hidden="true"><i class="lane"></i><i class="lane"></i><i class="lane active"></i><i class="lane"></i><i class="lane"></i></div><div class="floor"></div><div class="boss" id="boss"><div class="boss-orbit"></div><div class="boss-sigil" aria-hidden="true"></div><div class="boss-charge" aria-hidden="true"></div><img src="./images/boss-archivist.webp" alt="" id="bossImage"><strong id="bossName">공백의 사서</strong></div><div class="hazards" id="hazards"></div><div class="objects" id="objects"></div><div class="ship" id="ship" aria-hidden="true"><i class="ship-engine left"></i><i class="ship-engine right"></i><i class="ship-shadow"></i><i class="ship-body"></i><i class="ship-wing left"></i><i class="ship-wing right"></i><i class="ship-core"></i></div><div class="fx-layer" id="fx"></div><div class="battle-toast" id="toast"></div>
-<div class="overlay" id="overlay"><div class="dialog" id="menu"><h1>타자 보스전</h1><p><b style="color:#ffafc4">붉은 단어</b>는 입력해 막고, <b style="color:#93fce0">민트색 문구</b>로 보스를 공격하세요. 블럭 파괴 시 12% 확률로 보호권 또는 체력 회복 아이템을 얻을 수 있어요. 숫자키 1~5로 레인을 이동하세요.</p><div class="difficulties"><button class="level" type="button" data-level="easy" aria-pressed="true"><strong>쉬움</strong><span><b>200~300타</b> · 짧은 단어</span></button><button class="level" type="button" data-level="hard" aria-pressed="false"><strong>보통</strong><span><b>300~400타</b> · 짧은 문장</span></button><button class="level" type="button" data-level="creator" aria-pressed="false"><strong>어려움</strong><span><b>500타 이상</b> · 긴 문장</span></button></div><button class="primary" id="start" type="button">전투 시작</button></div>
+<div class="overlay" id="overlay"><div class="dialog" id="menu"><h1>타자 보스전</h1><ul class="game-guide">
+ <li><b class="guide-attack">공격</b><span>민트색 문구를 입력해 보스 체력을 깎아요.</span></li>
+ <li><b class="guide-defend">방어</b><span>떨어지는 분홍색 단어를 입력해 막아요. 놓치면 체력을 잃어요.</span></li>
+ <li><b>회피</b><span>숫자키 1~5로 경고 표시가 없는 레인으로 이동해요.</span></li>
+ <li><b class="guide-shield">보호권</b><span>방어 성공 시 15% 확률로 획득해요. 피해를 자동으로 한 번 막고, 최대 3개까지 모을 수 있어요.</span></li>
+</ul><div class="difficulties"><button class="level" type="button" data-level="easy" aria-pressed="true"><strong>쉬움</strong><span><b>200~300타</b> · 짧은 단어</span></button><button class="level" type="button" data-level="hard" aria-pressed="false"><strong>보통</strong><span><b>300~400타</b> · 짧은 문장</span></button><button class="level" type="button" data-level="creator" aria-pressed="false"><strong>어려움</strong><span><b>500타 이상</b> · 긴 문장</span></button></div><button class="primary" id="start" type="button">전투 시작</button></div>
 <div class="dialog" id="pauseDialog" hidden><h2>일시정지</h2><p>전투가 멈췄어요. 준비되면 이어서 진행하세요.</p><button class="primary" id="resume" type="button">계속하기</button><button class="secondary" id="quit" type="button">난이도 선택</button></div>
 <div class="dialog clear-dialog" id="result" hidden><div class="clear-mark" id="clearMark" aria-hidden="true">✓</div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultDesc"></p><button class="primary" id="next" type="button">다음 라운드</button><button class="secondary" id="return" type="button">난이도 선택</button></div></div></section>
 <div class="lane-controls" id="laneControls" aria-label="레인 이동">
@@ -256,13 +264,8 @@ function submitWord(g,text,random=Math.random){
  }
  const i=g.blocks.findIndex(b=>b.word===value);if(i<0)return null;
  const block=g.blocks.splice(i,1)[0];g.run.defends++;
- let reward=null;
- if(random()<.15){
-  let type=random()<.5?'shield':'heal';
-  if(type==='heal'&&g.hp>=g.maxHP)type='shield';
-  if(type==='shield'){g.shieldCharges=Math.min(3,g.shieldCharges+1);reward={type:'shield',amount:g.shieldCharges}}
-  else{g.hp=Math.min(g.maxHP,g.hp+1);reward={type:'heal',amount:g.hp}}
- }
+ const reward=g.shieldCharges<3&&random()<.15;
+ if(reward)g.shieldCharges++;
  if(!g.attackWord)g.attackWord=pickAttack(g,random);
  return {kind:'defend',block,reward}
 }
@@ -384,15 +387,15 @@ function drawHazards(){
 function toast(text,color=''){const el=$('toast');toastAnim?.cancel();el.textContent=text;el.className='battle-toast'+(color?' '+color:'');el.style.opacity='1';if(!reduced.matches)toastAnim=el.animate([{opacity:1,transform:'translate(-50%,-50%) scale(.9)'},{opacity:1,transform:'translate(-50%,-50%) scale(1.06)',offset:.2},{opacity:0,transform:'translate(-50%,-65%) scale(1)'}],{duration:650,fill:'forwards'});else toastAnim=el.animate([{opacity:1},{opacity:0}],{duration:550,fill:'forwards'})}
 function effect(className,x,y,color){const el=document.createElement('i');el.className='fx '+className;el.style.left=x+'px';el.style.top=y+'px';if(color)el.style.setProperty('--fx',color);fx.append(el);return el}
 function anim(el,frames,opts){if(reduced.matches){el.remove();return}const a=el.animate(frames,opts);a.finished.then(()=>el.remove(),()=>el.remove())}
-function showRewardDrop(x,y,reward){
- const isShield=reward.type==='shield',color=isShield?'#8ceaff':'#ff9ebd';
+function showRewardDrop(x,y){
+ const color='#8ceaff';
  const aura=effect('loot-aura',x,y,color);
  anim(aura,[{transform:'translate(-50%,-50%) scale(.3)',opacity:.9},{transform:'translate(-50%,-50%) scale(1.9)',opacity:0}],{duration:580,easing:'ease-out'});
  const drop=effect('loot-drop',x,y,color);
- drop.textContent=isShield?'🛡 보호권':'♥ 체력 +1';
+ drop.textContent='🛡 보호권';
  anim(drop,[{transform:'translate(-50%,-50%) translateY(8px) scale(.65)',opacity:0},{transform:'translate(-50%,-50%) translateY(-12px) scale(1.12)',opacity:1,offset:.35},{transform:'translate(-50%,-50%) translateY(-55px) scale(.95)',opacity:0}],{duration:1050,easing:'cubic-bezier(.16,.75,.3,1)'});
  particleBurst(x,y,color,12,55);
- toast(isShield?'보호권 획득!':'체력 +1 회복!','gold');
+ toast('보호권 획득!','gold');
 }
 function particleBurst(x,y,color,count=12,size=60){if(reduced.matches)return;
  const ring=effect('ring',x,y,color);anim(ring,[{transform:'translate(-50%,-50%) scale(.18)',opacity:1},{transform:'translate(-50%,-50%) scale(1.8)',opacity:0}],{duration:390,easing:'ease-out'});
@@ -485,7 +488,7 @@ function submit(auto=true){
  }
  entry.value='';entry.classList.remove('bad');
  if(result.kind==='attack'){sound('attack');bossStrike();const panel=$('attackPanel');panel.classList.remove('flash');void panel.offsetWidth;panel.classList.add('flash');info('공격 명중! · 보스 체력 감소','success')}
- else{sound('defend');const node=notes.get(result.block),point=node?stageXY(node):{x:stage.clientWidth/2,y:stage.clientHeight/2};if(node)projectile(point,'#ffc1cf');if(result.reward)showRewardDrop(point.x,point.y,result.reward);info(result.reward?'보상 아이템 획득! · '+result.block.word:'방어 성공! · '+result.block.word,'success')}
+ else{sound('defend');const node=notes.get(result.block),point=node?stageXY(node):{x:stage.clientWidth/2,y:stage.clientHeight/2};if(node)projectile(point,'#ffc1cf');if(result.reward)showRewardDrop(point.x,point.y);info(result.reward?'보호권 획득! · '+result.block.word:'방어 성공! · '+result.block.word,'success')}
  hud();draw();
  if(game.phase==='won'){cancelAnimationFrame(frame);entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;enableLaneKeys(false);const owner=game;setTimeout(()=>{if(game!==owner)return;$('boss').classList.add('defeated');stage.classList.add('victory');const p=stageXY($('bossImage'));particleBurst(p.x,p.y,BOSSES[game.index].color,34,120);sound('victory');toast('BOSS CLEAR','gold')},230);finishTimer=setTimeout(()=>{if(game===owner)finish(true)},720)}
  return true
