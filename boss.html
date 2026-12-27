@@ -154,13 +154,13 @@ const BOSSES=[
  {name:'마지막 행',sub:'최후의 문장',image:'boss-last-line.webp',color:'#85e9ff',pattern:'연속 포위 파동'}
 ];
 const LEVELS={
- easy:{name:'쉬움',range:'200~300타',cpm:220,hp:4,targets:8,share:.44,warning:1750,margin:4000,firstHazard:6500,hazardGap:6800,
+ easy:{name:'쉬움',range:'200~300타',cpm:200,hp:6,targets:7,maxBlocks:3,share:.65,warning:2400,margin:6000,firstHazard:9500,hazardGap:10000,
  defense:["야르","딸깍","영크크","줴줴","버터떡","두쫀쿠","급식","매점","수행","축제","방학","직캠","릴스","숏폼","오운완","야호","자습","등교","하교","급식표","교복","인생샷","마라탕","탕후루","문구점","완전이득","폼남","점멸","연승","한타","버그","랭크","리롤","보스","굿즈","덕질","야자","기말","중간","체육","종례","노래방","간식","최애","간식타임"],
  offense:["야르렁","가보자","레전드","폼 미쳤다","럭키비키","오히려 좋아","기세야","인정","정답이다","캐리각","역전각","클러치","고트","완전 럭키","야르하다","거제 야호","먹었음","말도 안 돼","대박이다","좋았어","해냈다","굿게임","나이스","실화냐","이게 되네","갓생","꿀잼","치트키","갓벽","최고다","성공각","야를레이히","슈퍼플레이"]},
- hard:{name:'보통',range:'300~400타',cpm:350,hp:3,targets:9,share:.42,warning:1450,margin:4700,firstHazard:5500,hazardGap:6100,
+ hard:{name:'보통',range:'300~400타',cpm:320,hp:5,targets:8,maxBlocks:4,share:.54,warning:2100,margin:5600,firstHazard:8000,hazardGap:8500,
  defense:["급식 뭐야","매점 갈래","수행 끝났다","종례 아직이야","방학이 온다","체육 시간","오늘 급식","최애 직캠","릴스 정주행","마라탕 먹자","두쫀쿠 발견","버터떡 나왔다","영크크 모드","딸깍 완료","야르한 하루","줴줴이야","거제 야호","먹었음 청년","인생샷 건짐","교실 도착","과제 제출","교복 입고","노래방 가자","반 친구들","야자 끝남","시험 끝났다","점심 먹었어","게임 한 판","최애 컴백","축제 준비","간식 타임","학교 도착","자리 바꾸기","쉬는 시간","충전기 빌려","빵 먹고 싶다","체육대회","사진 찍자","수업 끝나","주말 시작"],
  offense:["폼이 미쳤다","이게 되네","오히려 좋아","무조건 인정","완전 럭키비키","오늘도 야르했다","영크크 모드","딸깍으로 해결","급식 맛집 인증","이번 판 내 캐리","친구랑 한 판 더","역전각 보인다","이번엔 된다","최애 무대 레전드","오늘 폼 좋다","결국 해냈잖아","갓생 간다","수행 전부 끝","종례 기다리는 중","축제 기대된다","시험 끝났다 야르","매점에 빵 남겨줘","오늘 급식 폼 좋다","쉬는 시간 순삭","내일부터 열심히","타자 실력 보여줘","일단 해보자","지금 몰입 중","컨디션 좋다","야르한 기분","클리어 가보자","급식 먹자고"]},
- creator:{name:'어려움',range:'500타 이상',cpm:500,hp:2,targets:10,share:.39,warning:1250,margin:5600,firstHazard:4700,hazardGap:5250,
+ creator:{name:'어려움',range:'500타 이상',cpm:430,hp:4,targets:9,maxBlocks:4,share:.48,warning:1900,margin:6200,firstHazard:7000,hazardGap:7600,
  defense:["쉬는 시간이 너무 짧아","급식 먹고 나니까 졸리다","매점에 마지막 빵이 남았다","시험 끝나고 뭐 할까","오늘 축제 준비하는 날","수행평가 제출하고 왔다","새로 뜬 릴스 봤어","친구가 최애 직캠 보낸다","버터떡 먹으러 가자","두쫀쿠 발견했다 야르","인생샷 찍으러 가는 중","일단 마라탕부터 먹자","종례 시간이 다가왔다","학교 끝나고 게임 한 판","친구들이 운동장에 모였다","쉬는 시간에 매점 뛰어갈래","내가 좋아하는 급식 메뉴","오늘 체육 수업이라 신난다","다음 시간은 무슨 과목","방학 계획을 세우는 중","축제에서 사진을 많이 찍자","수업 끝나고 노래방 가자","친구가 알려준 새 유행어","반 친구랑 간식을 나눠 먹자","주말까지 얼마 안 남았다","아침에 늦잠 자서 뛰어왔다","게임에서 역전할 기회가 온다","오늘도 교실에서 열심히","빨리 과제 끝내고 쉬고 싶다","다 같이 보스전에 도전한다","응원하는 팀이 이겼다","새로운 타자 기록을 세웠다"],
  offense:["오늘 급식 메뉴 보고 완전 야르했다","시험 끝났으니 게임 한 판 더 하자","한 판만 하려다가 시간이 순삭됐다","오늘도 친구랑 웃느라 정신없었다","축제에서 타자 실력을 보여주자","수행평가가 끝나니 드디어 자유다","쉬는 시간마다 매점에 달려간다","딸깍 한 번으로 끝나면 좋겠다","친구랑 같이 보스를 격파하자","점심시간만큼은 누구보다 빠르다","최애 직캠을 보고 시간이 순삭됐다","두쫀쿠를 발견하니 완전 럭키비키","영크크 감성으로 축제 사진 찍자","학교 끝나고 친구랑 노래방 가자","끝까지 하면 결국 클리어할 수 있다","급식 시간이 되니 정신이 돌아왔다","방학 계획만 생각해도 기분이 좋다","친구가 보낸 릴스 때문에 빵 터졌다","어제보다 오늘이 더 야르한 하루다","종례 종이 울리자 기분이 좋아졌다","과제 끝났으니 주말을 즐기자","다 같이 힘을 모아서 역전해 보자","오늘 타자 폼이 제대로 미쳤다","우리 반 축제 준비는 순조롭다","보스전 클리어하고 친구에게 자랑하자","포기하지 말고 한 번 더 도전하자","게임 한 판 즐기고 집에 돌아가자","타자 속도가 점점 빨라지고 있다","오늘 학교생활은 꽤나 레전드였다","친구와 함께한 축제를 기억하자"]}
 };
@@ -184,8 +184,8 @@ function hitPlayer(g,reason){
  const r=g.run;
  if(reason==='block')r.miss++;
  if(g.elapsed<g.invulnerableUntil)return;
- if(g.shieldCharges>0){g.shieldCharges--;g.invulnerableUntil=g.elapsed+850;g.events.push({kind:'shieldBlock',reason});return}
- g.hp=Math.max(0,g.hp-1);g.invulnerableUntil=g.elapsed+750;g.events.push({kind:'hit',reason});
+ if(g.shieldCharges>0){g.shieldCharges--;g.invulnerableUntil=g.elapsed+1050;g.events.push({kind:'shieldBlock',reason});return}
+ g.hp=Math.max(0,g.hp-1);g.invulnerableUntil=g.elapsed+1050;g.events.push({kind:'hit',reason});
  if(!g.hp)g.phase='lost';
 }
 function moveTo(g,lane){if(g.phase!=='playing'||!Number.isInteger(lane)||lane<0||lane>=LANE_COUNT)return false;const prev=g.playerLane;g.playerLane=lane;return prev!==g.playerLane}
@@ -198,13 +198,14 @@ function launchHazards(g,random){
   return [center,...pool.slice(0,count-1)].sort((a,b)=>a-b);
  };
  let groups;
- if(pattern%4===3){
+ if(pattern%6===5){
   // New Rift Chain: three staggered pairs sweep through the five lanes.
   const first=ordered(target,2),safe1=ALL_LANES.filter(i=>!first.includes(i));
   const center2=safe1[Math.floor(random()*safe1.length)],second=ordered(center2,2);
   const safe2=ALL_LANES.filter(i=>!second.includes(i));
   const center3=safe2[Math.floor(random()*safe2.length)],third=ordered(center3,2);
-  groups=[{lanes:first,kind:'rift',offset:0},{lanes:second,kind:'rift',offset:warning+360},{lanes:third,kind:'rift',offset:2*(warning+360)}];
+  const firstCount=g.index===0?1:2,secondCount=g.index===2?3:2,thirdCount=g.index===0?1:2;
+  groups=[{lanes:ordered(target,firstCount),kind:'rift',offset:0},{lanes:ordered(center2,secondCount),kind:'rift',offset:warning+520},{lanes:ordered(center3,thirdCount),kind:'rift',offset:2*(warning+520)}];
  }else if(g.index===0){
   groups=[{lanes:ordered(target,2),kind:pattern%2===0?'laser':'spikes',offset:0}];
  }else if(g.index===1){
@@ -218,7 +219,7 @@ function launchHazards(g,random){
  g.nextHazardAt=Math.max(...g.hazards.map(h=>h.end))+g.level.hazardGap*.65;
 }
 function spawn(g,random){
- if(g.blocks.length>=5||g.elapsed<g.spawnAt)return;
+ if(g.blocks.length>=(g.level.maxBlocks||4)||g.elapsed<g.spawnAt)return;
  if(!g.deck.length)g.deck=shuffle(g.level.defense,random);
  const safe=w=>!overlap(w,g.attackWord)&&!g.blocks.some(b=>overlap(w,b.word));
  let pick=g.deck.findIndex(safe);if(pick<0&&!g.blocks.length){g.deck=shuffle(g.level.defense,random);pick=g.deck.findIndex(safe)}if(pick<0)return;
@@ -256,7 +257,7 @@ function submitWord(g,text,random=Math.random){
  const i=g.blocks.findIndex(b=>b.word===value);if(i<0)return null;
  const block=g.blocks.splice(i,1)[0];g.run.defends++;
  let reward=null;
- if(random()<.12){
+ if(random()<.15){
   let type=random()<.5?'shield':'heal';
   if(type==='heal'&&g.hp>=g.maxHP)type='shield';
   if(type==='shield'){g.shieldCharges=Math.min(3,g.shieldCharges+1);reward={type:'shield',amount:g.shieldCharges}}
