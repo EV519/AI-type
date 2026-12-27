@@ -305,12 +305,12 @@ function sound(name){
 $('sound').onclick=()=>{muted=!muted;try{localStorage.setItem('typeai-bullet-muted',muted?'1':'0')}catch{}setSoundButton();if(master&&audio)master.gain.setTargetAtTime(muted?0:.26,audio.currentTime,.02);if(!muted){unlockAudio();sound('select')}};
 function setMode(mode){$('overlay').hidden=!mode;$('menu').hidden=mode!=='menu';$('pauseDialog').hidden=mode!=='pause';$('result').hidden=mode!=='result'}
 function info(message,kind=''){const el=$('status');el.textContent=message;el.className='status'+(kind?' '+kind:'')}
-function select(key){selected=key;const level=LEVELS[key];buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===key)));$('difficulty').textContent=level.name;drawHearts(level.hp,level.hp)}
+function select(key){selected=key;const level=LEVELS[key],bossIndex=key==='easy'?0:key==='hard'?1:2;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===key)));$('difficulty').textContent=level.name;drawHearts(level.hp,level.hp);bossInfo(bossIndex)}
 function drawHearts(hp,max){$('hpText').textContent=hp+' / '+max;const row=$('health');row.setAttribute('aria-label','내 체력 '+max+'개 중 '+hp+'개');if(row.dataset.key===hp+'/'+max)return;row.dataset.key=hp+'/'+max;row.replaceChildren(...Array.from({length:max},(_,i)=>{const el=document.createElement('i');el.className='heart'+(i<hp?' full':'');return el}))}
-function bossInfo(index,completed=0){const b=BOSSES[index];$('app').style.setProperty('--boss',b.color);$('bossName').textContent=b.name;$('bossPhase').textContent=b.name;$('bossImage').src='./images/'+b.image;$('pattern').textContent=b.pattern;$('round').textContent='ROUND '+(index+1)+' / 3';roundMarks.forEach((m,i)=>m.className=i<completed?'done':i===index?'active':'');$('boss').classList.remove('alert','defeated')}
+function bossInfo(index){const b=BOSSES[index];$('app').style.setProperty('--boss',b.color);$('bossName').textContent=b.name;$('bossPhase').textContent=b.name;$('bossImage').src='./images/'+b.image;$('pattern').textContent=b.pattern;$('round').textContent='BOSS';roundMarks.forEach(m=>m.className='');const boss=$('boss');boss.classList.remove('alert','defeated','tier-easy','tier-hard','tier-creator');boss.classList.add(index===0?'tier-easy':index===1?'tier-hard':'tier-creator')}
 function hud(){
  if(!game)return;const g=game,pct=Math.ceil((g.targets-g.damage)/g.targets*100);
- drawHearts(g.hp,g.maxHP);$('enemy').textContent=pct+'%';$('hpTrack').setAttribute('aria-valuenow',pct);$('actual').style.width=(g.targets-g.damage)/g.targets*100+'%';$('lag').style.width=(g.targets-g.damage)/g.targets*100+'%';
+ drawHearts(g.hp,g.maxHP);$('enemy').textContent=pct+'%';$('hpTrack').setAttribute('aria-valuenow',pct);$('actual').style.width=(g.targets-g.damage)/g.targets*100+'%';$('lag').style.width=(g.targets-g.damage)/g.targets*100+'%';const shield=$('shieldText');shield.hidden=!g.shieldCharges;shield.textContent='🛡 보호권 '+g.shieldCharges;
 }
 function renderAttack(){
  if(!game)return;const g=game,word=g.attackWord||(g.phase==='won'?'격파 완료':'공격 준비 중'),typed=normalize(entry.value),prefix=g.phase==='playing'&&typed&&word.startsWith(typed)?typed.length:0,prompt=$('attackWord');
@@ -322,9 +322,9 @@ function enableLaneKeys(enabled){laneKeys.forEach(k=>k.disabled=!enabled)}
 function clearLaneIndicators(){lanes.forEach(l=>l.classList.remove('danger','safe'));laneKeys.forEach(k=>{k.classList.remove('danger','safe');k.querySelector('span').textContent=''})}
 function cleanField(){cancelAnimationFrame(frame);cancelAnimationFrame(queued);clearTimeout(flashTimer);clearTimeout(finishTimer);clearTimeout(statusTimer);clearTimeout(moveTimer);clearTimeout(dischargeTimer);toastAnim?.cancel();$('toast').style.opacity='0';objects.replaceChildren();hazardLayer.replaceChildren();fx.replaceChildren();notes.clear();hazardNodes.clear();stage.classList.remove('hit','discharge','victory');entry.classList.remove('bad');ship.classList.remove('invulnerable','moving');$('attackPanel').classList.remove('match','flash');clearLaneIndicators();entry.value='';composing=false}
 function startRound(index){
- cleanField();unlockAudio();sound('start');game=newRound(selected,index,run);bossInfo(index,run.completed);updateLane();hud();renderAttack();setMode(null);entry.disabled=false;$('submit').disabled=false;$('pause').disabled=false;enableLaneKeys(true);entry.focus();info('붉은 단어는 방어, 민트색 문구는 공격 · 숫자키 1~5로 이동하세요.');last=performance.now();frame=requestAnimationFrame(tick);
+ cleanField();unlockAudio();sound('start');game=newRound(selected,index,run);bossInfo(index);updateLane();hud();renderAttack();setMode(null);entry.disabled=false;$('submit').disabled=false;$('pause').disabled=false;enableLaneKeys(true);entry.focus();info('붉은 블럭을 입력해 방어하고 민트색 문구로 공격하세요. 블럭 보상은 12% 확률!');last=performance.now();frame=requestAnimationFrame(tick);
 }
-function freshRun(){run=makeRun(selected);startRound(0)}
+function freshRun(){run=makeRun(selected);const bossIndex=selected==='easy'?0:selected==='hard'?1:2;startRound(bossIndex)}
 function draw(){
  if(!game)return;const g=game,typed=normalize(entry.value);renderAttack();
  for(const [b,node] of notes){if(!g.blocks.includes(b)){node.remove();notes.delete(b)}}
@@ -480,8 +480,8 @@ function finish(won){
  $('resultDesc').textContent=final?'세 보스를 모두 물리쳤어요.':won?'다음 라운드에 도전하세요.':'타수에 맞는 난이도로 다시 도전할 수 있어요.';
  $('next').textContent=final?'다시 시작':won?'다음 라운드':'다시 도전';setMode('result');$('resultTitle').focus()
 }
-function toMenu(){cleanField();game=null;run=null;bossInfo(0);ship.style.left='50%';lanes.forEach((l,i)=>l.classList.toggle('active',i===2));laneKeys.forEach((l,i)=>{l.classList.toggle('active',i===2);l.setAttribute('aria-pressed',String(i===2))});$('actual').style.width='100%';$('lag').style.width='100%';$('enemy').textContent='100%';$('hpTrack').setAttribute('aria-valuenow',100);$('attackWord').textContent='난이도를 선택하세요';delete $('attackWord').dataset.word;entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;enableLaneKeys(false);select(selected);setMode('menu');info('전투 시작 후 입력하세요. 한글 조합은 Enter로 확정할 수 있어요.');$('start').focus()}
-buttons.forEach(b=>b.onclick=()=>select(b.dataset.level));$('start').onclick=freshRun;$('next').onclick=()=>game.phase==='won'&&game.index<BOSSES.length-1?startRound(game.index+1):freshRun();$('return').onclick=toMenu;$('pause').onclick=pauseGame;$('resume').onclick=resumeGame;$('quit').onclick=toMenu;
+function toMenu(){cleanField();game=null;run=null;bossInfo(selected==='easy'?0:selected==='hard'?1:2);ship.style.left='50%';lanes.forEach((l,i)=>l.classList.toggle('active',i===2));laneKeys.forEach((l,i)=>{l.classList.toggle('active',i===2);l.setAttribute('aria-pressed',String(i===2))});$('actual').style.width='100%';$('lag').style.width='100%';$('enemy').textContent='100%';$('hpTrack').setAttribute('aria-valuenow',100);$('attackWord').textContent='난이도를 선택하세요';delete $('attackWord').dataset.word;entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;enableLaneKeys(false);select(selected);setMode('menu');info('전투 시작 후 입력하세요. 한글 조합은 Enter로 확정할 수 있어요.');$('start').focus()}
+buttons.forEach(b=>b.onclick=()=>select(b.dataset.level));$('start').onclick=freshRun;$('next').onclick=freshRun;$('return').onclick=toMenu;$('pause').onclick=pauseGame;$('resume').onclick=resumeGame;$('quit').onclick=toMenu;
 select(selected);
 
 </script>
