@@ -342,7 +342,7 @@ function drawHazards(){
  if(!game)return;const g=game,active=new Set();let warning=false;
  for(const h of g.hazards){if(g.elapsed<h.start||g.elapsed>=h.end)continue;for(const lane of h.lanes){
   const key=h.id+'-'+lane;active.add(key);let node=hazardNodes.get(key);
-  if(!node){node=document.createElement('div');node.className='hazard';node.dataset.kind=h.kind;node.style.left=lane*100/LANE_COUNT+'%';const label=document.createElement('span');label.className='warning-label';label.textContent=h.kind==='spikes'?'가시 경고':h.kind==='pulse'?'파동 경고':'레이저 경고';const bar=document.createElement('i');bar.className='warning-timer';node.append(label,bar);hazardLayer.append(node);hazardNodes.set(key,node)}
+  if(!node){node=document.createElement('div');node.className='hazard';node.dataset.kind=h.kind;node.style.left=lane*100/LANE_COUNT+'%';const label=document.createElement('span');label.className='warning-label';label.textContent=h.kind==='rift'?'균열 연쇄 경고':h.kind==='spikes'?'가시 경고':h.kind==='pulse'?'파동 경고':'레이저 경고';const bar=document.createElement('i');bar.className='warning-timer';node.append(label,bar);hazardLayer.append(node);hazardNodes.set(key,node)}
   node.dataset.state=g.elapsed<h.launch?'warning':g.elapsed<h.impact?'travel':'impact';node.lastChild.style.transform='scaleX('+clamp((h.launch-g.elapsed)/(h.launch-h.start),0,1)+')';node.style.setProperty('--travel',clamp((g.elapsed-h.launch)/Math.max(1,h.impact-h.launch),0,1));if(g.elapsed<h.impact)warning=true;
  }}
  for(const [key,node] of hazardNodes)if(!active.has(key)){node.remove();hazardNodes.delete(key)}
@@ -359,6 +359,16 @@ function drawHazards(){
 function toast(text,color=''){const el=$('toast');toastAnim?.cancel();el.textContent=text;el.className='battle-toast'+(color?' '+color:'');el.style.opacity='1';if(!reduced.matches)toastAnim=el.animate([{opacity:1,transform:'translate(-50%,-50%) scale(.9)'},{opacity:1,transform:'translate(-50%,-50%) scale(1.06)',offset:.2},{opacity:0,transform:'translate(-50%,-65%) scale(1)'}],{duration:650,fill:'forwards'});else toastAnim=el.animate([{opacity:1},{opacity:0}],{duration:550,fill:'forwards'})}
 function effect(className,x,y,color){const el=document.createElement('i');el.className='fx '+className;el.style.left=x+'px';el.style.top=y+'px';if(color)el.style.setProperty('--fx',color);fx.append(el);return el}
 function anim(el,frames,opts){if(reduced.matches){el.remove();return}const a=el.animate(frames,opts);a.finished.then(()=>el.remove(),()=>el.remove())}
+function showRewardDrop(x,y,reward){
+ const isShield=reward.type==='shield',color=isShield?'#8ceaff':'#ff9ebd';
+ const aura=effect('loot-aura',x,y,color);
+ anim(aura,[{transform:'translate(-50%,-50%) scale(.3)',opacity:.9},{transform:'translate(-50%,-50%) scale(1.9)',opacity:0}],{duration:580,easing:'ease-out'});
+ const drop=effect('loot-drop',x,y,color);
+ drop.textContent=isShield?'🛡 보호권':'♥ 체력 +1';
+ anim(drop,[{transform:'translate(-50%,-50%) translateY(8px) scale(.65)',opacity:0},{transform:'translate(-50%,-50%) translateY(-12px) scale(1.12)',opacity:1,offset:.35},{transform:'translate(-50%,-50%) translateY(-55px) scale(.95)',opacity:0}],{duration:1050,easing:'cubic-bezier(.16,.75,.3,1)'});
+ particleBurst(x,y,color,12,55);
+ toast(isShield?'보호권 획득!':'체력 +1 회복!','gold');
+}
 function particleBurst(x,y,color,count=12,size=60){if(reduced.matches)return;
  const ring=effect('ring',x,y,color);anim(ring,[{transform:'translate(-50%,-50%) scale(.18)',opacity:1},{transform:'translate(-50%,-50%) scale(1.8)',opacity:0}],{duration:390,easing:'ease-out'});
  for(let i=0;i<count;i++){const a=i/count*Math.PI*2+Math.random()*.25,v=size*(.45+Math.random()*.65),p=effect('particle',x,y,color);anim(p,[{transform:'translate(-50%,-50%) scale(1.2)',opacity:1},{transform:'translate('+Math.cos(a)*v+'px,'+Math.sin(a)*v+'px) rotate('+Math.random()*150+'deg) scale(.2)',opacity:0}],{duration:330+Math.random()*160,easing:'cubic-bezier(.12,.64,.45,1)'})}
@@ -399,10 +409,26 @@ function bossImpact(target,owner){
  anim(damage,[{transform:'translate(-50%,0) scale(.55)',opacity:0},{transform:'translate(-50%,-16px) scale(1.2)',opacity:1,offset:.2},{transform:'translate(-50%,-52px) scale(.96)',opacity:0}],{duration:810,easing:'ease-out'});
 }
 function hazardImpact(h){
- if(reduced.matches)return;const b=stageXY($('bossImage')),color=h.kind==='spikes'?'#ffbc81':h.kind==='pulse'?'#bdb0ff':'#ff9aad';
- const charge=effect('hazard-core',b.x,b.y,color);anim(charge,[{transform:'translate(-50%,-50%) scale(.5)',opacity:1},{transform:'translate(-50%,-50%) scale(2.7)',opacity:0}],{duration:330,easing:'ease-out'});
- for(const lane of h.lanes){const x=(lane+.5)*stage.clientWidth/LANE_COUNT,y=stage.clientHeight-ship.offsetHeight-10;particleBurst(x,y,color,6,40)}
- $('bossImage').animate([{filter:'brightness(1.5) drop-shadow(0 0 18px '+color+')',translate:'0 -4px'},{translate:'0 2px'},{translate:'0 0'}],{duration:270,easing:'ease-out'});
+ if(reduced.matches)return;
+ const color=h.kind==='rift'?'#ffcf79':h.kind==='spikes'?'#ffb379':h.kind==='pulse'?'#aaa0ff':'#ff8298';
+ const floorY=stage.clientHeight-ship.offsetHeight-10;
+ stage.classList.add('rift-flash');clearTimeout(flashTimer);flashTimer=setTimeout(()=>stage.classList.remove('rift-flash'),460);
+ const bossPoint=stageXY($('bossImage'));
+ const bossPulse=effect('hazard-core',bossPoint.x,bossPoint.y,color);
+ anim(bossPulse,[{transform:'translate(-50%,-50%) scale(.35)',opacity:.95},{transform:'translate(-50%,-50%) scale(3.2)',opacity:0}],{duration:430,easing:'cubic-bezier(.12,.7,.3,1)'});
+ for(const lane of h.lanes){
+  const x=(lane+.5)*stage.clientWidth/LANE_COUNT;
+  const impact=effect('hazard-core',x,floorY,color);
+  anim(impact,[{transform:'translate(-50%,-50%) scale(.2)',opacity:1},{transform:'translate(-50%,-50%) scale(2.4)',opacity:.9,offset:.3},{transform:'translate(-50%,-50%) scale(3.3)',opacity:0}],{duration:430,easing:'ease-out'});
+  const ring=effect('ring',x,floorY,color);
+  anim(ring,[{transform:'translate(-50%,-50%) scale(.2)',opacity:1},{transform:'translate(-50%,-50%) scale(2.5)',opacity:0}],{duration:480,easing:'ease-out'});
+  particleBurst(x,floorY,color,h.kind==='rift'?18:12,h.kind==='rift'?96:70);
+  for(let n=0;n<4;n++){
+   const ray=effect('ray',x,floorY,n%2?'#fff0c8':color),angle=n*90+Math.random()*25;
+   anim(ray,[{transform:'rotate('+angle+'deg) translateX(0) scaleX(.2)',opacity:1},{transform:'rotate('+angle+'deg) translateX(54px) scaleX(1.2)',opacity:.85,offset:.45},{transform:'rotate('+angle+'deg) translateX(92px) scaleX(.1)',opacity:0}],{duration:360,easing:'ease-out'});
+  }
+ }
+ $('bossImage').animate([{filter:'brightness(2) saturate(1.3) drop-shadow(0 0 28px '+color+')',translate:'0 -7px',scale:'1.06 1.06'},{filter:'brightness(1.4) drop-shadow(0 0 17px '+color+')',translate:'0 3px',scale:'.96 .96'},{filter:'drop-shadow(0 0 13px var(--boss))',translate:'0 0',scale:'1 1'}],{duration:490,easing:'cubic-bezier(.16,.7,.35,1)'});
 }
 function flashStage(cls){stage.classList.remove('hit');stage.classList.add(cls);clearTimeout(flashTimer);flashTimer=setTimeout(()=>stage.classList.remove(cls),220)}
 function onEvent(event){
@@ -411,6 +437,7 @@ function onEvent(event){
  case 'hazard':sound('hazard');hazardImpact(event.hazard);break;
  case 'dodge':info('회피 성공!','success');break;
  case 'miss':{const node=notes.get(event.block);if(node){const p=stageXY(node);particleBurst(p.x,p.y,'#ff9bad',7,35)}info('방어 단어를 놓쳤어요.','danger');break}
+ case 'shieldBlock':sound('defend');flashStage('shield-flash');toast('보호권 발동!','gold');info('보호권이 공격을 막았어요. 남은 보호권 '+game.shieldCharges+'개','success');hud();break;
  case 'hit':sound('hit');flashStage('hit');toast('피격','red');info(event.reason==='block'?'방어 실패 · 체력 -1':'보스 공격 피격 · 체력 -1','danger');if(!reduced.matches)stage.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],{duration:220});break;
  }
 }
@@ -431,7 +458,7 @@ function submit(auto=true){
  }
  entry.value='';entry.classList.remove('bad');
  if(result.kind==='attack'){sound('attack');bossStrike();const panel=$('attackPanel');panel.classList.remove('flash');void panel.offsetWidth;panel.classList.add('flash');info('공격 명중! · 보스 체력 감소','success')}
- else{sound('defend');const node=notes.get(result.block);if(node)projectile(stageXY(node),'#ffc1cf');info('방어 성공! · '+result.block.word,'success')}
+ else{sound('defend');const node=notes.get(result.block),point=node?stageXY(node):{x:stage.clientWidth/2,y:stage.clientHeight/2};if(node)projectile(point,'#ffc1cf');if(result.reward)showRewardDrop(point.x,point.y,result.reward);info(result.reward?'보상 아이템 획득! · '+result.block.word:'방어 성공! · '+result.block.word,'success')}
  hud();draw();
  if(game.phase==='won'){cancelAnimationFrame(frame);entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;enableLaneKeys(false);const owner=game;setTimeout(()=>{if(game!==owner)return;$('boss').classList.add('defeated');stage.classList.add('victory');const p=stageXY($('bossImage'));particleBurst(p.x,p.y,BOSSES[game.index].color,34,120);sound('victory');toast('BOSS CLEAR','gold')},230);finishTimer=setTimeout(()=>{if(game===owner)finish(true)},720)}
  return true
