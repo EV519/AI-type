@@ -162,6 +162,16 @@
 .hazards .hazard[data-kind="meteor"]:is([data-state="travel"],[data-state="impact"]){background:none;box-shadow:none}
 .hazard[data-kind="meteor"]::before{content:'';position:absolute;left:25%;width:50%;height:54px;top:calc(var(--travel,0) * (100% - 54px));background:linear-gradient(transparent,currentColor 65%,#fff);clip-path:polygon(50% 0,92% 69%,77% 94%,23% 94%,8% 69%);filter:drop-shadow(0 0 8px currentColor)}
 .stage.rift-flash::after{background:radial-gradient(ellipse at 50% 88%,color-mix(in srgb,var(--boss) 32%,transparent),transparent 62%)}
+.hazards .hazard[data-kind][data-state="warning"]{background:none;border-color:transparent;box-shadow:none}
+.hazards .hazard[data-kind][data-state="warning"]::before,.hazards .hazard[data-kind][data-state="warning"]::after{content:none}
+.lane-warning{display:none}
+.hazard[data-state="warning"] .lane-warning{display:block;position:absolute;bottom:10px;left:50%;translate:-50% 0;overflow:hidden;white-space:nowrap;padding:4px 8px 7px;border:1px solid currentColor;background:#121524;color:#ffdf85;border-radius:4px;font-size:clamp(9px,1.3vw,13px);font-weight:900;box-shadow:0 0 12px #ffc95245}
+.lane-warning::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:currentColor;transform:scaleX(var(--warning-left,1));transform-origin:left}
+.boss-warning i{position:relative;border:2px dashed currentColor;border-radius:22%;background:radial-gradient(circle,#fff 6%,currentColor 19%,transparent 58%);box-shadow:0 0 13px currentColor,inset 0 0 9px currentColor}
+.boss-warning i::after{content:'';position:absolute;inset:16%;border:1px solid currentColor;transform:rotate(45deg)}
+@keyframes boss-windup{from{transform:rotate(-45deg) scale(.66);opacity:.62}to{transform:rotate(45deg) scale(1.12);opacity:1}}
+.fx.boss-wave{width:84px;height:84px;background:repeating-conic-gradient(from 45deg,var(--fx) 0deg 14deg,transparent 14deg 45deg);mask:radial-gradient(circle,transparent 52%,#000 54% 65%,transparent 67%);filter:drop-shadow(0 0 8px var(--fx))}
+.fx.boss-fracture{width:6px;height:24px;background:linear-gradient(white,var(--fx) 36%,transparent);clip-path:polygon(50% 0,100% 27%,58% 100%,0 36%)}
 </style>
 </head>
 <body>
@@ -173,7 +183,7 @@
 <div class="overlay" id="overlay"><div class="dialog" id="menu"><h1>타자 보스전</h1><ul class="game-guide">
  <li><b class="guide-attack">공격</b><span>민트색 문구를 입력해 보스 체력을 깎아요.</span></li>
  <li><b class="guide-defend">방어</b><span>떨어지는 분홍색 단어를 입력해 막아요. 놓치면 체력을 잃어요.</span></li>
- <li><b>회피</b><span>보스 옆에 뜨는 위험 번호를 보고 숫자키 1~5로 안전한 레인에 이동해요.</span></li>
+ <li><b>회피</b><span>레인에 ⚠ 표시가 뜨면 숫자키 1~5로 안전한 레인에 이동해요.</span></li>
  <li><b class="guide-shield">보호권</b><span>방어 성공 시 15% 확률로 획득해요. 피해를 자동으로 한 번 막고, 최대 3개까지 모을 수 있어요.</span></li>
 </ul><div class="difficulties"><button class="level" type="button" data-level="easy" aria-pressed="true"><strong>쉬움</strong><span><b>200~300타</b> · 짧은 단어</span></button><button class="level" type="button" data-level="hard" aria-pressed="false"><strong>보통</strong><span><b>300~400타</b> · 짧은 문장</span></button><button class="level" type="button" data-level="creator" aria-pressed="false"><strong>어려움</strong><span><b>500타 이상</b> · 긴 문장</span></button></div><button class="primary" id="start" type="button">전투 시작</button></div>
 <div class="dialog" id="pauseDialog" hidden><h2>일시정지</h2><p>전투가 멈췄어요. 준비되면 이어서 진행하세요.</p><button class="primary" id="resume" type="button">계속하기</button><button class="secondary" id="quit" type="button">난이도 선택</button></div>
@@ -417,10 +427,10 @@ function drawHazards(){
  $('boss').classList.toggle('alert',Boolean(warning));
  if(warning){
   left.lastElementChild.textContent=HAZARD_NAMES[warning.kind]+' 준비';
-  right.lastElementChild.textContent='위험 '+warning.lanes.map(lane=>lane+1).join(' · ');
+  right.lastElementChild.textContent='공격 충전 중';
  }
  for(const h of game.hazards){
-  if(game.elapsed<h.launch||game.elapsed>=h.end)continue;
+  if(game.elapsed<h.start||game.elapsed>=h.end)continue;
   for(const lane of h.lanes){
    const key=h.id+'-'+lane;
    active.add(key);
@@ -428,9 +438,12 @@ function drawHazards(){
    if(!node){
     node=document.createElement('div');node.className='hazard';node.dataset.kind=h.kind;
     node.style.left=lane*100/LANE_COUNT+'%';
-    hazardLayer.append(node);hazardNodes.set(key,node);
+    const marker=document.createElement('span');
+    marker.className='lane-warning';marker.textContent='⚠ 위험';
+    node.append(marker);hazardLayer.append(node);hazardNodes.set(key,node);
    }
-   node.dataset.state=game.elapsed<h.impact?'travel':'impact';
+   node.dataset.state=game.elapsed<h.launch?'warning':game.elapsed<h.impact?'travel':'impact';
+   node.style.setProperty('--warning-left',clamp((h.launch-game.elapsed)/(h.launch-h.start),0,1));
    node.style.setProperty('--travel',clamp((game.elapsed-h.launch)/Math.max(1,h.impact-h.launch),0,1));
   }
  }
@@ -499,10 +512,19 @@ function hazardImpact(h){
  const floorY=stage.clientHeight-ship.offsetHeight-10;
  stage.classList.add('rift-flash');clearTimeout(flashTimer);flashTimer=setTimeout(()=>stage.classList.remove('rift-flash'),460);
  const bossPoint=stageXY($('bossImage'));
+ for(const [delay,rotation] of [[0,0],[85,45]]){
+  const wave=effect('boss-wave',bossPoint.x,bossPoint.y,color);
+  anim(wave,[{transform:'translate(-50%,-50%) rotate('+rotation+'deg) scale(.3)',opacity:1},{transform:'translate(-50%,-50%) rotate('+ (rotation+65) +'deg) scale(3.1)',opacity:0}],{duration:480,delay,easing:'ease-out'});
+ }
+ particleBurst(bossPoint.x,bossPoint.y,color,14,88);
  const bossPulse=effect('hazard-core',bossPoint.x,bossPoint.y,color);
  anim(bossPulse,[{transform:'translate(-50%,-50%) scale(.35)',opacity:.95},{transform:'translate(-50%,-50%) scale(3.2)',opacity:0}],{duration:430,easing:'cubic-bezier(.12,.7,.3,1)'});
  for(const lane of h.lanes){
   const x=(lane+.5)*stage.clientWidth/LANE_COUNT;
+  for(const offset of [-1,0,1]){
+   const shard=effect('boss-fracture',x,floorY,color);
+   anim(shard,[{transform:'translate(-50%,-50%) scale(.5)',opacity:1},{transform:'translate('+(offset*27)+'px,-52px) rotate('+(offset*32)+'deg) scale(1.15)',opacity:1,offset:.45},{transform:'translate('+(offset*53)+'px,-81px) rotate('+(offset*60)+'deg) scale(.45)',opacity:0}],{duration:390,easing:'ease-out'});
+  }
   const impact=effect('hazard-core',x,floorY,color);
   anim(impact,[{transform:'translate(-50%,-50%) scale(.2)',opacity:1},{transform:'translate(-50%,-50%) scale(2.4)',opacity:.9,offset:.3},{transform:'translate(-50%,-50%) scale(3.3)',opacity:0}],{duration:430,easing:'ease-out'});
   const ring=effect('ring',x,floorY,color);
