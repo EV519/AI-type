@@ -501,11 +501,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()
 document.addEventListener('keydown',e=>{if(e.key==='F2'&&!e.repeat){e.preventDefault();if(game?.phase==='playing')pauseGame();else if(game?.phase==='paused')resumeGame()}});
 function finish(won){
  cancelAnimationFrame(frame);cancelAnimationFrame(queued);entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;enableLaneKeys(false);hazardLayer.replaceChildren();hazardNodes.clear();$('boss').classList.remove('alert');clearLaneIndicators();
- const final=won&&game.index===BOSSES.length-1;
  if(!won)sound('lost');
- $('clearMark').classList.toggle('loss',!won);$('clearMark').textContent=won?'✓':'×';$('resultTitle').textContent=final?'최종 클리어!':won?'ROUND '+(game.index+1)+' 클리어!':'전투 실패';
- $('resultDesc').textContent=final?'세 보스를 모두 물리쳤어요.':won?'다음 라운드에 도전하세요.':'타수에 맞는 난이도로 다시 도전할 수 있어요.';
- $('next').textContent=final?'다시 시작':won?'다음 라운드':'다시 도전';setMode('result');$('resultTitle').focus()
+ $('clearMark').classList.toggle('loss',!won);$('clearMark').textContent=won?'✓':'×';$('resultTitle').textContent=won?'보스 격파!':'전투 실패';
+ $('resultDesc').textContent=won?BOSSES[game.index].name+'을(를) 물리쳤어요!':'타수에 맞는 난이도로 다시 도전할 수 있어요.';
+ $('next').textContent='같은 난이도로 다시 도전';setMode('result');$('resultTitle').focus()
 }
 function toMenu(){cleanField();game=null;run=null;bossInfo(selected==='easy'?0:selected==='hard'?1:2);ship.style.left='50%';lanes.forEach((l,i)=>l.classList.toggle('active',i===2));laneKeys.forEach((l,i)=>{l.classList.toggle('active',i===2);l.setAttribute('aria-pressed',String(i===2))});$('actual').style.width='100%';$('lag').style.width='100%';$('enemy').textContent='100%';$('hpTrack').setAttribute('aria-valuenow',100);$('attackWord').textContent='난이도를 선택하세요';delete $('attackWord').dataset.word;entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;enableLaneKeys(false);select(selected);setMode('menu');info('전투 시작 후 입력하세요. 한글 조합은 Enter로 확정할 수 있어요.');$('start').focus()}
 buttons.forEach(b=>b.onclick=()=>select(b.dataset.level));$('start').onclick=freshRun;$('next').onclick=freshRun;$('return').onclick=toMenu;$('pause').onclick=pauseGame;$('resume').onclick=resumeGame;$('quit').onclick=toMenu;
