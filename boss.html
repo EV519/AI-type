@@ -294,10 +294,6 @@
 .phase-aura i{position:absolute;inset:0}
 .stage[data-boss="0"].phase-two .boss img{transform-origin:center 75%;scale:1.075}
 .stage[data-boss="0"] .phase-aura{background:radial-gradient(ellipse at 50% 10%,#fe205248,transparent 60%)}
-.stage[data-boss="0"] .phase-aura i{inset:0 14% 22%;background:linear-gradient(142deg,transparent 46%,#ff315855 49%,#fbd0d4aa 50%,transparent 51%);animation:phase-slash 2.8s ease-in-out infinite}
-.stage[data-boss="0"] .phase-aura i:nth-child(2){rotate:-64deg;animation-delay:-.92s}
-.stage[data-boss="0"] .phase-aura i:nth-child(3){rotate:12deg;animation-delay:-1.8s}
-@keyframes phase-slash{0%,75%,100%{opacity:0;transform:scale(.68)}87%{opacity:1;transform:scale(1)}}
 .stage[data-boss="1"] .phase-aura{background:radial-gradient(ellipse at 50% 33%,#890b3055,transparent 58%)}
 .stage[data-boss="1"] .phase-aura i{inset:9% 9% 14%;background:linear-gradient(120deg,#370614,#ef274e 40%,#ff899b 55%,transparent);clip-path:polygon(49% 10%,40% 29%,58% 27%,49% 42%,79% 41%,68% 55%,90% 67%,64% 57%,71% 47%,47% 47%,54% 32%,34% 34%,20% 72%,3% 84%,16% 68%,29% 31%,37% 25%);filter:drop-shadow(0 0 5px #ff174e);animation:phase-lightning 1.9s ease-out infinite}
 .stage[data-boss="1"] .phase-aura i:nth-child(2){scale:-1 1;animation-delay:-.66s}
@@ -320,6 +316,17 @@
 .fx.gamma-spread{width:clamp(120px,28vw,375px);height:40px;filter:drop-shadow(0 0 14px #f4b85f) drop-shadow(0 0 7px #9dc6ff)}
 .hazards .hazard[data-kind="gamma"][data-state="impact"]::before{width:clamp(25px,6vw,60px)}
 .hazards .hazard[data-kind="gamma"][data-state="impact"]::after{box-shadow:0 0 14px #7fa6ff80;filter:drop-shadow(0 0 5px #ffcc70) drop-shadow(0 0 4px #658dff)}
+.domain-cuts{display:none;position:absolute;inset:0;pointer-events:none}
+.stage[data-boss="0"].phase-two .domain-cuts{display:block}
+.domain-cut{position:absolute;left:var(--x);top:var(--y);width:min(25vw,var(--length));height:18px;translate:-50% -50%;rotate:var(--angle);background:linear-gradient(95deg,transparent,#a51230,#ff3b62 46%,#ffc9d5 70%,transparent);clip-path:polygon(0 90%,25% 72%,58% 45%,100% 0,75% 47%,45% 73%,17% 90%);filter:drop-shadow(0 0 5px #ff2858);opacity:0;animation:domain-cut-rush .44s ease-out var(--start) both,domain-cut-drift 1.85s ease-in-out calc(.95s + var(--offset) + 1.9s) infinite}
+.domain-cut:nth-child(3n){filter:drop-shadow(0 0 7px #ff7296);height:26px}
+@keyframes domain-cut-rush{0%{opacity:0;transform:translateX(-32px) scaleX(.35)}38%{opacity:.94}100%{opacity:0;transform:translateX(39px) scaleX(1.2)}}
+@keyframes domain-cut-drift{0%,100%{opacity:0;transform:translate(-36px,12px) scaleX(.42)}25%{opacity:.63}52%{opacity:.48}78%,100%{opacity:0;transform:translate(36px,-9px) scaleX(1.15)}}
+.hazards .hazard[data-kind] .lane-launcher{width:min(86%,clamp(52px,9vw,108px));height:59px}
+.lane-launcher::before{content:'';position:absolute;inset:1px 4px 5px;border-radius:50%;background:#11172bc9;border:2px solid color-mix(in srgb,currentColor 68%,#fff);outline:1px solid #080d18;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 35%,transparent),0 0 14px color-mix(in srgb,currentColor 60%,transparent);opacity:.93}
+.lane-launcher::after{content:'';position:absolute;inset:5px 10px 9px;border-radius:50%;border:1px dashed color-mix(in srgb,currentColor 76%,white);pointer-events:none}
+@media(max-width:620px){.hazards .hazard[data-kind] .lane-launcher{height:49px}}
+@media(prefers-reduced-motion:reduce){.domain-cut{animation:none;opacity:.31}}
 </style>
 </head>
 <body>
@@ -327,7 +334,7 @@
 <header class="top"><div class="top-left"><a class="brand" href="./index.html">type<span>.ai</span></a><i class="top-sep" aria-hidden="true"></i><span class="mode">타자 보스전</span></div><div class="top-right"><button id="sound" class="tool" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>효과음 켜짐</span></button><button id="pause" class="tool" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>일시정지</button><a class="back" href="./index.html">타자 연습 ↗</a></div></header>
 <div class="layout"><section class="game">
 <div class="hud"><div class="hud-round"><div class="round-head"><span class="round-title" id="round">BOSS</span><span class="label" id="difficulty">쉬움</span></div><span class="pattern" id="pattern">2레인 교차 레이저</span></div><div class="player-health"><div class="hp-head"><span class="label">내 체력</span><span class="label" id="hpText">4 / 4</span><span class="shield-badge" id="shieldText" hidden>🛡 보호권 1</span></div><div class="hearts" id="health" role="img" aria-label="체력 4개"></div></div><div><div class="boss-hp-head"><span class="label">보스 체력 <span class="phase" id="bossPhase">료멘 스쿠나</span></span><strong id="enemy">100%</strong></div><div class="hp-track" id="hpTrack" role="progressbar" aria-label="보스 체력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i class="lag" id="lag"></i><i class="actual" id="actual"></i></div></div></div>
-<section class="stage" id="stage" aria-label="5레인 탄막 전장"><div class="lanes" aria-hidden="true"><i class="lane"></i><i class="lane"></i><i class="lane active"></i><i class="lane"></i><i class="lane"></i></div><div class="floor"></div><div class="phase-aura" aria-hidden="true"><i></i><i></i><i></i></div><div class="boss" id="boss"><div id="windupLeft" class="boss-warning left" hidden><i aria-hidden="true"></i><span></span></div><div id="windupRight" class="boss-warning right" hidden><i aria-hidden="true"></i><span></span></div><div class="phase-sigil" aria-hidden="true"></div><div class="boss-orbit"></div><div class="boss-sigil" aria-hidden="true"></div><div class="boss-charge" aria-hidden="true"></div><img src="./images/round-sukuna.webp" alt="" id="bossImage"><img id="attackPose" class="attack-pose" alt="" aria-hidden="true"><i class="galaxy-shimmer" aria-hidden="true"></i><strong id="bossName">공백의 사서</strong></div><div class="hazards" id="hazards"></div><div class="objects" id="objects"></div><div class="ship" id="ship" aria-hidden="true"><i class="ship-engine left"></i><i class="ship-engine right"></i><i class="ship-shadow"></i><i class="ship-body"></i><i class="ship-wing left"></i><i class="ship-wing right"></i><i class="ship-core"></i></div><div class="fx-layer" id="fx"></div><div class="battle-toast" id="toast"></div>
+<section class="stage" id="stage" aria-label="5레인 탄막 전장"><div class="lanes" aria-hidden="true"><i class="lane"></i><i class="lane"></i><i class="lane active"></i><i class="lane"></i><i class="lane"></i></div><div class="floor"></div><div class="phase-aura" aria-hidden="true"><i></i><i></i><i></i><div id="domainCuts" class="domain-cuts"></div></div><div class="boss" id="boss"><div id="windupLeft" class="boss-warning left" hidden><i aria-hidden="true"></i><span></span></div><div id="windupRight" class="boss-warning right" hidden><i aria-hidden="true"></i><span></span></div><div class="phase-sigil" aria-hidden="true"></div><div class="boss-orbit"></div><div class="boss-sigil" aria-hidden="true"></div><div class="boss-charge" aria-hidden="true"></div><img src="./images/round-sukuna.webp" alt="" id="bossImage"><img id="attackPose" class="attack-pose" alt="" aria-hidden="true"><i class="galaxy-shimmer" aria-hidden="true"></i><strong id="bossName">공백의 사서</strong></div><div class="hazards" id="hazards"></div><div class="objects" id="objects"></div><div class="ship" id="ship" aria-hidden="true"><i class="ship-engine left"></i><i class="ship-engine right"></i><i class="ship-shadow"></i><i class="ship-body"></i><i class="ship-wing left"></i><i class="ship-wing right"></i><i class="ship-core"></i></div><div class="fx-layer" id="fx"></div><div class="battle-toast" id="toast"></div>
 <div class="overlay" id="overlay"><div class="dialog" id="menu"><h1>타자 보스전</h1><p>난이도에 따라 시작 보스가 달라져요.</p><ul class="game-guide">
  <li><b class="guide-attack">공격</b><span>민트색 문구를 입력하면 보스를 공격해요.</span></li>
  <li><b class="guide-defend">방어</b><span>떨어지는 분홍색 단어를 입력해 막아요.</span></li>
@@ -568,12 +575,28 @@ const HEIAN_ATTACK='./images/round-sukuna-heian-attack.webp';
 for(const src of [HEIAN_IDLE,HEIAN_ATTACK]){
  const preload=new Image();preload.src=src;
 }
+function fillDomainCuts(){
+ const field=$('domainCuts');
+ const cuts=Array.from({length:16},(_,index)=>{
+  const cut=document.createElement('span'),side=index%2===0?1:-1;
+  cut.className='domain-cut';
+  cut.style.setProperty('--x',(50+side*(8+index%7*5))+'%');
+  cut.style.setProperty('--y',(8+index*19%68)+'%');
+  cut.style.setProperty('--angle',(side*(18+index%5*12))+'deg');
+  cut.style.setProperty('--length',(58+index%6*14)+'px');
+  cut.style.setProperty('--start',(index*45)+'ms');
+  cut.style.setProperty('--offset',(-1*(index*137%1810))+'ms');
+  return cut;
+ });
+ field.replaceChildren(...cuts);
+}
 function awakenBoss(g){
  stage.classList.add('phase-two');
  if(g.index===0){
   $('bossImage').src=HEIAN_IDLE;
   $('attackPose').src=HEIAN_ATTACK;
   $('bossPhase').textContent='스쿠나 · 헤이안폼';
+  fillDomainCuts();
  }
  toast(g.index===0?'헤이안폼 · 복마어주자':BOSSES[g.index].pattern,'gold');
  if(reduced.matches)return;
@@ -729,9 +752,9 @@ function drawHazards(){
     hazardLayer.append(node);hazardNodes.set(key,node);
    }
    const center=arena.left+(lane+.5)*arena.width/LANE_COUNT;
-   const launcherRadius=Math.max(24,Math.min(48,innerWidth*.04));
+   const launcherRadius=Math.min(arena.width/LANE_COUNT*.43,Math.max(26,Math.min(54,innerWidth*.045)));
    const overlaps=center+launcherRadius>bounds.left&&center-launcherRadius<bounds.right;
-   node.style.top=overlaps?Math.ceil(bounds.bottom-arena.top+54)+'px':'';
+   node.style.top=overlaps?Math.ceil(bounds.bottom-arena.top+58)+'px':'';
    node.dataset.state=game.elapsed<h.launch?'warning':game.elapsed<h.impact?'travel':'impact';
    const remaining=clamp((h.launch-game.elapsed)/(h.launch-h.start),0,1);
    node.style.setProperty('--launcher-power',1.15-remaining*.85);
