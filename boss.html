@@ -282,6 +282,13 @@
 @media(prefers-reduced-motion:reduce){
  .hazards .hazard[data-state="impact"]::before,.hazards .hazard[data-state="impact"]::after{animation:none!important}
 }
+.punch-wave{display:none}
+.hazard[data-state="travel"] .punch-wave{display:block;position:absolute;left:50%;top:calc(var(--travel,0) * (100% - 12px));width:85%;height:clamp(18px,6cqw,38px);translate:-50% -50%;transform:scale(calc(.48 + var(--travel,0) * .52));border:2px solid #a5eaff;border-radius:50%;background:radial-gradient(ellipse,#b4b5ff6b 4%,transparent 64%);box-shadow:0 0 11px #5ab7ff,inset 0 0 14px #9d6bff;backdrop-filter:brightness(1.23) saturate(1.4)}
+.punch-wave::before,.punch-wave::after{content:'';position:absolute;inset:2px 6%;border:2px solid #bb83ff;border-radius:50%;translate:0 -66%;opacity:.7}
+.punch-wave::after{inset:5px 15%;translate:0 -140%;opacity:.32}
+.hazards .hazard[data-kind="gamma"][data-state="impact"]::before{content:'';position:absolute;inset:0 auto 0 50%;translate:-50% 0;width:clamp(18px,5vw,52px);background:repeating-linear-gradient(180deg,transparent 0 17px,#addfff 18px 24px,#ffe193 25px 28px,transparent 29px 43px);mask:radial-gradient(ellipse at center,#000 5%,transparent 71%);animation:gamma-flow .38s linear both}
+.hazards .hazard[data-kind="gamma"][data-state="impact"]::after{background:linear-gradient(90deg,transparent,#6175ff 25%,#86d9ff 38%,#fff7ac 47% 53%,#8ed8ff 62%,#534cff 77%,transparent);filter:drop-shadow(0 0 6px #87c7ff)}
+@keyframes gamma-flow{from{background-position:0 -65px;opacity:.95}to{background-position:0 48px;opacity:.14}}
 </style>
 </head>
 <body>
@@ -374,8 +381,9 @@ function launchHazards(g,random){
  }
  if(signature)g.signaturePending=false;
  for(const group of groups){
-  const start=g.elapsed+group.offset,impact=start+warning;
-  g.hazards.push({id:++g.nextId,...group,start,launch:impact,impact,end:impact+420,resolved:false,warned:false});
+  const start=g.elapsed+group.offset,launch=start+warning;
+  const impact=launch+(group.kind==='shockwave'?340:0);
+  g.hazards.push({id:++g.nextId,...group,start,launch,impact,end:impact+420,resolved:false,warned:false,launched:false});
  }
  g.nextHazardAt=g.hazards.at(-1).end+g.level.hazardGap*.65;
 }
@@ -409,6 +417,9 @@ function advance(g,dt,random=Math.random){
  if(g.elapsed>=g.nextHazardAt&&!g.hazards.length)launchHazards(g,random);
  for(const h of g.hazards){
   if(!h.warned&&g.elapsed>=h.start){h.warned=true;g.events.push({kind:'warn',hazard:h})}
+  if(h.kind==='shockwave'&&!h.launched&&g.elapsed>=h.launch){
+   h.launched=true;g.events.push({kind:'shockwaveLaunch'});
+  }
   if(!h.resolved&&g.elapsed>=h.impact){h.resolved=true;g.events.push({kind:'hazard',hazard:h});
    if(h.reinforce){g.forcedBlocks=[...new Set([...g.forcedBlocks,...h.lanes])];g.spawnAt=Math.min(g.spawnAt,g.elapsed)}
    if(h.lanes.includes(g.playerLane))hitPlayer(g,'hazard');else{g.run.dodges++;g.events.push({kind:'dodge'})}
@@ -492,6 +503,11 @@ function sound(name){
  case 'attack':osc(390,1180,.08,.14,'triangle');osc(1550,250,.23,.085,'sawtooth',.08);osc(760,140,.21,.19,'triangle',.08);noise(.16,.10,2700,.07);osc(118,34,.36,.31,'sine',.20);noise(.22,.14,630,.21,'lowpass');osc(880,1320,.20,.055,'sine',.23);break;
  case 'defend':osc(830,1250,.065,.095,'triangle');osc(530,250,.09,.04,'square',.065);noise(.07,.05,2900,.055);break;
  case 'warn':osc(420,440,.10,.10,'triangle');osc(420,540,.11,.10,'triangle',.16);break;
+ case 'cosmicPunch':
+  noise(.16,.14,1650);osc(220,54,.21,.16,'triangle');break;
+ case 'gammaBurst':
+  bossVoice(false);osc(670,1080,.13,.12,'triangle');osc(125,39,.32,.24,'sine');
+  noise(.21,.15,3000,.04);break;
  case 'slashStorm':
   bossVoice(false);
   for(const [delay,pitch] of [[0,1700],[.058,1350],[.113,2250],[.167,1600]]){
@@ -652,6 +668,9 @@ function drawHazards(){
      launcher.append(layer);
     }
     node.append(launcher);
+    if(h.kind==='shockwave'){
+     const ring=document.createElement('i');ring.className='punch-wave';node.append(ring);
+    }
     if(h.kind==='dismantle'||h.kind==='cleave')node.append(createSlashStorm(h.kind==='cleave'));
     hazardLayer.append(node);hazardNodes.set(key,node);
    }
@@ -741,7 +760,7 @@ function bossImpact(target,owner){
 }
 function chargeAttack(hazard){
  if(reduced.matches)return;
- const point=stageXY($('bossImage')),color=BOSSES[game.index].color;
+ const point=stageXY($('bossImage')),color=hazard.kind==='gamma'?'#ffce7b':BOSSES[game.index].color;
  const duration=hazard.launch-hazard.start;
  if(hazard.kind==='gamma')point.y-=58;
  for(const [variant,turn] of [['',95],[' inner',-120]]){
@@ -840,7 +859,11 @@ function flashStage(cls){stage.classList.remove('hit','shield-flash');stage.clas
 function onEvent(event){
  switch(event.kind){
  case 'warn':summonGesture(0,false);chargeAttack(event.hazard);sound('warn');info('숫자키 1~5로 발사기가 없는 줄로 피하세요.','danger');break;
- case 'hazard':summonGesture(0);sound(game.index===0?'slashStorm':'hazard');hazardImpact(event.hazard);break;
+ case 'shockwaveLaunch':summonGesture(0);sound('cosmicPunch');break;
+ case 'hazard':
+  if(event.hazard.kind!=='shockwave')summonGesture(0);
+  sound(game.index===0?'slashStorm':event.hazard.kind==='gamma'?'gammaBurst':'hazard');
+  hazardImpact(event.hazard);break;
  case 'dodge':info('회피 성공!','success');break;
  case 'miss':{const node=notes.get(event.block);if(node){const p=stageXY(node);particleBurst(p.x,p.y,'#ff9bad',7,35)}info('방어 단어를 놓쳤어요.','danger');break}
  case 'shieldBlock':sound('defend');flashStage('shield-flash');toast('보호권 발동!','gold');info('보호권이 공격을 막았어요. 남은 보호권 '+game.shieldCharges+'개','success');hud();break;
