@@ -336,6 +336,14 @@
  filter:drop-shadow(0 0 13px #d92351aa);
 }
 @media(max-width:620px){.stage[data-boss="0"] .phase-sigil{width:72cqw;height:clamp(115px,23vh,180px);top:-4px}}
+.fx.gamma-core{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#01020c 0 42%,#282150 45%,#f7cd88 55%,#ffeeb4 57%,#8cd9ff 61%,transparent 72%);box-shadow:0 0 26px #559cff75;z-index:2}
+.fx.gamma-core.gamma-release{background:radial-gradient(circle,#fff 0 23%,#fff2b5 34%,#9ddaff 58%,transparent 71%)}
+.fx.gamma-disk{width:144px;height:51px;border-radius:50%;border:2px solid #9878ff88;background:conic-gradient(from 38deg,transparent,#5ac5ffa8,transparent 37%,#ffdc94b8,transparent 72%);mask:radial-gradient(ellipse,transparent 49%,#000 52% 69%,transparent 73%);filter:drop-shadow(0 0 7px #8667ff)}
+.fx.gamma-jet{height:27px;transform-origin:0 50%;background:linear-gradient(90deg,#fff8d9 0%,#fddd88 16%,#bfeaff 48%,#5a9afe88 76%,transparent);clip-path:polygon(0 29%,23% 17%,53% 36%,100% 49%,100% 51%,53% 64%,23% 83%,0 71%);filter:drop-shadow(0 0 10px #85c4ff);z-index:1}
+.hazard[data-kind="gamma"] .lane-launcher{color:#ffdd91}
+.gamma-lane-number{display:none}
+.hazard[data-state="warning"] .gamma-lane-number{display:grid;place-items:center;position:absolute;left:50%;bottom:0;translate:-50% 0;width:21px;height:21px;border:1px solid #ffdf9b;border-radius:50%;background:#18162b;color:#fff5d4;font-size:12px;font-style:normal;font-weight:900;z-index:2}
+.hazards .hazard[data-kind="gamma"][data-state="warning"]::after{content:'';position:absolute;inset:23px auto 0 50%;width:2px;translate:-50% 0;background:repeating-linear-gradient(#ffe6a17d 0 7px,transparent 7px 16px);opacity:.65;pointer-events:none}
 </style>
 </head>
 <body>
@@ -367,7 +375,7 @@
 const BOSSES=[
  {name:'료멘 스쿠나',sub:'저주의 왕',image:'round-sukuna.webp',color:'#ff526e',pattern:'복마어주자'},
  {name:'이무',sub:'공허의 왕좌',image:'round-imu.webp',color:'#ff354f',pattern:'오망성 천벌'},
- {name:'코스믹 피어 가로우',sub:'우주의 공포',image:'round-garou.webp',color:'#79cfff',pattern:'감마선 폭발'}
+ {name:'코스믹 피어 가로우',sub:'우주의 공포',image:'round-garou.webp',color:'#79cfff',pattern:'감마선 버스트'}
 ];
 const LEVELS={
  easy:{startRound:0,name:'쉬움',range:'200~300타',cpm:200,hp:6,targets:7,maxBlocks:3,share:.51,warning:2600,margin:6500,firstHazard:9500,hazardGap:10000,
@@ -707,7 +715,7 @@ function draw(){
   node.classList.toggle('matched',Boolean(matched));node.classList.toggle('urgent',p>.76);
  }
 }
-const HAZARD_NAMES={dismantle:'해',cleave:'팔',thunder:'검붉은 번개',judgment:'천벌',shockwave:'정권 충격파',gamma:'감마선 폭발'};
+const HAZARD_NAMES={dismantle:'해',cleave:'팔',thunder:'검붉은 번개',judgment:'천벌',shockwave:'정권 충격파',gamma:'감마선 버스트'};
 const beamAttack=kind=>kind==='judgment'||kind==='gamma';
 function createSlashStorm(domain){
  const storm=document.createElement('span');
@@ -754,6 +762,11 @@ function drawHazards(){
      launcher.append(layer);
     }
     node.append(launcher);
+    if(h.kind==='gamma'){
+     const label=document.createElement('i');
+     label.className='gamma-lane-number';label.textContent=lane+1;
+     launcher.append(label);
+    }
     if(h.kind==='shockwave'){
      const ring=document.createElement('i');ring.className='punch-wave';node.append(ring);
     }
@@ -844,11 +857,59 @@ function bossImpact(target,owner){
  const damage=effect('damage',target.x+18,target.y-18,'#a7fff2');damage.textContent='−'+Math.round(100/owner.targets)+'%';
  anim(damage,[{transform:'translate(-50%,0) scale(.55)',opacity:0},{transform:'translate(-50%,-16px) scale(1.2)',opacity:1,offset:.2},{transform:'translate(-50%,-52px) scale(.96)',opacity:0}],{duration:810,easing:'ease-out'});
 }
+function gammaOrigin(){
+ const point=stageXY($('bossImage'));
+ return {x:point.x,y:Math.max(48,point.y-58)};
+}
+function chargeGamma(duration){
+ const {x,y}=gammaOrigin();
+ const core=effect('gamma-core',x,y);
+ anim(core,[
+  {transform:'translate(-50%,-50%) scale(.42)',opacity:.28},
+  {transform:'translate(-50%,-50%) scale(1.05)',opacity:1,offset:.54},
+  {transform:'translate(-50%,-50%) scale(.84)',opacity:1}
+ ],{duration,easing:'ease-in'});
+ for(const [angle,spin] of [[-22,70],[31,-86]]){
+  const disk=effect('gamma-disk',x,y);
+  anim(disk,[
+   {transform:'translate(-50%,-50%) rotate('+angle+'deg) scale(1.9)',opacity:.12},
+   {transform:'translate(-50%,-50%) rotate('+(angle+spin)+'deg) scale(.7)',opacity:.96}
+  ],{duration,easing:'ease-in'});
+ }
+}
+function releaseGamma(){
+ const {x,y}=gammaOrigin();
+ const core=effect('gamma-core gamma-release',x,y);
+ anim(core,[
+  {transform:'translate(-50%,-50%) scale(.85)',opacity:1},
+  {transform:'translate(-50%,-50%) scale(1.36)',opacity:1,offset:.23},
+  {transform:'translate(-50%,-50%) scale(.7)',opacity:0}
+ ],{duration:390,easing:'ease-out'});
+ const extent=Math.min(stage.clientWidth*.32,270);
+ for(const angle of [-15,165]){
+  const jet=effect('gamma-jet',x,y);
+  jet.style.width=extent+'px';
+  anim(jet,[
+   {transform:'translateY(-50%) rotate('+angle+'deg) scale(.16,.45)',opacity:1},
+   {transform:'translateY(-50%) rotate('+angle+'deg) scale(1,1)',opacity:1,offset:.24},
+   {transform:'translateY(-50%) rotate('+angle+'deg) scale(1,.1)',opacity:0}
+  ],{duration:370,easing:'ease-out'});
+ }
+ for(const [delay,color] of [[0,'#ffeea8'],[72,'#85ccff']]){
+  const pulse=effect('boss-ring',x,y,color);
+  anim(pulse,[
+   {transform:'translate(-50%,-50%) scale(.24)',opacity:.92},
+   {transform:'translate(-50%,-50%) scale(2.1)',opacity:0}
+  ],{delay,duration:420,easing:'ease-out'});
+ }
+}
 function chargeAttack(hazard){
  if(reduced.matches)return;
- const point=stageXY($('bossImage')),color=hazard.kind==='gamma'?'#ffce7b':BOSSES[game.index].color;
+ const gamma=hazard.kind==='gamma';
+ const point=gamma?gammaOrigin():stageXY($('bossImage'));
+ const color=gamma?'#ffce7b':BOSSES[game.index].color;
  const duration=hazard.launch-hazard.start;
- if(hazard.kind==='gamma')point.y-=58;
+ if(gamma)chargeGamma(duration);
  if(hazard.kind==='judgment'){
   for(const [side,delay] of [[-1,0],[1,140],[-1,310],[1,460]]){
    const bolt=effect('awaken-bolt',point.x+side*52,point.y,'#ff314f');
@@ -906,10 +967,7 @@ function hazardImpact(h){
   for(const lane of h.lanes)cosmicImpact((lane+.5)*laneWidth,stage.clientHeight-38,h.kind==='gamma',laneWidth);
  }
  if(beamAttack(h.kind)){
-  if(h.kind==='gamma'&&h.lanes.includes(2)){
-   const origin=stageXY($('bossImage')),spread=effect('gamma-spread',origin.x,origin.y-54,'#ffcf74');
-   anim(spread,[{transform:'translate(-50%,-50%) scaleX(.2)',opacity:1},{transform:'translate(-50%,-50%) scaleX(1.3)',opacity:0}],{duration:420,easing:'ease-out'});
-  }
+  if(h.kind==='gamma')releaseGamma();
   const floorY=stage.clientHeight-35;
   const laneWidth=stage.clientWidth/LANE_COUNT;
   for(const lane of h.lanes){
