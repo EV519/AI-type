@@ -388,7 +388,6 @@ const LEVELS={
  defense:["달이 두 개로 보인다","운석에 발이 걸렸다","중력 버그 제보합니다","방금 그건 잔상이야","외계인이 자리 맡았다","블랙홀 옆은 금연 구역","우주에서 지각했다","별똥별 택배 도착","광속으로 튀어야겠다","감마선 피하고 보자","내 비행기는 할부야","보스가 또 각성했다","시공간이 접히는 중","운석 비켜 주세요","내 그림자가 먼저 튀었다","우주 괴인 출석 완료","반짝이면 일단 피해","옆줄로 가면 살겠지","한 줄에 운석이 셋","감마선은 반품 안 돼","장비는 없고 손만 있다","블랙홀이 내 점심 삼켰다","보호권 하나만 제발","저 별은 방금 터졌다","엄마 나 우주에서 싸워","중력이 내 편이 아니다","우주에서도 핑이 튄다","비행기 엔진이 딸깍","공격 예고가 야르하다","조종석에 두쫀쿠 있다","또 가운데를 노리네","가로우가 손을 들었다","아니 님아 잠깐만요","이건 솔직히 억까임","나 아직 준비 안 됨","와 이걸 또 노리네","팩트만 말해도 됨","응 네 말 다 맞음","내가 방금 뭐랬냐","아니 일단 들어봐"],
  offense:["야르한 아침이다 우주도 뜬다","가로우야 너도 손가락은 열 개지","신이 준 힘이라며 나는 연습했어","너는 별을 세고 나는 타수를 세지","지구는 내 키보드 위에 있다","내 오타까지 베껴 볼래","중력 따위가 내 손을 붙잡을 순 없어","블랙홀이 키보드까지 먹진 못해","우주가 끝나도 내 연타는 안 끝나","별은 많고 네 체력은 얼마 안 남았어","민트색 문구 읽었으면 맞자","이 손가락은 오늘 급식값을 해야 돼","별한테 빌었어 네가 지라고","한 판만 하려다 은하계까지 왔네","별인 줄 알았는데 전부 탄막이네","광속이 이렇게 느렸나","감마선보다 먼저 도착하는 내 엔터키","될 때까지 타자를 치는 편입니다","우주 방어비는 네가 다 납부해","나 아직 양손 다 쓰지도 않았거든","가로우 씨 우주 전세금 돌려주세요","블랙홀 안에서도 야르를 외친다","한 방 남겼지 그거 내가 가져갈게","우주에서 들리는 건 내 타건음뿐","새벽 세 시에 지구를 구하러 왔다","네 별빛이 내 길을 비춘다","감마선은 피했는데 오타가 날 때렸다","생각보다 손이 빠르다","이번 판은 우주도 내 편이야","마지막 일격은 오타 없이 간다","이길 생각으로 여기까지 왔다","오늘 우주에는 내 이름 하나 남긴다","전투가 끝나면 운동장으로 집합이다","이 판 이기면 야르 세 번 외친다","가로우야 체력 한 줄 남았다","지구를 지키긴 했는데 수행은 못 냈다","난 단어를 넌 기회를 놓쳤어","별빛 위에 마지막 한 방","아니 님아 말을 끝까지 들어보셈","내가 해봐서 아는데 그거 그렇게 하는 거 아님","솔직히 네가 각성할 줄은 알고 있었음","야르 자꾸 그러면 나도 진지해짐","아니 네가 먼저 감마선 쐈잖슴","진지하게 말하는데 방금 그건 좀 억까임","이건 내가 이긴 걸로 치는 게 맞음","ㅇㅋ 인정 다음 판은 내가 이김"]}
 };
-const TEST_FIRST_HIT_AWAKENING=true;
 const LANE_COUNT=5, ALL_LANES=Array.from({length:LANE_COUNT},(_,i)=>i);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), normalize=s=>s.normalize('NFC').trim().replace(/\s+/g,' '), overlap=(a,b)=>Boolean(a&&b&&(a.startsWith(b)||b.startsWith(a)));
 function shuffle(a,random=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -491,7 +490,7 @@ function submitWord(g,text,random=Math.random){
   const word=g.attackWord;g.run.attacks++;
   g.damage++;if(g.damage>=g.targets){g.damage=g.targets;g.attackWord=null;g.phase='won';g.run.completed=Math.max(g.run.completed,g.index+1)}
   else g.attackWord=pickAttack(g,random);
-  if(!g.enraged&&g.phase==='playing'&&(TEST_FIRST_HIT_AWAKENING||g.damage*2>g.targets)){
+  if(!g.enraged&&g.phase==='playing'&&g.damage*2>=g.targets){
    g.enraged=true;g.signaturePending=true;
    // Finish the visible warning before starting the signature attack.
    g.hazards=g.hazards.filter(h=>h.start<=g.elapsed);
@@ -641,7 +640,7 @@ function enableLaneKeys(enabled){laneKeys.forEach(k=>k.disabled=!enabled)}
 function clearLaneIndicators(){$('windupLeft').hidden=$('windupRight').hidden=true;lanes.forEach(l=>l.classList.remove('danger','safe'));laneKeys.forEach(k=>{k.classList.remove('danger','safe');k.querySelector('span').textContent=''})}
 function cleanField(){cancelAnimationFrame(frame);cancelAnimationFrame(queued);clearTimeout(flashTimer);clearTimeout(finishTimer);clearTimeout(statusTimer);clearTimeout(moveTimer);clearTimeout(dischargeTimer);toastAnim?.cancel();$('toast').style.opacity='0';objects.replaceChildren();hazardLayer.replaceChildren();fx.replaceChildren();notes.clear();hazardNodes.clear();stage.classList.remove('hit','shield-flash','rift-flash','discharge','victory');entry.classList.remove('bad');ship.classList.remove('invulnerable','moving');$('attackPanel').classList.remove('match','flash');clearLaneIndicators();entry.value='';composing=false}
 function startRound(index){
- cleanField();unlockAudio();sound('start');game=newRound(selected,index,run);bossInfo(index);updateLane();hud();renderAttack();setMode(null);entry.disabled=false;$('submit').disabled=false;$('pause').disabled=false;enableLaneKeys(true);entry.focus();info(TEST_FIRST_HIT_AWAKENING?'테스트 중 · 첫 공격에 보스가 각성해요.':'분홍색 단어는 방어, 민트색 문구는 공격이에요.');last=performance.now();frame=requestAnimationFrame(tick);
+ cleanField();unlockAudio();sound('start');game=newRound(selected,index,run);bossInfo(index);updateLane();hud();renderAttack();setMode(null);entry.disabled=false;$('submit').disabled=false;$('pause').disabled=false;enableLaneKeys(true);entry.focus();info('분홍색 단어는 방어, 민트색 문구는 공격이에요.');last=performance.now();frame=requestAnimationFrame(tick);
 }
 function freshRun(){run=makeRun(selected);startRound(LEVELS[selected].startRound)}
 function summonGesture(direction,release=true){
