@@ -205,7 +205,6 @@
 @keyframes boss-halo{to{rotate:360deg}}
 .phase-sigil{display:none;position:absolute;top:3px;width:clamp(125px,24vw,240px);aspect-ratio:1;opacity:.65}
 .phase-two .phase-sigil{display:block}
-.stage[data-boss="0"] .phase-sigil{background:linear-gradient(#ff294b,#14060e);clip-path:polygon(50% 0,57% 11%,91% 28%,73% 29%,67% 26%,68% 39%,96% 55%,77% 57%,72% 53%,72% 78%,87% 87%,87% 94%,13% 94%,13% 87%,28% 78%,28% 53%,23% 57%,4% 55%,32% 39%,33% 26%,27% 29%,9% 28%,43% 11%)}
 .stage[data-boss="1"] .phase-sigil{border:2px solid #ff354f;border-radius:50%;background:radial-gradient(circle,#1a0710 55%,#f83860 57%,transparent 60%);animation:boss-halo 12s linear infinite;top:38%;scale:1 .55}
 .stage[data-boss="1"] .phase-sigil::after{content:'☆';position:absolute;inset:0;text-align:center;color:#ff3a5e;font-size:clamp(100px,20vw,190px);line-height:1.05}
 .stage[data-boss="2"] .phase-sigil{width:72px;top:-10px;border-radius:50%;background:radial-gradient(circle,#02020b 37%,#eeb864 48%,#5999ff 56%,transparent 68%);filter:drop-shadow(0 0 14px #7e8cff);animation:boss-halo 4s linear infinite}
@@ -238,7 +237,6 @@
 .stage[data-boss="1"] .boss-orbit::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 10% 28%,#ffda8d 0 2px,#d92347 3px 6px,transparent 7px),radial-gradient(ellipse at 90% 28%,#ffda8d 0 2px,#d92347 3px 6px,transparent 7px),radial-gradient(ellipse at 50% 4%,#ffda8d 0 2px,#d92347 3px 6px,transparent 7px),radial-gradient(ellipse at 50% 96%,#ffda8d 0 2px,#d92347 3px 6px,transparent 7px)}
 .stage[data-boss="0"] .boss::before{content:'';position:absolute;inset:6% 4% 1%;z-index:-1;background:radial-gradient(ellipse,#a3133666,transparent 64%),radial-gradient(circle,#ff315c 0 1px,transparent 3px) 0 0/31px 38px,radial-gradient(circle,#ff6f9b 0 1px,transparent 3px) 8px 11px/47px 53px;mask:radial-gradient(ellipse,#000,transparent 72%);animation:curse-drift 2.8s linear infinite}
 @keyframes curse-drift{to{background-position:center,0 -38px,8px -42px}}
-.stage[data-boss="0"] .phase-sigil::after{content:'';position:absolute;top:45%;left:38%;width:24%;height:38%;background:radial-gradient(ellipse at 33% 40%,#f74664 0 8%,transparent 12%),radial-gradient(ellipse at 67% 40%,#f74664 0 8%,transparent 12%),repeating-linear-gradient(90deg,transparent 0 13%,#cb324e 14% 18%);background-color:#100610;clip-path:polygon(16% 0,84% 0,100% 42%,77% 67%,77% 92%,23% 92%,23% 67%,0 42%)}
 .fx.gamma-spread{width:clamp(85px,20vw,260px);height:30px;background:linear-gradient(90deg,transparent,#5479ff,#fbdf8d,#fff,#fbdf8d,#5479ff,transparent);clip-path:polygon(0 50%,43% 39%,50% 0,57% 39%,100% 50%,57% 61%,50% 100%,43% 61%);filter:drop-shadow(0 0 8px #7fa9ff)}
 .stage[data-boss="2"] .galaxy-shimmer{animation:galaxy-flow 5s linear infinite,cosmic-drift 3.6s ease-in-out infinite alternate}
 @keyframes cosmic-drift{from{translate:-3px 0;opacity:.48}to{translate:3px 0;opacity:.92}}
@@ -327,6 +325,17 @@
 .lane-launcher::after{content:'';position:absolute;inset:5px 10px 9px;border-radius:50%;border:1px dashed color-mix(in srgb,currentColor 76%,white);pointer-events:none}
 @media(max-width:620px){.hazards .hazard[data-kind] .lane-launcher{height:49px}}
 @media(prefers-reduced-motion:reduce){.domain-cut{animation:none;opacity:.31}}
+.stage[data-boss="0"] .phase-sigil{
+ top:-12px;
+ width:min(59cqw,446px);
+ height:clamp(122px,28vh,272px);
+ aspect-ratio:auto;
+ opacity:.85;
+ background:url('./images/malevolent-shrine-pixel.webp') center top / contain no-repeat;
+ image-rendering:pixelated;
+ filter:drop-shadow(0 0 13px #d92351aa);
+}
+@media(max-width:620px){.stage[data-boss="0"] .phase-sigil{width:72cqw;height:clamp(115px,23vh,180px);top:-4px}}
 </style>
 </head>
 <body>
