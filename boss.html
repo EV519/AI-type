@@ -243,6 +243,13 @@
 .stage[data-boss="2"] .galaxy-shimmer{animation:galaxy-flow 5s linear infinite,cosmic-drift 3.6s ease-in-out infinite alternate}
 @keyframes cosmic-drift{from{translate:-3px 0;opacity:.48}to{translate:3px 0;opacity:.92}}
 @media(prefers-reduced-motion:reduce){.stage[data-boss="0"] .boss::before,.stage[data-boss="2"] .galaxy-shimmer{animation:none!important}}
+.fx.round-cast:is(.slash,.slash-cross){width:clamp(72px,13cqw,152px);height:49px;border:0;border-radius:0;box-shadow:none;clip-path:none;background:none;filter:drop-shadow(0 0 7px #e12551)}
+.fx.round-cast:is(.slash,.slash-cross)::before,.fx.round-cast:is(.slash,.slash-cross)::after{content:'';position:absolute;inset:0;clip-path:polygon(0 81%,19% 84%,42% 75%,65% 58%,84% 35%,100% 3%,93% 44%,77% 68%,55% 87%,31% 94%,12% 91%);background:linear-gradient(96deg,transparent,#7f1630,#f3315d 50%,#ffd9e0 83%,#fff)}
+.fx.round-cast:is(.slash,.slash-cross)::after{inset:11px 13px -4px 0;opacity:.55;background:linear-gradient(96deg,transparent,#91142d,#ff496e,transparent)}
+.fx.round-cast.slash-cross{scale:-1 1}
+.fx.round-cast.lightning{height:124px;width:42px;clip-path:polygon(48% 0,65% 0,36% 32%,68% 27%,48% 52%,82% 48%,19% 100%,41% 62%,22% 64%,44% 39%,13% 46%);background:linear-gradient(#ffe2e7 0 32%,#ff365a 75%,white)}
+.fx.electric-branch{width:44px;height:94px;background:linear-gradient(#ffb5bf,#f2234a 60%,transparent);clip-path:polygon(41% 4%,49% 38%,81% 34%,66% 56%,100% 80%,54% 59%,62% 43%,34% 47%,31% 12%);pointer-events:none}
+.hazards .hazard[data-kind="thunder"][data-state="impact"]::before{content:'';position:absolute;inset:6% 23% 8%;background:linear-gradient(#ffd5df,#fb315e 65%,#711932);clip-path:polygon(51% 2%,55% 15%,37% 28%,29% 22%,14% 35%,32% 27%,38% 34%,57% 21%,61% 37%,71% 42%,89% 35%,75% 50%,67% 46%,63% 61%,90% 75%,57% 66%,53% 58%,48% 68%,32% 72%,22% 94%,27% 69%,42% 64%,51% 48%,54% 37%,47% 25%,52% 15%);filter:drop-shadow(0 0 5px #ff244b)}
 </style>
 </head>
 <body>
@@ -516,7 +523,34 @@ function summonGesture(direction,release=true){
  }
 }
 function roundCast(x,y,variant){
- const flare=effect('round-cast '+variant,x,y,BOSSES[game.index].color);
+ const color=BOSSES[game.index].color;
+ const flare=effect('round-cast '+variant,x,y,color);
+ if(variant==='slash'||variant==='slash-cross'){
+  const angle=variant==='slash'?-26:28;
+  anim(flare,[
+   {transform:'translate(-50%,-50%) rotate('+(angle-20)+'deg) scale(.48)',opacity:.1},
+   {transform:'translate(-50%,-50%) rotate('+angle+'deg) scale(1)',opacity:1,offset:.22},
+   {transform:'translate(-50%,-52%) rotate('+(angle+15)+'deg) scale(1.18)',opacity:0}
+  ],{duration:330,easing:'ease-out'});
+  return;
+ }
+ if(variant==='lightning'){
+  for(const side of [-1,1]){
+   const branch=effect('electric-branch',x,y,color);
+   anim(branch,[
+    {transform:'translate(-50%,-50%) scaleX('+side+')',opacity:1},
+    {transform:'translate(-50%,-50%) scaleX('+side+')',opacity:.28,offset:.35},
+    {transform:'translate(-50%,-50%) scaleX('+side+')',opacity:.78,offset:.51},
+    {transform:'translate(-50%,-50%) scaleX('+side+')',opacity:0}
+   ],{duration:240,easing:'linear'});
+  }
+  anim(flare,[
+   {transform:'translate(-50%,-64%) scaleY(.8)',opacity:1},
+   {transform:'translate(-50%,-50%) scaleY(1)',opacity:1,offset:.28},
+   {transform:'translate(-50%,-50%) scaleY(1)',opacity:0}
+  ],{duration:260,easing:'ease-out'});
+  return;
+ }
  anim(flare,[{transform:'translate(-50%,-50%) rotate(-18deg) scale(.35)',opacity:1},{transform:'translate(-50%,-50%) rotate(12deg) scale(1.45)',opacity:0}],{duration:390,easing:'ease-out'});
 }
 function draw(){
@@ -632,7 +666,19 @@ function bossImpact(target,owner){
  for(let i=0;i<3;i++){const ring=effect('boss-ring',target.x,target.y,i===1?color:'#b8fff4');anim(ring,[{transform:'translate(-50%,-50%) scale(.15)',opacity:.85},{transform:'translate(-50%,-50%) scale('+(1.65+i*.48)+')',opacity:0}],{duration:350+i*65,delay:i*48,easing:'cubic-bezier(.12,.65,.35,1)'})}
  particleBurst(target.x,target.y,'#a4fff0',18,98);particleBurst(target.x,target.y,color,16,78);
  for(let i=0;i<9;i++){const ang=i*40+Math.random()*22,ray=effect('ray',target.x,target.y,i%2?color:'#c4fff1');anim(ray,[{transform:'rotate('+ang+'deg) translateX(0px) scaleX(.25)',opacity:1},{transform:'rotate('+ang+'deg) translateX(60px) scaleX(1.1)',opacity:.8,offset:.4},{transform:'rotate('+ang+'deg) translateX(120px) scaleX(.3)',opacity:0}],{duration:350,easing:'ease-out'})}
- $('bossImage').animate([{filter:owner.index===0?'sepia(1) saturate(8) hue-rotate(315deg) drop-shadow(0 0 18px #ff3257)':'brightness(2.2) saturate(.75) drop-shadow(0 0 19px #c3fff9)',translate:'0 4px',scale:'.94 1.05'},{translate:'-5px -4px',scale:'1.04 .94',offset:.25},{translate:'4px 1px',scale:'.98 1.01',offset:.52},{translate:'0 0',scale:'1 1'}],{duration:385,easing:'cubic-bezier(.16,.7,.35,1)'});
+ const white='brightness(0) invert(1) drop-shadow(0 0 10px #fff)';
+ const normal='drop-shadow(0 0 13px var(--boss))';
+ const reaction=[
+  {filter:white,translate:'0 4px',scale:'.96 1.04'},
+  {filter:white,translate:'-4px -3px',offset:.18},
+  {filter:normal,translate:'4px 1px',offset:.34},
+  {filter:normal,translate:'-2px 0',offset:.56},
+  {filter:normal,translate:'0 0',scale:'1'}
+ ];
+ for(const sprite of [$('bossImage'),$('attackPose')]){
+  sprite.getAnimations().filter(a=>a.id==='white-hit').forEach(a=>a.cancel());
+  sprite.animate(reaction,{duration:280,easing:'ease-out'}).id='white-hit';
+ }
  const damage=effect('damage',target.x+18,target.y-18,'#a7fff2');damage.textContent='−'+Math.round(100/owner.targets)+'%';
  anim(damage,[{transform:'translate(-50%,0) scale(.55)',opacity:0},{transform:'translate(-50%,-16px) scale(1.2)',opacity:1,offset:.2},{transform:'translate(-50%,-52px) scale(.96)',opacity:0}],{duration:810,easing:'ease-out'});
 }
@@ -704,7 +750,7 @@ function hazardImpact(h){
   const x=(lane+.5)*stage.clientWidth/LANE_COUNT;
   const cast=h.kind==='shockwave'?'gravity-ring':h.kind==='thunder'?'lightning':'slash';
   roundCast(x,floorY-28,cast);
-  if(h.kind==='cleave')roundCast(x,floorY-80,'slash');
+  if(h.kind==='cleave')roundCast(x,floorY-80,'slash-cross');
  }
  stage.classList.add('rift-flash');clearTimeout(flashTimer);flashTimer=setTimeout(()=>stage.classList.remove('rift-flash'),460);
  const bossPoint=stageXY($('bossImage'));
