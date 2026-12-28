@@ -264,18 +264,21 @@
  clip-path:polygon(50% 2%,55% 16%,89% 25%,79% 33%,100% 47%,70% 34%,78% 27%,49% 22%,32% 39%,46% 43%,28% 54%,12% 74%,17% 56%,34% 44%,22% 42%,43% 20%,16% 30%,0 49%,8% 27%,46% 11%);
  animation:judgment-branch .39s ease-out both
 }
-.hazards .hazard:is([data-kind="dismantle"],[data-kind="cleave"])[data-state="impact"]::after,
-.hazards .hazard[data-kind="cleave"][data-state="impact"]::before{
- content:'';position:absolute;inset:0 auto 0 50%;translate:-50% 0;width:77%;
- background:linear-gradient(180deg,transparent 2%,#ed3157 25%,#fff2f5 49%,#ff4266 72%,transparent 98%);
- clip-path:polygon(12% 0,42% 14%,67% 31%,81% 47%,84% 61%,76% 76%,56% 89%,24% 100%,43% 87%,59% 74%,67% 60%,67% 48%,57% 33%,37% 16%);
- filter:drop-shadow(0 0 5px #ff305a);
- animation:lane-cut .39s cubic-bezier(.15,.73,.39,1) both
+.hazards .hazard:is([data-kind="dismantle"],[data-kind="cleave"])[data-state="impact"]::before,
+.hazards .hazard:is([data-kind="dismantle"],[data-kind="cleave"])[data-state="impact"]::after{content:none}
+.slash-storm{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hazard[data-state="impact"] .slash-storm{display:block}
+.slash-storm i{position:absolute;top:var(--y);left:var(--x);width:var(--w);height:clamp(21px,8%,46px);background:linear-gradient(95deg,transparent 1%,#aa1c3b 19%,#ff385e 43%,#fff3f4 66%,#ffb6c4 83%,transparent 98%);clip-path:polygon(0 81%,15% 78%,35% 68%,58% 49%,80% 25%,100% 0,86% 35%,66% 59%,44% 76%,23% 85%,8% 86%);filter:drop-shadow(0 0 5px #ff284f);transform:translate(-50%,-50%) rotate(var(--tilt)) scaleX(var(--side));animation:slash-storm .235s cubic-bezier(.16,.8,.42,1) var(--delay) both}
+.slash-storm i:nth-child(3n){background:linear-gradient(90deg,transparent,#930f33,#ff7c99,#fff,transparent)}
+@keyframes slash-storm{
+ 0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--tilt)) scale(calc(var(--side) * .28),.55)}
+ 27%{opacity:1;transform:translate(-50%,-50%) rotate(var(--tilt)) scaleX(var(--side))}
+ 64%{opacity:.87}
+ 100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--tilt)) scale(calc(var(--side) * 1.17),.65)}
 }
-.hazards .hazard[data-kind="cleave"][data-state="impact"]::before{scale:-1 1;animation-delay:45ms;opacity:.86}
+@media(prefers-reduced-motion:reduce){.slash-storm i{animation:none;opacity:.8}}
 @keyframes judgment-strike{0%{opacity:1;transform:scaleY(.24);transform-origin:top}19%{opacity:1;transform:scaleY(1);transform-origin:top}51%{opacity:.6}68%{opacity:.91}100%{opacity:0}}
 @keyframes judgment-branch{0%{opacity:.2}18%{opacity:.96}39%{opacity:.25}57%{opacity:.78}100%{opacity:0}}
-@keyframes lane-cut{0%{transform:translateY(-24%) scale(.65,.18);opacity:0}31%{opacity:1}54%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(12%) scale(.85,1.08);opacity:0}}
 @media(prefers-reduced-motion:reduce){
  .hazards .hazard[data-state="impact"]::before,.hazards .hazard[data-state="impact"]::after{animation:none!important}
 }
@@ -489,6 +492,13 @@ function sound(name){
  case 'attack':osc(390,1180,.08,.14,'triangle');osc(1550,250,.23,.085,'sawtooth',.08);osc(760,140,.21,.19,'triangle',.08);noise(.16,.10,2700,.07);osc(118,34,.36,.31,'sine',.20);noise(.22,.14,630,.21,'lowpass');osc(880,1320,.20,.055,'sine',.23);break;
  case 'defend':osc(830,1250,.065,.095,'triangle');osc(530,250,.09,.04,'square',.065);noise(.07,.05,2900,.055);break;
  case 'warn':osc(420,440,.10,.10,'triangle');osc(420,540,.11,.10,'triangle',.16);break;
+ case 'slashStorm':
+  bossVoice(false);
+  for(const [delay,pitch] of [[0,1700],[.058,1350],[.113,2250],[.167,1600]]){
+   noise(.075,.12,pitch,delay);
+   osc(pitch,pitch*.34,.064,.042,'triangle',delay);
+  }
+  break;
  case 'hazard':bossVoice(false);osc(185,42,.26,.15,'sawtooth');noise(.22,.15,1250);osc(75,34,.25,.13);break;
  case 'hit':osc(230,65,.23,.12,'triangle');osc(95,43,.23,.23,'sine');noise(.15,.13,480,0,'lowpass');break;
  case 'move':osc(420,680,.06,.037,'triangle');break;
@@ -597,6 +607,22 @@ function draw(){
 }
 const HAZARD_NAMES={dismantle:'해',cleave:'팔',thunder:'검붉은 번개',judgment:'천벌',shockwave:'정권 충격파',gamma:'감마선 폭발'};
 const beamAttack=kind=>kind==='judgment'||kind==='gamma';
+function createSlashStorm(domain){
+ const storm=document.createElement('span');
+ storm.className='slash-storm';storm.setAttribute('aria-hidden','true');
+ const count=domain?15:11;
+ for(let i=0;i<count;i++){
+  const slash=document.createElement('i'),side=i%2===0?1:-1;
+  slash.style.setProperty('--y',(4+i*92/(count-1))+'%');
+  slash.style.setProperty('--x',(40+(i*17)%22)+'%');
+  slash.style.setProperty('--w',(82+i%4*10)+'%');
+  slash.style.setProperty('--tilt',(side*(14+i%3*13))+'deg');
+  slash.style.setProperty('--side',side);
+  slash.style.setProperty('--delay',((i*41)%170)+'ms');
+  storm.append(slash);
+ }
+ return storm;
+}
 function drawHazards(){
  if(!game)return;
  const active=new Set();
@@ -625,7 +651,9 @@ function drawHazards(){
      layer.className='launcher-'+part;
      launcher.append(layer);
     }
-    node.append(launcher);hazardLayer.append(node);hazardNodes.set(key,node);
+    node.append(launcher);
+    if(h.kind==='dismantle'||h.kind==='cleave')node.append(createSlashStorm(h.kind==='cleave'));
+    hazardLayer.append(node);hazardNodes.set(key,node);
    }
    const center=arena.left+(lane+.5)*arena.width/LANE_COUNT;
    const launcherRadius=Math.max(24,Math.min(48,innerWidth*.04));
@@ -812,7 +840,7 @@ function flashStage(cls){stage.classList.remove('hit','shield-flash');stage.clas
 function onEvent(event){
  switch(event.kind){
  case 'warn':summonGesture(0,false);chargeAttack(event.hazard);sound('warn');info('숫자키 1~5로 발사기가 없는 줄로 피하세요.','danger');break;
- case 'hazard':summonGesture(0);sound('hazard');hazardImpact(event.hazard);break;
+ case 'hazard':summonGesture(0);sound(game.index===0?'slashStorm':'hazard');hazardImpact(event.hazard);break;
  case 'dodge':info('회피 성공!','success');break;
  case 'miss':{const node=notes.get(event.block);if(node){const p=stageXY(node);particleBurst(p.x,p.y,'#ff9bad',7,35)}info('방어 단어를 놓쳤어요.','danger');break}
  case 'shieldBlock':sound('defend');flashStage('shield-flash');toast('보호권 발동!','gold');info('보호권이 공격을 막았어요. 남은 보호권 '+game.shieldCharges+'개','success');hud();break;
