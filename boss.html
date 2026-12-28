@@ -289,6 +289,29 @@
 .hazards .hazard[data-kind="gamma"][data-state="impact"]::before{content:'';position:absolute;inset:0 auto 0 50%;translate:-50% 0;width:clamp(18px,5vw,52px);background:repeating-linear-gradient(180deg,transparent 0 17px,#addfff 18px 24px,#ffe193 25px 28px,transparent 29px 43px);mask:radial-gradient(ellipse at center,#000 5%,transparent 71%);animation:gamma-flow .38s linear both}
 .hazards .hazard[data-kind="gamma"][data-state="impact"]::after{background:linear-gradient(90deg,transparent,#6175ff 25%,#86d9ff 38%,#fff7ac 47% 53%,#8ed8ff 62%,#534cff 77%,transparent);filter:drop-shadow(0 0 6px #87c7ff)}
 @keyframes gamma-flow{from{background-position:0 -65px;opacity:.95}to{background-position:0 48px;opacity:.14}}
+.phase-aura{display:none;position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.phase-two .phase-aura{display:block}
+.phase-aura i{position:absolute;inset:0}
+.stage[data-boss="0"].phase-two .boss img{transform-origin:center 75%;scale:1.075}
+.stage[data-boss="0"] .phase-aura{background:radial-gradient(ellipse at 50% 10%,#fe205248,transparent 60%)}
+.stage[data-boss="0"] .phase-aura i{inset:0 14% 22%;background:linear-gradient(142deg,transparent 46%,#ff315855 49%,#fbd0d4aa 50%,transparent 51%);animation:phase-slash 2.8s ease-in-out infinite}
+.stage[data-boss="0"] .phase-aura i:nth-child(2){rotate:-64deg;animation-delay:-.92s}
+.stage[data-boss="0"] .phase-aura i:nth-child(3){rotate:12deg;animation-delay:-1.8s}
+@keyframes phase-slash{0%,75%,100%{opacity:0;transform:scale(.68)}87%{opacity:1;transform:scale(1)}}
+.stage[data-boss="1"] .phase-aura{background:radial-gradient(ellipse at 50% 33%,#890b3055,transparent 58%)}
+.stage[data-boss="1"] .phase-aura i{inset:9% 9% 14%;background:linear-gradient(120deg,#370614,#ef274e 40%,#ff899b 55%,transparent);clip-path:polygon(49% 10%,40% 29%,58% 27%,49% 42%,79% 41%,68% 55%,90% 67%,64% 57%,71% 47%,47% 47%,54% 32%,34% 34%,20% 72%,3% 84%,16% 68%,29% 31%,37% 25%);filter:drop-shadow(0 0 5px #ff174e);animation:phase-lightning 1.9s ease-out infinite}
+.stage[data-boss="1"] .phase-aura i:nth-child(2){scale:-1 1;animation-delay:-.66s}
+.stage[data-boss="1"] .phase-aura i:nth-child(3){rotate:21deg;animation-delay:-1.27s}
+@keyframes phase-lightning{0%,67%,100%{opacity:.08}74%{opacity:.52}78%{opacity:.25}83%{opacity:.62}}
+.stage[data-boss="2"] .phase-aura{background:radial-gradient(ellipse at 28% 38%,#563ab442,transparent 41%),radial-gradient(ellipse at 70% 22%,#1678c34f,transparent 50%),radial-gradient(ellipse at 50% 25%,#251754,#070913 69%)}
+.stage[data-boss="2"] .phase-aura i{background:radial-gradient(circle at 13px 19px,#c5efff 0 1px,transparent 2px) 0 0/62px 79px,radial-gradient(circle at 41px 59px,#c199ff 0 1px,transparent 2px) 0 0/103px 111px,radial-gradient(circle at 36px 21px,#ffde9c 0 1px,transparent 3px) 0 0/167px 193px;opacity:.47;animation:awaken-stars 8s linear infinite}
+.stage[data-boss="2"] .phase-aura i:nth-child(2){scale:1.15;rotate:7deg;opacity:.25;animation-direction:reverse}
+.stage[data-boss="2"] .phase-aura i:nth-child(3){display:none}
+@keyframes awaken-stars{to{background-position:0 79px,103px 0,-167px 193px}}
+.fx.awaken-ring{width:130px;height:130px;border-radius:50%;border:3px solid var(--fx);box-shadow:0 0 15px var(--fx),inset 0 0 27px var(--fx)}
+.fx.awaken-bolt{width:90px;height:90px;background:linear-gradient(110deg,#fff,#ff5c7d 30%,#be1437 72%,transparent);clip-path:polygon(6% 0,32% 12%,25% 30%,60% 27%,44% 51%,76% 45%,63% 68%,100% 93%,50% 74%,58% 55%,29% 66%,41% 39%,8% 43%,23% 19%);filter:drop-shadow(0 0 6px #f53054)}
+.fx.cosmic-star{width:15px;height:15px;background:radial-gradient(circle,#fff,var(--fx) 40%,transparent 74%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+@media(prefers-reduced-motion:reduce){.phase-aura i{animation:none!important;opacity:.25}}
 </style>
 </head>
 <body>
@@ -296,7 +319,7 @@
 <header class="top"><div class="top-left"><a class="brand" href="./index.html">type<span>.ai</span></a><i class="top-sep" aria-hidden="true"></i><span class="mode">타자 보스전</span></div><div class="top-right"><button id="sound" class="tool" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>효과음 켜짐</span></button><button id="pause" class="tool" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>일시정지</button><a class="back" href="./index.html">타자 연습 ↗</a></div></header>
 <div class="layout"><section class="game">
 <div class="hud"><div class="hud-round"><div class="round-head"><span class="round-title" id="round">BOSS</span><span class="label" id="difficulty">쉬움</span></div><span class="pattern" id="pattern">2레인 교차 레이저</span></div><div class="player-health"><div class="hp-head"><span class="label">내 체력</span><span class="label" id="hpText">4 / 4</span><span class="shield-badge" id="shieldText" hidden>🛡 보호권 1</span></div><div class="hearts" id="health" role="img" aria-label="체력 4개"></div></div><div><div class="boss-hp-head"><span class="label">보스 체력 <span class="phase" id="bossPhase">료멘 스쿠나</span></span><strong id="enemy">100%</strong></div><div class="hp-track" id="hpTrack" role="progressbar" aria-label="보스 체력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i class="lag" id="lag"></i><i class="actual" id="actual"></i></div></div></div>
-<section class="stage" id="stage" aria-label="5레인 탄막 전장"><div class="lanes" aria-hidden="true"><i class="lane"></i><i class="lane"></i><i class="lane active"></i><i class="lane"></i><i class="lane"></i></div><div class="floor"></div><div class="boss" id="boss"><div id="windupLeft" class="boss-warning left" hidden><i aria-hidden="true"></i><span></span></div><div id="windupRight" class="boss-warning right" hidden><i aria-hidden="true"></i><span></span></div><div class="phase-sigil" aria-hidden="true"></div><div class="boss-orbit"></div><div class="boss-sigil" aria-hidden="true"></div><div class="boss-charge" aria-hidden="true"></div><img src="./images/round-sukuna.webp" alt="" id="bossImage"><img id="attackPose" class="attack-pose" alt="" aria-hidden="true"><i class="galaxy-shimmer" aria-hidden="true"></i><strong id="bossName">공백의 사서</strong></div><div class="hazards" id="hazards"></div><div class="objects" id="objects"></div><div class="ship" id="ship" aria-hidden="true"><i class="ship-engine left"></i><i class="ship-engine right"></i><i class="ship-shadow"></i><i class="ship-body"></i><i class="ship-wing left"></i><i class="ship-wing right"></i><i class="ship-core"></i></div><div class="fx-layer" id="fx"></div><div class="battle-toast" id="toast"></div>
+<section class="stage" id="stage" aria-label="5레인 탄막 전장"><div class="lanes" aria-hidden="true"><i class="lane"></i><i class="lane"></i><i class="lane active"></i><i class="lane"></i><i class="lane"></i></div><div class="floor"></div><div class="phase-aura" aria-hidden="true"><i></i><i></i><i></i></div><div class="boss" id="boss"><div id="windupLeft" class="boss-warning left" hidden><i aria-hidden="true"></i><span></span></div><div id="windupRight" class="boss-warning right" hidden><i aria-hidden="true"></i><span></span></div><div class="phase-sigil" aria-hidden="true"></div><div class="boss-orbit"></div><div class="boss-sigil" aria-hidden="true"></div><div class="boss-charge" aria-hidden="true"></div><img src="./images/round-sukuna.webp" alt="" id="bossImage"><img id="attackPose" class="attack-pose" alt="" aria-hidden="true"><i class="galaxy-shimmer" aria-hidden="true"></i><strong id="bossName">공백의 사서</strong></div><div class="hazards" id="hazards"></div><div class="objects" id="objects"></div><div class="ship" id="ship" aria-hidden="true"><i class="ship-engine left"></i><i class="ship-engine right"></i><i class="ship-shadow"></i><i class="ship-body"></i><i class="ship-wing left"></i><i class="ship-wing right"></i><i class="ship-core"></i></div><div class="fx-layer" id="fx"></div><div class="battle-toast" id="toast"></div>
 <div class="overlay" id="overlay"><div class="dialog" id="menu"><h1>타자 보스전</h1><p>난이도에 따라 시작 보스가 달라져요.</p><ul class="game-guide">
  <li><b class="guide-attack">공격</b><span>민트색 문구를 입력하면 보스를 공격해요.</span></li>
  <li><b class="guide-defend">방어</b><span>떨어지는 분홍색 단어를 입력해 막아요.</span></li>
@@ -435,7 +458,7 @@ function submitWord(g,text,random=Math.random){
   const word=g.attackWord;g.run.attacks++;
   g.damage++;if(g.damage>=g.targets){g.damage=g.targets;g.attackWord=null;g.phase='won';g.run.completed=Math.max(g.run.completed,g.index+1)}
   else g.attackWord=pickAttack(g,random);
-  if(!g.enraged&&g.phase==='playing'&&g.damage*2>=g.targets){
+  if(!g.enraged&&g.phase==='playing'&&g.damage*2>g.targets){
    g.enraged=true;g.signaturePending=true;
    // Finish the visible warning before starting the signature attack.
    g.hazards=g.hazards.filter(h=>h.start<=g.elapsed);
@@ -531,9 +554,31 @@ function info(message,kind=''){const el=$('status');el.textContent=message;el.cl
 function select(key){selected=key;const level=LEVELS[key];buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===key)));$('difficulty').textContent=level.name;drawHearts(level.hp,level.hp);bossInfo(level.startRound)}
 function drawHearts(hp,max){$('hpText').textContent=hp+' / '+max;const row=$('health');row.setAttribute('aria-label','내 체력 '+max+'개 중 '+hp+'개');if(row.dataset.key===hp+'/'+max)return;row.dataset.key=hp+'/'+max;row.replaceChildren(...Array.from({length:max},(_,i)=>{const el=document.createElement('i');el.className='heart'+(i<hp?' full':'');return el}))}
 function bossInfo(index){const b=BOSSES[index];$('app').style.setProperty('--boss',b.color);$('bossName').textContent=b.name;$('bossPhase').textContent=b.name;$('bossImage').src='./images/'+b.image;$('attackPose').src='./images/'+b.image.replace('.webp','-attack.webp');$('pattern').textContent=b.pattern;$('round').textContent='ROUND '+(index+1)+' / 3';stage.dataset.boss=index;stage.classList.remove('phase-two');roundMarks.forEach(m=>m.className='');const boss=$('boss');boss.classList.remove('alert','defeated','tier-easy','tier-hard','tier-creator');boss.classList.add(index===0?'tier-easy':index===1?'tier-hard':'tier-creator')}
+const HEIAN_IDLE='./images/round-sukuna-heian.webp';
+const HEIAN_ATTACK='./images/round-sukuna-heian-attack.webp';
+for(const src of [HEIAN_IDLE,HEIAN_ATTACK]){
+ const preload=new Image();preload.src=src;
+}
+function awakenBoss(g){
+ stage.classList.add('phase-two');
+ if(g.index===0){
+  $('bossImage').src=HEIAN_IDLE;
+  $('attackPose').src=HEIAN_ATTACK;
+  $('bossPhase').textContent='스쿠나 · 헤이안폼';
+ }
+ toast(g.index===0?'헤이안폼 · 복마어주자':BOSSES[g.index].pattern,'gold');
+ if(reduced.matches)return;
+ const point=stageXY($('bossImage')),color=BOSSES[g.index].color;
+ const ring=effect('awaken-ring',point.x,point.y,color);
+ anim(ring,[
+  {transform:'translate(-50%,-50%) scale(.35)',opacity:1},
+  {transform:'translate(-50%,-50%) scale(2.7)',opacity:0}
+ ],{duration:480,easing:'ease-out'});
+ particleBurst(point.x,point.y,color,22,106);
+}
 function hud(){
  if(!game)return;const g=game;
- if(g.enraged&&!stage.classList.contains('phase-two')){stage.classList.add('phase-two');toast(BOSSES[g.index].pattern,'gold')}
+ if(g.enraged&&!stage.classList.contains('phase-two'))awakenBoss(g);
  const pct=Math.ceil((g.targets-g.damage)/g.targets*100);
  drawHearts(g.hp,g.maxHP);$('enemy').textContent=pct+'%';$('hpTrack').setAttribute('aria-valuenow',pct);$('actual').style.width=(g.targets-g.damage)/g.targets*100+'%';$('lag').style.width=(g.targets-g.damage)/g.targets*100+'%';const shield=$('shieldText');shield.hidden=!g.shieldCharges;shield.textContent='🛡 보호권 '+g.shieldCharges;
 }
@@ -763,6 +808,16 @@ function chargeAttack(hazard){
  const point=stageXY($('bossImage')),color=hazard.kind==='gamma'?'#ffce7b':BOSSES[game.index].color;
  const duration=hazard.launch-hazard.start;
  if(hazard.kind==='gamma')point.y-=58;
+ if(hazard.kind==='judgment'){
+  for(const [side,delay] of [[-1,0],[1,140],[-1,310],[1,460]]){
+   const bolt=effect('awaken-bolt',point.x+side*52,point.y,'#ff314f');
+   anim(bolt,[
+    {transform:'translate(-50%,-50%) scaleX('+side+')',opacity:0},
+    {transform:'translate(-50%,-50%) scaleX('+side+')',opacity:1,offset:.24},
+    {transform:'translate(-50%,-50%) scaleX('+side+')',opacity:0}
+   ],{duration:390,delay,easing:'ease-out'});
+  }
+ }
  for(const [variant,turn] of [['',95],[' inner',-120]]){
   const ring=effect('charge-ring'+variant,point.x,point.y,color);
   anim(ring,[
@@ -773,7 +828,7 @@ function chargeAttack(hazard){
  }
  for(let index=0;index<12;index++){
   const angle=index*30,delay=(index%4)*duration*.08;
-  const mote=effect('charge-mote',point.x,point.y,color);
+  const mote=effect(hazard.kind==='gamma'?'cosmic-star':'charge-mote',point.x,point.y,index%3===0&&hazard.kind==='gamma'?'#9bd9ff':color);
   anim(mote,[
    {transform:'rotate('+angle+'deg) translateX(116px) scale(.3)',opacity:0},
    {transform:'rotate('+angle+'deg) translateX(70px) scale(1)',opacity:.94,offset:.45},
