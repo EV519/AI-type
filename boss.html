@@ -312,6 +312,14 @@
 .fx.awaken-bolt{width:90px;height:90px;background:linear-gradient(110deg,#fff,#ff5c7d 30%,#be1437 72%,transparent);clip-path:polygon(6% 0,32% 12%,25% 30%,60% 27%,44% 51%,76% 45%,63% 68%,100% 93%,50% 74%,58% 55%,29% 66%,41% 39%,8% 43%,23% 19%);filter:drop-shadow(0 0 6px #f53054)}
 .fx.cosmic-star{width:15px;height:15px;background:radial-gradient(circle,#fff,var(--fx) 40%,transparent 74%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
 @media(prefers-reduced-motion:reduce){.phase-aura i{animation:none!important;opacity:.25}}
+.hazard[data-state="travel"] .punch-wave{width:93%;height:clamp(23px,7cqw,49px);border:3px solid #d0f6ff;background:radial-gradient(ellipse,#fff 2%,#80deff 13%,#9b7dff75 42%,transparent 67%);box-shadow:0 0 17px #73d1ff,inset 0 0 17px #9768ff}
+.punch-wave::before{inset:-4px 1%;border-width:2px;translate:0 -50%;opacity:.84}
+.punch-wave::after{inset:1px 12%;translate:0 -108%;opacity:.49}
+.fx.cosmic-floor{height:27px;border:2px solid var(--fx);border-radius:50%;box-shadow:0 0 16px var(--fx),inset 0 0 14px #82cbff;backdrop-filter:contrast(1.45) brightness(1.12)}
+.fx.cosmic-shard{width:7px;height:20px;background:linear-gradient(#fff,var(--fx),transparent);clip-path:polygon(50% 0,100% 34%,51% 100%,0 34%);filter:drop-shadow(0 0 5px var(--fx))}
+.fx.gamma-spread{width:clamp(120px,28vw,375px);height:40px;filter:drop-shadow(0 0 14px #f4b85f) drop-shadow(0 0 7px #9dc6ff)}
+.hazards .hazard[data-kind="gamma"][data-state="impact"]::before{width:clamp(25px,6vw,60px)}
+.hazards .hazard[data-kind="gamma"][data-state="impact"]::after{box-shadow:0 0 14px #7fa6ff80;filter:drop-shadow(0 0 5px #ffcc70) drop-shadow(0 0 4px #658dff)}
 </style>
 </head>
 <body>
@@ -356,6 +364,7 @@ const LEVELS={
  defense:["쉬는 시간이 짧아","급식 먹고 졸리다","매점에 빵이 남았다","시험 끝나고 뭐 할까","오늘 축제 준비 날","수행평가 제출했다","새로 뜬 릴스 봤어","친구가 직캠 보냈다","버터떡 먹으러 가자","두쫀쿠 발견했다","인생샷 찍으러 가자","마라탕부터 먹자","종례 시간이 다가온다","학교 끝나고 게임 한 판","친구들이 운동장에 모였다","쉬는 시간에 매점 갈래","오늘 급식 메뉴가 좋다","체육 수업이라 신난다","다음 시간은 무슨 과목","방학 계획을 세운다","축제에서 사진 찍자","수업 끝나고 노래방 가자","친구가 새 유행어 알려줬다","친구랑 간식을 나눠 먹자","주말까지 얼마 안 남았다","늦잠 자서 뛰어왔다","게임에서 역전할 기회다","오늘도 교실에서 열심히","과제 끝내고 쉬고 싶다","다 같이 보스전에 도전한다","응원하는 팀이 이겼다","새 타자 기록을 세웠다"],
  offense:["토토 우리 이제 캔자스에 있는 게 아닌 것 같아","아름다운 우정의 시작이군","생각하는 것을 그만두었다","여보 내 슈퍼 슈트 어디 있어","누구나 요리할 수 있어","우리에겐 언제나 파리가 있잖아","야르한 아침이다 오늘도 가보자","완전 야르한 하루였다","오늘 급식 완전 야르했다","시험 끝났으니 게임 한 판 더 하자","한 판 하다 보니 시간이 순삭됐다","친구랑 웃느라 정신없었다","축제에서 타자 실력을 보여주자","수행평가가 끝나 드디어 자유다","쉬는 시간에 매점에 달려간다","딸깍 한 번이면 좋겠다","친구랑 보스를 격파하자","점심시간은 누구보다 빠르다","최애 직캠에 시간이 순삭됐다","두쫀쿠 발견해서 럭키비키","영크크 감성으로 사진 찍자","학교 끝나고 노래방 가자","끝까지 하면 클리어할 수 있다","급식 시간이 되니 정신이 든다","방학 계획만 생각해도 좋다","친구가 보낸 릴스에 빵 터졌다","오늘도 야르한 하루다","종례 종이 울리니 기분이 좋다","과제 끝났으니 주말을 즐기자","힘을 모아 역전해 보자","오늘 타자 폼이 미쳤다","우리 반 축제 준비는 순조롭다","보스전 이기고 친구에게 자랑하자","포기 말고 한 번 더 도전하자","게임 한 판 하고 집에 가자","타자 속도가 점점 빨라진다","오늘 학교생활은 레전드였다","친구와 축제를 기억하자"]}
 };
+const TEST_FIRST_HIT_AWAKENING=true;
 const LANE_COUNT=5, ALL_LANES=Array.from({length:LANE_COUNT},(_,i)=>i);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), normalize=s=>s.normalize('NFC').trim().replace(/\s+/g,' '), overlap=(a,b)=>Boolean(a&&b&&(a.startsWith(b)||b.startsWith(a)));
 function shuffle(a,random=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -458,7 +467,7 @@ function submitWord(g,text,random=Math.random){
   const word=g.attackWord;g.run.attacks++;
   g.damage++;if(g.damage>=g.targets){g.damage=g.targets;g.attackWord=null;g.phase='won';g.run.completed=Math.max(g.run.completed,g.index+1)}
   else g.attackWord=pickAttack(g,random);
-  if(!g.enraged&&g.phase==='playing'&&g.damage*2>g.targets){
+  if(!g.enraged&&g.phase==='playing'&&(TEST_FIRST_HIT_AWAKENING||g.damage*2>g.targets)){
    g.enraged=true;g.signaturePending=true;
    // Finish the visible warning before starting the signature attack.
    g.hazards=g.hazards.filter(h=>h.start<=g.elapsed);
@@ -592,7 +601,7 @@ function enableLaneKeys(enabled){laneKeys.forEach(k=>k.disabled=!enabled)}
 function clearLaneIndicators(){$('windupLeft').hidden=$('windupRight').hidden=true;lanes.forEach(l=>l.classList.remove('danger','safe'));laneKeys.forEach(k=>{k.classList.remove('danger','safe');k.querySelector('span').textContent=''})}
 function cleanField(){cancelAnimationFrame(frame);cancelAnimationFrame(queued);clearTimeout(flashTimer);clearTimeout(finishTimer);clearTimeout(statusTimer);clearTimeout(moveTimer);clearTimeout(dischargeTimer);toastAnim?.cancel();$('toast').style.opacity='0';objects.replaceChildren();hazardLayer.replaceChildren();fx.replaceChildren();notes.clear();hazardNodes.clear();stage.classList.remove('hit','shield-flash','rift-flash','discharge','victory');entry.classList.remove('bad');ship.classList.remove('invulnerable','moving');$('attackPanel').classList.remove('match','flash');clearLaneIndicators();entry.value='';composing=false}
 function startRound(index){
- cleanField();unlockAudio();sound('start');game=newRound(selected,index,run);bossInfo(index);updateLane();hud();renderAttack();setMode(null);entry.disabled=false;$('submit').disabled=false;$('pause').disabled=false;enableLaneKeys(true);entry.focus();info('분홍색 단어는 방어, 민트색 문구는 공격이에요.');last=performance.now();frame=requestAnimationFrame(tick);
+ cleanField();unlockAudio();sound('start');game=newRound(selected,index,run);bossInfo(index);updateLane();hud();renderAttack();setMode(null);entry.disabled=false;$('submit').disabled=false;$('pause').disabled=false;enableLaneKeys(true);entry.focus();info(TEST_FIRST_HIT_AWAKENING?'테스트 중 · 첫 공격에 보스가 각성해요.':'분홍색 단어는 방어, 민트색 문구는 공격이에요.');last=performance.now();frame=requestAnimationFrame(tick);
 }
 function freshRun(){run=makeRun(selected);startRound(LEVELS[selected].startRound)}
 function summonGesture(direction,release=true){
@@ -836,12 +845,37 @@ function chargeAttack(hazard){
   ],{delay,duration:duration-delay,easing:'ease-in'});
  }
 }
+function cosmicImpact(x,y,gamma,laneWidth){
+ const color=gamma?'#ffd889':'#a9a0ff';
+ for(const [delay,scale] of [[0,1],[85,1.28],[145,1.5]]){
+  const ring=effect('cosmic-floor',x,y,color);
+  ring.style.width=Math.min(130,laneWidth*.66)+'px';
+  anim(ring,[
+   {transform:'translate(-50%,-50%) scale(.22)',opacity:1},
+   {transform:'translate(-50%,-50%) scale('+scale+')',opacity:0}
+  ],{duration:410,delay,easing:'ease-out'});
+ }
+ for(let index=0;index<11;index++){
+  const offset=(index-5)*Math.min(10,laneWidth*.078);
+  const rise=32+index%4*13;
+  const shard=effect('cosmic-shard',x,y,index%2?color:'#77dbff');
+  anim(shard,[
+   {transform:'translate(-50%,-50%) scale(.45)',opacity:1},
+   {transform:'translate('+offset+'px,-'+rise+'px) rotate('+offset*2+'deg)',opacity:.9,offset:.42},
+   {transform:'translate('+offset+'px,-9px) rotate('+offset*4+'deg) scale(.2)',opacity:0}
+  ],{duration:410,easing:'ease-out'});
+ }
+}
 function hazardImpact(h){
  if(reduced.matches)return;
- const color=BOSSES[game.index].color;
+ const color=h.kind==='gamma'?'#c4d9ff':BOSSES[game.index].color;
+ if(h.kind==='gamma'||h.kind==='shockwave'){
+  const laneWidth=stage.clientWidth/LANE_COUNT;
+  for(const lane of h.lanes)cosmicImpact((lane+.5)*laneWidth,stage.clientHeight-38,h.kind==='gamma',laneWidth);
+ }
  if(beamAttack(h.kind)){
   if(h.kind==='gamma'&&h.lanes.includes(2)){
-   const origin=stageXY($('bossImage')),spread=effect('gamma-spread',origin.x,origin.y-54,color);
+   const origin=stageXY($('bossImage')),spread=effect('gamma-spread',origin.x,origin.y-54,'#ffcf74');
    anim(spread,[{transform:'translate(-50%,-50%) scaleX(.2)',opacity:1},{transform:'translate(-50%,-50%) scaleX(1.3)',opacity:0}],{duration:420,easing:'ease-out'});
   }
   const floorY=stage.clientHeight-35;
