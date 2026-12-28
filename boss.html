@@ -197,14 +197,38 @@
 .fx.laser-glint{width:clamp(34px,7vw,82px);height:30px;background:radial-gradient(ellipse,#fff 0 8%,var(--fx) 22%,transparent 67%);clip-path:polygon(50% 0,57% 36%,100% 50%,57% 64%,50% 100%,43% 64%,0 50%,43% 36%)}
 .fx.ember{width:5px;height:13px;background:linear-gradient(#fff,var(--fx),transparent);clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%)}
 .stage{container-type:inline-size}
+.stage[data-boss="0"]{--summon:#ff3f5d}.stage[data-boss="1"]{--summon:#ed264c}.stage[data-boss="2"]{--summon:#7edefe}
+.stage.phase-two{background:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--boss) 22%,#080911),#070912 65%)}
+.boss-orbit{box-shadow:0 0 30px color-mix(in srgb,var(--boss) 40%,transparent);background:repeating-conic-gradient(from 45deg,transparent 0 26deg,color-mix(in srgb,var(--boss) 56%,transparent) 27deg 28deg,transparent 30deg 45deg);mask:radial-gradient(transparent 53%,#000 55%);animation:boss-halo 14s linear infinite}
+.stage[data-boss="1"] .boss-orbit{background:repeating-conic-gradient(#03040a 0deg 12deg,#ff354f 13deg 16deg,transparent 17deg 34deg);border:4px solid #100711}
+.stage[data-boss="2"] .boss-orbit{background:radial-gradient(circle at 23% 31%,white 0 1px,transparent 2px),radial-gradient(circle at 64% 17%,#a1d8ff 0 1px,transparent 3px),repeating-conic-gradient(#7263ff45 0deg 4deg,transparent 5deg 29deg)}
+@keyframes boss-halo{to{rotate:360deg}}
+.phase-sigil{display:none;position:absolute;top:3px;width:clamp(125px,24vw,240px);aspect-ratio:1;opacity:.65}
+.phase-two .phase-sigil{display:block}
+.stage[data-boss="0"] .phase-sigil{background:linear-gradient(#ff294b,#14060e);clip-path:polygon(50% 0,57% 11%,91% 28%,73% 29%,67% 26%,68% 39%,96% 55%,77% 57%,72% 53%,72% 78%,87% 87%,87% 94%,13% 94%,13% 87%,28% 78%,28% 53%,23% 57%,4% 55%,32% 39%,33% 26%,27% 29%,9% 28%,43% 11%)}
+.stage[data-boss="1"] .phase-sigil{border:2px solid #ff354f;border-radius:50%;background:radial-gradient(circle,#1a0710 55%,#f83860 57%,transparent 60%);animation:boss-halo 12s linear infinite;top:38%;scale:1 .55}
+.stage[data-boss="1"] .phase-sigil::after{content:'☆';position:absolute;inset:0;text-align:center;color:#ff3a5e;font-size:clamp(100px,20vw,190px);line-height:1.05}
+.stage[data-boss="2"] .phase-sigil{width:72px;top:-10px;border-radius:50%;background:radial-gradient(circle,#02020b 37%,#eeb864 48%,#5999ff 56%,transparent 68%);filter:drop-shadow(0 0 14px #7e8cff);animation:boss-halo 4s linear infinite}
+.fx.round-cast{width:76px;height:76px;border-radius:50%;border:3px solid var(--fx);box-shadow:0 0 15px var(--fx);background:radial-gradient(transparent 38%,color-mix(in srgb,var(--fx) 30%,transparent),transparent 70%)}
+.fx.round-cast.slash{width:105px;height:22px;border:0;border-radius:0;background:linear-gradient(90deg,transparent,var(--fx),white,var(--fx),transparent);clip-path:polygon(0 100%,97% 0,100% 28%,7% 100%)}
+.fx.round-cast.lightning{width:38px;height:105px;border:0;border-radius:0;background:linear-gradient(var(--fx),white,var(--fx));clip-path:polygon(57% 0,30% 40%,76% 36%,27% 100%,43% 56%,0 63%)}
+.fx.round-cast.smoke{border:0;background:radial-gradient(circle,#0b0714 30%,#402135 56%,transparent 70%);box-shadow:none}
+.stage[data-boss="2"].phase-two .hazard[data-kind="pulse"]::after{background:repeating-linear-gradient(180deg,#ffe1a6 0 10px,#63a4ff 11px 23px,transparent 24px 34px)}
+@media(prefers-reduced-motion:reduce){.boss-orbit,.phase-sigil{animation:none!important}}
+.stage[data-boss="0"] .block::before{content:'';position:absolute;inset:-3px -11px;pointer-events:none;background:linear-gradient(158deg,transparent 43%,#f33c5d 49%,#ffabb9 50%,transparent 54%);opacity:.46}
+.stage[data-boss="0"] .block{box-shadow:0 0 15px #f1405852,inset 0 0 9px #f1405833}
+.galaxy-shimmer{display:none;position:absolute;top:0;width:100%;height:100%;pointer-events:none}
+.stage[data-boss="2"] .galaxy-shimmer{display:block;mask:url('./images/round-garou.webp') center top / auto 90% no-repeat;z-index:1;background:radial-gradient(circle at 27% 25%,#bdf4ff 0 1px,transparent 2px),radial-gradient(circle at 64% 63%,#b28fff 0 1px,transparent 3px),radial-gradient(ellipse at 60% 40%,#75e4ff55,transparent 28%);background-size:65px 68px,83px 67px,100% 100%;mix-blend-mode:screen;animation:galaxy-flow 5s linear infinite}
+@keyframes galaxy-flow{to{background-position:65px 68px,-83px 67px,0 0}}
+@media(prefers-reduced-motion:reduce){.galaxy-shimmer{animation:none!important}}
 </style>
 </head>
 <body>
 <main class="app" id="app">
 <header class="top"><div class="top-left"><a class="brand" href="./index.html">type<span>.ai</span></a><i class="top-sep" aria-hidden="true"></i><span class="mode">타자 보스전</span></div><div class="top-right"><button id="sound" class="tool" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>효과음 켜짐</span></button><button id="pause" class="tool" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>일시정지</button><a class="back" href="./index.html">타자 연습 ↗</a></div></header>
 <div class="layout"><section class="game">
-<div class="hud"><div class="hud-round"><div class="round-head"><span class="round-title" id="round">BOSS</span><span class="label" id="difficulty">쉬움</span></div><span class="pattern" id="pattern">2레인 교차 레이저</span></div><div class="player-health"><div class="hp-head"><span class="label">내 체력</span><span class="label" id="hpText">4 / 4</span><span class="shield-badge" id="shieldText" hidden>🛡 보호권 1</span></div><div class="hearts" id="health" role="img" aria-label="체력 4개"></div></div><div><div class="boss-hp-head"><span class="label">보스 체력 <span class="phase" id="bossPhase">공백의 사서</span></span><strong id="enemy">100%</strong></div><div class="hp-track" id="hpTrack" role="progressbar" aria-label="보스 체력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i class="lag" id="lag"></i><i class="actual" id="actual"></i></div></div></div>
-<section class="stage" id="stage" aria-label="5레인 탄막 전장"><div class="lanes" aria-hidden="true"><i class="lane"></i><i class="lane"></i><i class="lane active"></i><i class="lane"></i><i class="lane"></i></div><div class="floor"></div><div class="boss" id="boss"><div id="windupLeft" class="boss-warning left" hidden><i aria-hidden="true"></i><span></span></div><div id="windupRight" class="boss-warning right" hidden><i aria-hidden="true"></i><span></span></div><div class="boss-orbit"></div><div class="boss-sigil" aria-hidden="true"></div><div class="boss-charge" aria-hidden="true"></div><img src="./images/boss-archivist.webp" alt="" id="bossImage"><strong id="bossName">공백의 사서</strong></div><div class="hazards" id="hazards"></div><div class="objects" id="objects"></div><div class="ship" id="ship" aria-hidden="true"><i class="ship-engine left"></i><i class="ship-engine right"></i><i class="ship-shadow"></i><i class="ship-body"></i><i class="ship-wing left"></i><i class="ship-wing right"></i><i class="ship-core"></i></div><div class="fx-layer" id="fx"></div><div class="battle-toast" id="toast"></div>
+<div class="hud"><div class="hud-round"><div class="round-head"><span class="round-title" id="round">BOSS</span><span class="label" id="difficulty">쉬움</span></div><span class="pattern" id="pattern">2레인 교차 레이저</span></div><div class="player-health"><div class="hp-head"><span class="label">내 체력</span><span class="label" id="hpText">4 / 4</span><span class="shield-badge" id="shieldText" hidden>🛡 보호권 1</span></div><div class="hearts" id="health" role="img" aria-label="체력 4개"></div></div><div><div class="boss-hp-head"><span class="label">보스 체력 <span class="phase" id="bossPhase">료멘 스쿠나</span></span><strong id="enemy">100%</strong></div><div class="hp-track" id="hpTrack" role="progressbar" aria-label="보스 체력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i class="lag" id="lag"></i><i class="actual" id="actual"></i></div></div></div>
+<section class="stage" id="stage" aria-label="5레인 탄막 전장"><div class="lanes" aria-hidden="true"><i class="lane"></i><i class="lane"></i><i class="lane active"></i><i class="lane"></i><i class="lane"></i></div><div class="floor"></div><div class="boss" id="boss"><div id="windupLeft" class="boss-warning left" hidden><i aria-hidden="true"></i><span></span></div><div id="windupRight" class="boss-warning right" hidden><i aria-hidden="true"></i><span></span></div><div class="phase-sigil" aria-hidden="true"></div><div class="boss-orbit"></div><div class="boss-sigil" aria-hidden="true"></div><div class="boss-charge" aria-hidden="true"></div><img src="./images/round-sukuna.webp" alt="" id="bossImage"><i class="galaxy-shimmer" aria-hidden="true"></i><strong id="bossName">공백의 사서</strong></div><div class="hazards" id="hazards"></div><div class="objects" id="objects"></div><div class="ship" id="ship" aria-hidden="true"><i class="ship-engine left"></i><i class="ship-engine right"></i><i class="ship-shadow"></i><i class="ship-body"></i><i class="ship-wing left"></i><i class="ship-wing right"></i><i class="ship-core"></i></div><div class="fx-layer" id="fx"></div><div class="battle-toast" id="toast"></div>
 <div class="overlay" id="overlay"><div class="dialog" id="menu"><h1>타자 보스전</h1><ul class="game-guide">
  <li><b class="guide-attack">공격</b><span>민트색 문구를 입력하면 보스를 공격해요.</span></li>
  <li><b class="guide-defend">방어</b><span>떨어지는 분홍색 단어를 입력해 막아요.</span></li>
@@ -226,9 +250,9 @@
 <script>
 'use strict';
 const BOSSES=[
- {name:'공백의 사서',sub:'공허의 서고',image:'boss-archivist.webp',color:'#be9dff',pattern:'2레인 교차 레이저'},
- {name:'붉은 교정자',sub:'붉은 심판',image:'boss-proofreader.webp',color:'#ff8298',pattern:'3레인 가시 폭격'},
- {name:'마지막 행',sub:'최후의 문장',image:'boss-last-line.webp',color:'#85e9ff',pattern:'연속 포위 파동'}
+ {name:'료멘 스쿠나',sub:'저주의 왕',image:'round-sukuna.webp',color:'#ff526e',pattern:'복마어주자'},
+ {name:'이무',sub:'공허의 왕좌',image:'round-imu.webp',color:'#ff354f',pattern:'오망성 천벌'},
+ {name:'코스믹 피어 가로우',sub:'우주의 공포',image:'round-garou.webp',color:'#79cfff',pattern:'감마선 폭발'}
 ];
 const LEVELS={
  easy:{name:'쉬움',range:'200~300타',cpm:200,hp:6,targets:7,maxBlocks:3,share:.51,warning:2600,margin:6500,firstHazard:9500,hazardGap:10000,
@@ -247,7 +271,7 @@ function shuffle(a,random=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){co
 function strokes(text){let total=0;for(const c of text.normalize('NFC')){const n=c.charCodeAt(0)-0xac00;if(n>=0&&n<11172){const vowel=Math.floor(n%588/28),tail=n%28;total+=2+([9,10,11,14,15,16,19].includes(vowel)?1:0)+(tail?([3,5,6,9,10,11,12,13,14,15,18].includes(tail)?2:1):0)}else total++}return total}
 function makeRun(key){return{key,miss:0,attacks:0,defends:0,dodges:0,elapsed:0,completed:0}}
 function newRound(key,index,run=makeRun(key),random=Math.random){
- const level=LEVELS[key],g={key,index,level,run,hp:level.hp,maxHP:level.hp,damage:0,targets:level.targets,elapsed:0,spawnAt:850,nextHazardAt:level.firstHazard,hazards:[],pattern:0,playerLane:2,lastLane:-1,blocks:[],deck:shuffle(level.defense,random),attackDeck:shuffle(level.offense,random),attackWord:null,phase:'playing',invulnerableUntil:0,shieldCharges:0,nextId:0,events:[]};
+ const level=LEVELS[key],g={key,index,level,run,hp:level.hp,maxHP:level.hp,damage:0,enraged:false,targets:level.targets,elapsed:0,spawnAt:850,nextHazardAt:level.firstHazard,hazards:[],pattern:0,playerLane:2,lastLane:-1,blocks:[],deck:shuffle(level.defense,random),attackDeck:shuffle(level.offense,random),attackWord:null,phase:'playing',invulnerableUntil:0,shieldCharges:0,nextId:0,events:[]};
  g.attackWord=pickAttack(g,random);return g;
 }
 function pickAttack(g,random=Math.random){
@@ -275,7 +299,11 @@ function launchHazards(g,random){
   return [center,...pool.slice(0,count-1)].sort((a,b)=>a-b);
  };
  let groups;
- if(pattern%5===1){
+ if(g.enraged&&pattern%2===0){
+  if(g.index===0)groups=[{lanes:ordered(target,3),kind:'rift',offset:0}];
+  else if(g.index===1)groups=[{lanes:ordered(Math.floor(random()*LANE_COUNT),2),kind:'laser',offset:0}];
+  else groups=[{lanes:[2],kind:'pulse',offset:0},{lanes:[1,3],kind:'pulse',offset:warning+440},{lanes:[0,4],kind:'pulse',offset:2*(warning+440)}];
+ }else if(pattern%5===1){
   const direction=target<2?1:-1;
   groups=Array.from({length:3},(_,i)=>({
    lanes:[(target+i*direction+LANE_COUNT)%LANE_COUNT],kind:'sweep',offset:i*(warning+440)
@@ -304,15 +332,15 @@ function launchHazards(g,random){
 }
 function spawn(g,random){
  if(g.blocks.length>=(g.level.maxBlocks||4)||g.elapsed<g.spawnAt)return;
- if(!g.deck.length)g.deck=shuffle(g.level.defense,random);
+ if(!g.deck.length)g.deck=shuffle(g.enraged&&g.index===2?LEVELS.creator.defense:g.level.defense,random);
  const safe=w=>!overlap(w,g.attackWord)&&!g.blocks.some(b=>overlap(w,b.word));
  let pick=g.deck.findIndex(safe);if(pick<0&&!g.blocks.length){g.deck=shuffle(g.level.defense,random);pick=g.deck.findIndex(safe)}if(pick<0)return;
  const occupied=new Set(g.blocks.filter(b=>g.elapsed-b.start<1000).map(b=>b.lane));
  let lanes=ALL_LANES.filter(i=>i!==g.lastLane&&!occupied.has(i));if(!lanes.length)lanes=ALL_LANES.filter(i=>!occupied.has(i));if(!lanes.length)return;
  const word=g.deck.splice(pick,1)[0],lane=lanes[Math.floor(random()*lanes.length)],work=strokes(word)*60000/g.level.cpm;
- const fall=clamp(work+g.level.margin,3600,10000);
+ const fall=clamp(work+g.level.margin*(g.enraged?.72:1),3600,10000);
  g.blocks.push({id:++g.nextId,word,lane,start:g.elapsed,end:g.elapsed+fall});
- g.lastLane=lane;g.spawnAt=g.elapsed+clamp(work/g.level.share,1450,7200);
+ g.lastLane=lane;g.spawnAt=g.elapsed+clamp(work/g.level.share*(g.enraged&&g.index===2?.64:1),1450,7200);
 }
 function advance(g,dt,random=Math.random){
  if(g.phase!=='playing')return [];
@@ -336,6 +364,7 @@ function submitWord(g,text,random=Math.random){
   const word=g.attackWord;g.run.attacks++;
   g.damage++;if(g.damage>=g.targets){g.damage=g.targets;g.attackWord=null;g.phase='won';g.run.completed=Math.max(g.run.completed,g.index+1)}
   else g.attackWord=pickAttack(g,random);
+  if(!g.enraged&&g.phase==='playing'&&g.damage*2>=g.targets){g.enraged=true;g.nextHazardAt=Math.min(g.nextHazardAt,g.elapsed+950)}
   return {kind:'attack',word}
  }
  const i=g.blocks.findIndex(b=>b.word===value);if(i<0)return null;
@@ -409,11 +438,13 @@ function sound(name){
 $('sound').onclick=()=>{muted=!muted;try{localStorage.setItem('typeai-bullet-muted',muted?'1':'0')}catch{}setSoundButton();if(master&&audio)master.gain.setTargetAtTime(muted?0:.26,audio.currentTime,.02);if(!muted){unlockAudio();sound('select')}};
 function setMode(mode){$('overlay').hidden=!mode;$('menu').hidden=mode!=='menu';$('pauseDialog').hidden=mode!=='pause';$('result').hidden=mode!=='result'}
 function info(message,kind=''){const el=$('status');el.textContent=message;el.className='status'+(kind?' '+kind:'')}
-function select(key){selected=key;const level=LEVELS[key],bossIndex=key==='easy'?0:key==='hard'?1:2;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===key)));$('difficulty').textContent=level.name;drawHearts(level.hp,level.hp);bossInfo(bossIndex)}
+function select(key){selected=key;const level=LEVELS[key];buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===key)));$('difficulty').textContent=level.name;drawHearts(level.hp,level.hp);bossInfo(0)}
 function drawHearts(hp,max){$('hpText').textContent=hp+' / '+max;const row=$('health');row.setAttribute('aria-label','내 체력 '+max+'개 중 '+hp+'개');if(row.dataset.key===hp+'/'+max)return;row.dataset.key=hp+'/'+max;row.replaceChildren(...Array.from({length:max},(_,i)=>{const el=document.createElement('i');el.className='heart'+(i<hp?' full':'');return el}))}
-function bossInfo(index){const b=BOSSES[index];$('app').style.setProperty('--boss',b.color);$('bossName').textContent=b.name;$('bossPhase').textContent=b.name;$('bossImage').src='./images/'+b.image;$('pattern').textContent=b.pattern;$('round').textContent='BOSS';roundMarks.forEach(m=>m.className='');const boss=$('boss');boss.classList.remove('alert','defeated','tier-easy','tier-hard','tier-creator');boss.classList.add(index===0?'tier-easy':index===1?'tier-hard':'tier-creator')}
+function bossInfo(index){const b=BOSSES[index];$('app').style.setProperty('--boss',b.color);$('bossName').textContent=b.name;$('bossPhase').textContent=b.name;$('bossImage').src='./images/'+b.image;$('pattern').textContent=b.pattern;$('round').textContent='ROUND '+(index+1)+' / 3';stage.dataset.boss=index;stage.classList.remove('phase-two');roundMarks.forEach(m=>m.className='');const boss=$('boss');boss.classList.remove('alert','defeated','tier-easy','tier-hard','tier-creator');boss.classList.add(index===0?'tier-easy':index===1?'tier-hard':'tier-creator')}
 function hud(){
- if(!game)return;const g=game,pct=Math.ceil((g.targets-g.damage)/g.targets*100);
+ if(!game)return;const g=game;
+ if(g.enraged&&!stage.classList.contains('phase-two')){stage.classList.add('phase-two');toast(BOSSES[g.index].pattern,'gold')}
+ const pct=Math.ceil((g.targets-g.damage)/g.targets*100);
  drawHearts(g.hp,g.maxHP);$('enemy').textContent=pct+'%';$('hpTrack').setAttribute('aria-valuenow',pct);$('actual').style.width=(g.targets-g.damage)/g.targets*100+'%';$('lag').style.width=(g.targets-g.damage)/g.targets*100+'%';const shield=$('shieldText');shield.hidden=!g.shieldCharges;shield.textContent='🛡 보호권 '+g.shieldCharges;
 }
 function renderAttack(){
@@ -428,7 +459,7 @@ function cleanField(){cancelAnimationFrame(frame);cancelAnimationFrame(queued);c
 function startRound(index){
  cleanField();unlockAudio();sound('start');game=newRound(selected,index,run);bossInfo(index);updateLane();hud();renderAttack();setMode(null);entry.disabled=false;$('submit').disabled=false;$('pause').disabled=false;enableLaneKeys(true);entry.focus();info('분홍색 단어는 방어, 민트색 문구는 공격이에요.');last=performance.now();frame=requestAnimationFrame(tick);
 }
-function freshRun(){run=makeRun(selected);const bossIndex=selected==='easy'?0:selected==='hard'?1:2;startRound(bossIndex)}
+function freshRun(){run=makeRun(selected);startRound(0)}
 function summonGesture(direction){
  if(reduced.matches)return;
  const sprite=$('bossImage'),color=BOSSES[game.index].color,point=stageXY(sprite);
@@ -449,12 +480,16 @@ function summonGesture(direction){
   ],{duration:420,easing:'ease-out'});
  }
 }
+function roundCast(x,y,variant){
+ const flare=effect('round-cast '+variant,x,y,BOSSES[game.index].color);
+ anim(flare,[{transform:'translate(-50%,-50%) rotate(-18deg) scale(.35)',opacity:1},{transform:'translate(-50%,-50%) rotate(12deg) scale(1.45)',opacity:0}],{duration:390,easing:'ease-out'});
+}
 function draw(){
  if(!game)return;const g=game,typed=normalize(entry.value);renderAttack();
  for(const [b,node] of notes){if(!g.blocks.includes(b)){node.remove();notes.delete(b)}}
  const top=$('boss').offsetHeight+16;
  for(const b of g.blocks){let node=notes.get(b);
-  if(!node){node=document.createElement('div');node.className='block';const word=document.createElement('div');word.className='block-word';const timer=document.createElement('i');timer.className='timer';node.append(word,timer);objects.append(node);notes.set(b,node);summonGesture(Math.sign(b.lane-2))}
+  if(!node){node=document.createElement('div');node.className='block';const word=document.createElement('div');word.className='block-word';const timer=document.createElement('i');timer.className='timer';node.append(word,timer);objects.append(node);notes.set(b,node);summonGesture(Math.sign(b.lane-2));roundCast((b.lane+.5)*stage.clientWidth/LANE_COUNT,top,['slash','lightning',''][g.index])}
   const matched=typed&&b.word.startsWith(typed)?typed.length:0;
   if(node.dataset.matched!==String(matched)){node.dataset.matched=matched;const prefix=document.createElement('span');prefix.className='prefix';prefix.textContent=b.word.slice(0,matched);node.firstChild.replaceChildren(prefix,b.word.slice(matched))}
   const p=clamp((g.elapsed-b.start)/(b.end-b.start),0,1);
@@ -557,6 +592,9 @@ function bossImpact(target,owner){
  bossVoice(true);
  if(reduced.matches)return;
  const color=BOSSES[owner.index].color;
+ roundCast(target.x,target.y,['slash','smoke',''][owner.index]);
+ if(owner.index!==1)particleBurst(target.x,target.y,color,13,78);
+ if(owner.index===2)particleBurst(target.x,target.y,'#b78aff',13,70);
  const core=effect('boss-burst',target.x,target.y);anim(core,[{transform:'translate(-50%,-50%) scale(.28)',opacity:.7},{transform:'translate(-50%,-50%) scale(1.65)',opacity:.75,offset:.23},{transform:'translate(-50%,-50%) scale(2.15)',opacity:0}],{duration:400,easing:'ease-out'});
  for(let i=0;i<3;i++){const ring=effect('boss-ring',target.x,target.y,i===1?color:'#b8fff4');anim(ring,[{transform:'translate(-50%,-50%) scale(.15)',opacity:.85},{transform:'translate(-50%,-50%) scale('+(1.65+i*.48)+')',opacity:0}],{duration:350+i*65,delay:i*48,easing:'cubic-bezier(.12,.65,.35,1)'})}
  particleBurst(target.x,target.y,'#a4fff0',18,98);particleBurst(target.x,target.y,color,16,78);
@@ -569,6 +607,7 @@ function chargeAttack(hazard){
  if(reduced.matches)return;
  const point=stageXY($('bossImage')),color=BOSSES[game.index].color;
  const duration=hazard.launch-hazard.start;
+ if(game.index===2&&game.enraged)point.y-=58;
  for(const [variant,turn] of [['',95],[' inner',-120]]){
   const ring=effect('charge-ring'+variant,point.x,point.y,color);
   anim(ring,[
@@ -753,10 +792,10 @@ function finish(won){
  if(!won)sound('lost');
  $('clearMark').classList.toggle('loss',!won);$('clearMark').textContent=won?'✓':'×';$('resultTitle').textContent=won?'보스 격파!':'전투 실패';
  $('resultDesc').textContent=won?BOSSES[game.index].name+'을(를) 물리쳤어요!':'타수에 맞는 난이도로 다시 도전할 수 있어요.';
- $('next').textContent='같은 난이도로 다시 도전';setMode('result');$('resultTitle').focus()
+ $('next').textContent=won?(game.index<2?'다음 라운드':'처음부터 다시 도전'):'이번 라운드 다시 도전';setMode('result');$('resultTitle').focus()
 }
-function toMenu(){cleanField();game=null;run=null;bossInfo(selected==='easy'?0:selected==='hard'?1:2);ship.style.left='50%';lanes.forEach((l,i)=>l.classList.toggle('active',i===2));laneKeys.forEach((l,i)=>{l.classList.toggle('active',i===2);l.setAttribute('aria-pressed',String(i===2))});$('actual').style.width='100%';$('lag').style.width='100%';$('enemy').textContent='100%';$('hpTrack').setAttribute('aria-valuenow',100);$('attackWord').textContent='난이도를 선택하세요';delete $('attackWord').dataset.word;entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;enableLaneKeys(false);select(selected);setMode('menu');info('전투 시작 후 입력하세요. 한글 조합은 Enter로 확정할 수 있어요.');$('start').focus()}
-buttons.forEach(b=>b.onclick=()=>select(b.dataset.level));$('start').onclick=freshRun;$('next').onclick=freshRun;$('return').onclick=toMenu;$('pause').onclick=pauseGame;$('resume').onclick=resumeGame;$('quit').onclick=toMenu;
+function toMenu(){cleanField();game=null;run=null;bossInfo(0);ship.style.left='50%';lanes.forEach((l,i)=>l.classList.toggle('active',i===2));laneKeys.forEach((l,i)=>{l.classList.toggle('active',i===2);l.setAttribute('aria-pressed',String(i===2))});$('actual').style.width='100%';$('lag').style.width='100%';$('enemy').textContent='100%';$('hpTrack').setAttribute('aria-valuenow',100);$('attackWord').textContent='난이도를 선택하세요';delete $('attackWord').dataset.word;entry.disabled=true;$('submit').disabled=true;$('pause').disabled=true;enableLaneKeys(false);select(selected);setMode('menu');info('전투 시작 후 입력하세요. 한글 조합은 Enter로 확정할 수 있어요.');$('start').focus()}
+buttons.forEach(b=>b.onclick=()=>select(b.dataset.level));$('start').onclick=freshRun;$('next').onclick=()=>{if(game.phase==='won'&&game.index===2)freshRun();else startRound(game.index+(game.phase==='won'?1:0))};$('return').onclick=toMenu;$('pause').onclick=pauseGame;$('resume').onclick=resumeGame;$('quit').onclick=toMenu;
 select(selected);
 
 </script>
